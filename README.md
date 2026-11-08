@@ -1,2 +1,21 @@
 # RenovateIQ
-multi-agent apartment renovation planner
+
+Мультиагентная система для умного планирования ремонта квартиры.
+
+## Агенты проекта
+
+- Design Agent — генерация идей дизайна.
+- Estimator Agent — расчёт бюджета и материалов.
+- Planner Agent — планирование ремонтных работ.
+- Inspector Agent — проверка безопасности и качества.
+
+## Технологии
+
+- Python
+- LLM
+- LangGraph
+- RAG
+
+## Команда
+
+Разработка проекта RenovateIQ.
