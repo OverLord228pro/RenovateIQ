@@ -1,5 +1,5 @@
 import math
-
+from llm_client import extract_room_parameters
 from pydantic import ValidationError
 
 from calculator import (
@@ -50,7 +50,7 @@ def get_positive_number(
             return value
 
         except ValueError:
-            print("Ошибка: введите число, например 5 или 5,5.")
+            print("Ошибка: введите число, например 5 или 5,5 или 5.5.")
 
         except (EOFError, KeyboardInterrupt):
             print("\nВвод отменён.")
@@ -94,9 +94,8 @@ def create_estimate(wall_area):
 
     return estimate, total_cost
 
-
-def main():
-    print("===== RENOVATEIQ =====")
+def get_manual_room_parameters():
+    """Запрашивает размеры комнаты вручную."""
 
     length = get_positive_number(
         "Введите длину комнаты (м): ",
@@ -113,6 +112,102 @@ def main():
         max_value=100
     )
 
+    return length, width, height
+
+
+def get_room_parameters():
+    """Получает размеры комнаты вручную или через Groq."""
+
+    while True:
+        print("\nВыберите способ ввода размеров:")
+        print("1 — Ручной ввод")
+        print("2 — Описание комнаты текстом")
+
+        choice = input("Ваш выбор: ").strip().lower()
+
+        if choice in ("выход", "exit"):
+            raise KeyboardInterrupt
+
+        if choice == "1":
+            return get_manual_room_parameters()
+
+        elif choice == "2":
+
+            while True:
+                description = input(
+                    "Опишите комнату: "
+                ).strip()
+
+                if description.lower() in ("выход", "exit"):
+                    raise KeyboardInterrupt
+
+                try:
+                    parameters = extract_room_parameters(
+                        description
+                    )
+
+                    # Проверяем максимальные размеры
+                    if (
+                            parameters["length"] > 1000
+                            or parameters["width"] > 1000
+                            or parameters["height"] > 100
+                    ):
+                        raise ValueError(
+                            "Максимальная длина и ширина — 1000 м, "
+                            "максимальная высота — 100 м."
+                        )
+
+                    length = parameters["length"]
+                    width = parameters["width"]
+                    height = parameters["height"]
+
+                    print("\nРазмеры, извлечённые Groq:")
+                    print(f"Длина: {length} м")
+                    print(f"Ширина: {width} м")
+                    print(f"Высота: {height} м")
+
+                    return length, width, height
+
+                except Exception as error:
+                    print(
+                        f"\nНе удалось получить размеры: {error}"
+                    )
+
+                    print("\nЧто будем делать? (для выхода из программы напишите <выход или exit>")
+                    print("1 — Повторить описание")
+                    print("2 — Перейти к ручному вводу")
+                    print("3 — Вернуться к выбору способа")
+
+                    action = input("Ваш выбор: ").strip().lower()
+
+                    if action in ("выход", "exit"):
+                        raise KeyboardInterrupt
+
+                    elif action == "1":
+                        continue
+
+                    elif action == "2":
+                        return get_manual_room_parameters()
+
+                    elif action == "3":
+                        break
+
+                    else:
+                        print("Ошибка: выберите 1, 2 или 3.")
+
+        else:
+            print("Ошибка: выберите 1 или 2.")
+
+def main():
+    print("===== RENOVATEIQ =====")
+
+    try:
+        length, width, height = get_room_parameters()
+
+    except Exception as error:
+        print(f"Ошибка получения размеров: {error}")
+        return
+
     doors_area = get_positive_number(
         "Площадь дверей (м²): ",
         allow_zero=True,
@@ -125,15 +220,15 @@ def main():
         max_value=100000
     )
 
-    floor_area = calculate_floor_area(length, width)
-
-    wall_area = calculate_wall_area(
-        length, width, height,
-        doors_area=doors_area,
-        windows_area=windows_area
-    )
-
     try:
+        floor_area = calculate_floor_area(length, width)
+
+        wall_area = calculate_wall_area(
+            length, width, height,
+            doors_area=doors_area,
+            windows_area=windows_area
+        )
+
         estimate, total = create_estimate(wall_area)
         total = round(total, 2)
 
