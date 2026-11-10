@@ -1,1 +1,5 @@
 pydantic>=2.10,<3
+langchain
+langchain-gigachat
+pydantic
+python-dotenv
