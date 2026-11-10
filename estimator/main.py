@@ -1,284 +1,241 @@
-import math
-from llm_client import extract_room_parameters
+"""Запуск: python -m estimator [--request examples/request.json]."""
+import argparse
+from pathlib import Path
 from pydantic import ValidationError
+from .models import DesignerEstimateRequest, RoomData
+from .materials import DEFAULT_CATALOG_PATH, load_material_catalog, run_estimator
 
-from calculator import (
-    calculate_floor_area,
-    calculate_wall_area,
-    calculate_material_quantity,
-    calculate_cost
-)
+WORKS = ('укладка ламината', 'грунтование стен', 'шпаклевание стен', 'покраска стен')
 
-from models import MaterialItem, Estimate
 
-from materials import get_material
+def read(prompt):
+    value = input(prompt).strip()
+    if value.lower() in ('exit', 'выход'):
+        raise KeyboardInterrupt
+    return value
 
-def get_positive_number(
-    prompt,
-    allow_zero=False,
-    max_value=1000000
-):
-    """Запрашивает число с проверкой формата и диапазона."""
+
+def number(prompt, default=None, *, max_value=None, allow_zero=True):
+    import math
 
     while True:
+        text = read(prompt)
+
+        if not text and default is not None:
+            text = str(default)
+
         try:
-
-            user_input = input(
-                f"{prompt}\n(Для завершения программы введите «выход или exit»): "
-            ).strip()
-
-            if user_input.lower() in ("выход", "exit"):
-                raise KeyboardInterrupt
-
-            # Поддержка десятичной запятой
-            user_input = user_input.replace(",", ".")
-
-            value = float(user_input)
-
-            if not math.isfinite(value):
-                print("Ошибка: введите конечное число.")
-                continue
-
-            if value < 0 or (value == 0 and not allow_zero):
-                print("Ошибка: значение должно быть больше нуля.")
-                continue
-
-            if value > max_value:
-                print(f"Ошибка: максимальное значение — {max_value}.")
-                continue
-
-            return value
-
+            value = float(text.replace(",", "."))
         except ValueError:
-            print("Ошибка: введите число, например 5 или 5,5 или 5.5.")
-
-        except (EOFError, KeyboardInterrupt):
-            print("\nВвод отменён.")
-            raise
-
-
-def create_estimate(wall_area):
-    material_ids = ["paint", "primer", "putty"]
-
-    estimate = []
-    total_cost = 0
-
-    for material_id in material_ids:
-        material = get_material(material_id)
-
-        if material is None:
+            print("Введите число, например 2,7.")
             continue
 
-        quantity = calculate_material_quantity(
-            area=wall_area,
-            consumption=material["consumption"],
-            reserve=0.10
-        )
+        if not math.isfinite(value):
+            print("Введите конечное число.")
+            continue
 
-        cost = calculate_cost(
-            quantity,
-            material["price"]
-        )
+        if value < 0 or (value == 0 and not allow_zero):
+            if allow_zero:
+                print("Значение не может быть отрицательным.")
+            else:
+                print("Значение должно быть больше нуля.")
+            continue
 
-        estimate.append(
-            MaterialItem(
-                name=material["name"],
-                quantity=quantity,
-                unit=material["unit"],
-                price_per_unit=material["price"],
-                total_cost=cost
-            )
-        )
+        if max_value is not None and value > max_value:
+            print(f"Значение не должно превышать {max_value:g}.")
+            continue
 
-        total_cost += cost
+        return value
 
-    return estimate, total_cost
 
-def get_manual_room_parameters():
-    """Запрашивает размеры комнаты вручную."""
-
-    length = get_positive_number(
-        "Введите длину комнаты (м): ",
-        max_value=1000
+def interactive_request():
+    print(
+        "RenovateIQ. Для завершения на любом шаге "
+        "введите «выход» или exit."
     )
 
-    width = get_positive_number(
-        "Введите ширину комнаты (м): ",
-        max_value=1000
-    )
-
-    height = get_positive_number(
-        "Введите высоту потолка (м): ",
-        max_value=100
-    )
-
-    return length, width, height
-
-
-def get_room_parameters():
-    """Получает размеры комнаты вручную или через Groq."""
+    project = read("Название проекта [Ремонт]: ") or "Ремонт"
 
     while True:
-        print("\nВыберите способ ввода размеров:")
-        print("1 — Ручной ввод")
-        print("2 — Описание комнаты текстом")
+        mode = read(
+            "Размеры: 1 — вручную, "
+            "2 — описание через Groq [1]: "
+        ) or "1"
 
-        choice = input("Ваш выбор: ").strip().lower()
+        if mode not in ("1", "2"):
+            print("Выберите 1 или 2.")
+            continue
 
-        if choice in ("выход", "exit"):
-            raise KeyboardInterrupt
-
-        if choice == "1":
-            return get_manual_room_parameters()
-
-        elif choice == "2":
-
-            while True:
-                description = input(
-                    "Опишите комнату: "
-                ).strip()
-
-                if description.lower() in ("выход", "exit"):
-                    raise KeyboardInterrupt
-
-                try:
-                    parameters = extract_room_parameters(
-                        description
-                    )
-
-                    # Проверяем максимальные размеры
-                    if (
-                            parameters["length"] > 1000
-                            or parameters["width"] > 1000
-                            or parameters["height"] > 100
-                    ):
-                        raise ValueError(
-                            "Максимальная длина и ширина — 1000 м, "
-                            "максимальная высота — 100 м."
-                        )
-
-                    length = parameters["length"]
-                    width = parameters["width"]
-                    height = parameters["height"]
-
-                    print("\nРазмеры, извлечённые Groq:")
-                    print(f"Длина: {length} м")
-                    print(f"Ширина: {width} м")
-                    print(f"Высота: {height} м")
-
-                    return length, width, height
-
-                except Exception as error:
-                    print(
-                        f"\nНе удалось получить размеры: {error}"
-                    )
-
-                    print("\nЧто будем делать? (для выхода из программы напишите <выход или exit>")
-                    print("1 — Повторить описание")
-                    print("2 — Перейти к ручному вводу")
-                    print("3 — Вернуться к выбору способа")
-
-                    action = input("Ваш выбор: ").strip().lower()
-
-                    if action in ("выход", "exit"):
-                        raise KeyboardInterrupt
-
-                    elif action == "1":
-                        continue
-
-                    elif action == "2":
-                        return get_manual_room_parameters()
-
-                    elif action == "3":
-                        break
-
-                    else:
-                        print("Ошибка: выберите 1, 2 или 3.")
-
+        if mode == "1":
+            dims = {
+                "length": number(
+                    "Длина, м (до 500): ",
+                    max_value=500,
+                    allow_zero=False,
+                ),
+                "width": number(
+                    "Ширина, м (до 500): ",
+                    max_value=500,
+                    allow_zero=False,
+                ),
+                "height": number(
+                    "Высота, м (до 500): ",
+                    max_value=500,
+                    allow_zero=False,
+                ),
+            }
         else:
-            print("Ошибка: выберите 1 или 2.")
+            from .llm_client import extract_room_parameters
 
-def main():
-    print("===== RENOVATEIQ =====")
+            description = read("Опишите размеры комнаты: ")
 
-    try:
-        length, width, height = get_room_parameters()
+            try:
+                dims = extract_room_parameters(description)
+                RoomData(**dims)
+            except ValidationError:
+                print(
+                    "Размеры должны быть больше нуля "
+                    "и не превышать 500 м."
+                )
+                continue
+            except Exception as error:
+                print(f"Тип ошибки: {type(error).__name__}")
 
-    except Exception as error:
-        print(f"Ошибка получения размеров: {error}")
-        return
+                status_code = getattr(error, "status_code", None)
+                if status_code is not None:
+                    print(f"HTTP-код: {status_code}")
 
-    doors_area = get_positive_number(
-        "Площадь дверей (м²): ",
-        allow_zero=True,
-        max_value=100000
+                if isinstance(error, ValueError):
+                    print(f"Причина: {error}")
+
+                continue
+
+            print(
+                f"Извлечённые размеры: "
+                f"{dims['length']} × {dims['width']} × "
+                f"{dims['height']} м."
+            )
+
+            confirmation = read(
+                "Размеры верны? [да/нет]: "
+            ).lower()
+
+            if confirmation not in ("да", "yes"):
+                continue
+
+        # В обеих ветках выше dims уже определена.
+        while True:
+            doors_area = number(
+                "Площадь дверей, м² [0]: ",
+                default=0,
+            )
+            windows_area = number(
+                "Площадь окон, м² [0]: ",
+                default=0,
+            )
+
+            try:
+                room = RoomData(
+                    **dims,
+                    doors_area=doors_area,
+                    windows_area=windows_area,
+                )
+            except ValidationError as error:
+                for item in error.errors():
+                    print(f"Проверьте геометрию: {item['msg']}")
+                continue
+
+            break
+
+        break
+
+    budget = number(
+        "Бюджет, руб. [0 — не задан]: ",
+        default=0,
+    ) or None
+
+    for index, work in enumerate(WORKS, start=1):
+        print(f"{index} — {work}")
+
+    while True:
+        selection = read(
+            "Номера работ через запятую [1,2,3,4]: "
+        ) or "1,2,3,4"
+
+        try:
+            indices = [
+                int(value.strip())
+                for value in selection.split(",")
+            ]
+
+            if any(
+                index < 1 or index > len(WORKS)
+                for index in indices
+            ):
+                raise ValueError
+
+        except ValueError:
+            print("Введите номера от 1 до 4 через запятую.")
+            continue
+
+        works = [WORKS[index - 1] for index in indices]
+        break
+
+    density = None
+    layers = 2
+
+    if "покраска стен" in works:
+        density = number(
+            "Плотность выбранной краски, кг/л "
+            "[0 — неизвестна]: ",
+            default=0,
+        ) or None
+
+        while True:
+            value = number(
+                "Число слоёв краски [2]: ",
+                default=2,
+                allow_zero=False,
+            )
+
+            if float(value).is_integer():
+                layers = int(value)
+                break
+
+            print("Введите положительное целое число.")
+
+    return DesignerEstimateRequest(
+        project_name=project,
+        room=room,
+        budget=budget,
+        work_types=works,
+        paint_density_kg_per_l=density,
+        paint_layers=layers,
     )
 
-    windows_area = get_positive_number(
-        "Площадь окон (м²): ",
-        allow_zero=True,
-        max_value=100000
-    )
-
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='RenovateIQ — смета материалов для одной комнаты')
+    parser.add_argument('--request', type=Path, help='Входной JSON от дизайнера')
+    parser.add_argument('--catalog', type=Path, default=DEFAULT_CATALOG_PATH)
+    parser.add_argument('--output', type=Path, help='Сохранить ответ в JSON')
+    args = parser.parse_args(argv)
     try:
-        floor_area = calculate_floor_area(length, width)
-
-        wall_area = calculate_wall_area(
-            length, width, height,
-            doors_area=doors_area,
-            windows_area=windows_area
-        )
-
-        estimate, total = create_estimate(wall_area)
-        total = round(total, 2)
-
-        result = Estimate(
-            project_name="RenovateIQ Demo",
-            floor_area=floor_area,
-            wall_area=wall_area,
-            materials=estimate,
-            total_cost=total
-        )
-
-    except ValueError as error:
-        print(f"Ошибка расчёта: {error}")
-        return
-
-    except TypeError as error:
-        print(f"Ошибка типа данных: {error}")
-        return
-
-    except ValidationError as error:
-        print(f"Ошибка проверки данных сметы:\n{error}")
-        return
-
-    except Exception as error:
-        print(f"Непредвиденная ошибка при создании сметы: {error}")
-        return
-
-    print("\n===== JSON СМЕТЫ =====")
-    print(result.model_dump_json(indent=2))
-
-    print("\n===== RENOVATEIQ: СМЕТА =====")
-    print(f"Площадь пола: {floor_area:.2f} м²")
-    print(f"Площадь стен: {wall_area:.2f} м²")
-
-    print("\nМАТЕРИАЛЫ:")
-
-    for item in estimate:
-        print(
-            f"{item.name}: "
-            f"{item.quantity:.2f} {item.unit} × "
-            f"{item.price_per_unit:.2f} руб. = "
-            f"{item.total_cost:.2f} руб."
-        )
-
-    print("-" * 45)
-    print(f"ИТОГО: {total:.2f} руб.")
+        catalog = load_material_catalog(args.catalog)
+        request = DesignerEstimateRequest.model_validate_json(args.request.read_text(encoding='utf-8-sig')) if args.request else interactive_request()
+        response = run_estimator(request, catalog)
+        text = response.model_dump_json(indent=2)
+        if args.output:
+            args.output.write_text(text + '\n', encoding='utf-8')
+        print(text)
+        return 0
+    except (KeyboardInterrupt, EOFError):
+        print('\nРабота RenovateIQ завершена пользователем.')
+        return 0
+    except (OSError, ValueError) as error:
+        import sys
+        print(f'Ошибка: {error}', file=sys.stderr)
+        return 1
 
 
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        print("\nРабота RenovateIQ завершена пользователем.")
+if __name__ == '__main__':
+    raise SystemExit(main())

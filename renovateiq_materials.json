@@ -1,0 +1,3071 @@
+{
+  "schema_version": "1.0",
+  "project": "RenovateIQ",
+  "source_file": "данные(3).txt",
+  "material_count": 130,
+  "materials": [
+    {
+      "id": "shpaklevka_knauf_fugen_25_kg",
+      "name": "Шпаклёвка Knauf Fugen 25 кг",
+      "category": "plaster_and_putty",
+      "price": {
+        "value": 716.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок 25 кг",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 25.0,
+        "unit": "кг"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "0,25 кг/м² при заделке стыков ГКЛ; 0,8–1,0 кг/м² при сплошном шпаклевании слоем 1 мм",
+        "rates": [
+          {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "кг/м²"
+          },
+          {
+            "min": 0.8,
+            "max": 1.0,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 1,
+        "original_text": "Шпаклёвка Knauf Fugen 25 кг — медиана 716 ₽/мешок 25 кг — расход: 0,25 кг/м² при заделке стыков ГКЛ; 0,8–1,0 кг/м² при сплошном шпаклевании слоем 1 мм"
+      }
+    },
+    {
+      "id": "gruntovka_glubokogo_proniknoveniya_10_l",
+      "name": "Грунтовка глубокого проникновения 10 л",
+      "category": "primers_and_paints",
+      "price": {
+        "value": 1050.0,
+        "currency": "RUB",
+        "sale_unit": "канистра",
+        "sale_unit_original": "канистра 10 л",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 10.0,
+        "unit": "л"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "100–200 мл/м² (0,1–0,2 л/м²)",
+        "rates": [
+          {
+            "min": 100.0,
+            "max": 200.0,
+            "unit": "мл/м²"
+          },
+          {
+            "min": 0.1,
+            "max": 0.2,
+            "unit": "л/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 2,
+        "original_text": "Грунтовка глубокого проникновения 10 л — медиана 1 050 ₽/канистра 10 л — расход: 100–200 мл/м² (0,1–0,2 л/м²)"
+      }
+    },
+    {
+      "id": "gruntovka_biozashchitnaya_gotovaya_10_l",
+      "name": "Грунтовка биозащитная готовая, 10 л",
+      "category": "primers_and_paints",
+      "price": {
+        "value": 789.0,
+        "currency": "RUB",
+        "sale_unit": "канистра",
+        "sale_unit_original": "канистра 10 л",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 10.0,
+        "unit": "л"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "50–100 г/м² (ориентир по аналогичной грунтовке ЛАКРА)",
+        "rates": [
+          {
+            "min": 50.0,
+            "max": 100.0,
+            "unit": "г/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 3,
+        "original_text": "Грунтовка биозащитная готовая, 10 л — медиана 789 ₽/канистра 10 л — расход: 50–100 г/м² (ориентир по аналогичной грунтовке ЛАКРА)"
+      }
+    },
+    {
+      "id": "kraska_interernaya_dlya_sten_10_l",
+      "name": "Краска интерьерная для стен 10 л",
+      "category": "primers_and_paints",
+      "price": {
+        "value": 3590.0,
+        "currency": "RUB",
+        "sale_unit": "ведро",
+        "sale_unit_original": "ведро 10 л",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 10.0,
+        "unit": "л"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "130–150 г/м² за один слой",
+        "rates": [
+          {
+            "min": 130.0,
+            "max": 150.0,
+            "unit": "г/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 4,
+        "original_text": "Краска интерьерная для стен 10 л — медиана 3 590 ₽/ведро 10 л — расход: 130–150 г/м² за один слой"
+      }
+    },
+    {
+      "id": "kraska_potolochnaya_matovaya_belaya_10_l",
+      "name": "Краска потолочная матовая белая, 10 л",
+      "category": "primers_and_paints",
+      "price": {
+        "value": 2635.5,
+        "currency": "RUB",
+        "sale_unit": "ведро",
+        "sale_unit_original": "ведро 10 л",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 10.0,
+        "unit": "л"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "120–150 мл/м² за один слой (ориентир по водоэмульсионной краске)",
+        "rates": [
+          {
+            "min": 120.0,
+            "max": 150.0,
+            "unit": "мл/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 5,
+        "original_text": "Краска потолочная матовая белая, 10 л — медиана 2 635,50 ₽/ведро 10 л — расход: 120–150 мл/м² за один слой (ориентир по водоэмульсионной краске)"
+      }
+    },
+    {
+      "id": "shtukaturka_mineralnaya_koroed_25_kg",
+      "name": "Штукатурка минеральная «короед» 25 кг",
+      "category": "plaster_and_putty",
+      "price": {
+        "value": 821.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок 25 кг",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 25.0,
+        "unit": "кг"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "2–3 кг/м² (зависит от зерна)",
+        "rates": [
+          {
+            "min": 2.0,
+            "max": 3.0,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 6,
+        "original_text": "Штукатурка минеральная «короед» 25 кг — медиана 821 ₽/мешок 25 кг — расход: 2–3 кг/м² (зависит от зерна)"
+      }
+    },
+    {
+      "id": "shtukaturka_knauf_rotband_30_kg",
+      "name": "Штукатурка Knauf Rotband 30 кг",
+      "category": "plaster_and_putty",
+      "price": {
+        "value": 515.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок 30 кг",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 30.0,
+        "unit": "кг"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "8,5 кг/м² при слое 10 мм",
+        "rates": [
+          {
+            "min": 8.5,
+            "max": 8.5,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 7,
+        "original_text": "Штукатурка Knauf Rotband 30 кг — медиана 515 ₽/мешок 30 кг — расход: 8,5 кг/м² при слое 10 мм"
+      }
+    },
+    {
+      "id": "steklokholst_malyarnyy_40_g_m_rulon_50_m",
+      "name": "Стеклохолст малярный 40 г/м², рулон 50 м²",
+      "category": "wallpaper_and_wallcoverings",
+      "price": {
+        "value": 2121.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон 50 м²",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 50.0,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется (рулонная площадь)",
+        "rates": []
+      },
+      "source": {
+        "line": 8,
+        "original_text": "Стеклохолст малярный 40 г/м², рулон 50 м² — медиана 2 121 ₽/рулон 50 м² — норма расхода не требуется (рулонная площадь)"
+      }
+    },
+    {
+      "id": "setka_malyarnaya_steklotkanevaya_2x2_mm_45_50_g_m",
+      "name": "Сетка малярная стеклотканевая 2x2 мм, 45–50 г/м²",
+      "category": "wallpaper_and_wallcoverings",
+      "price": {
+        "value": 1248.5,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон 50 м²",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 50.0,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 9,
+        "original_text": "Сетка малярная стеклотканевая 2x2 мм, 45–50 г/м² — медиана 1 248,50 ₽/рулон 50 м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kley_dlya_flizelinovykh_oboev_250_g",
+      "name": "Клей для флизелиновых обоев 250 г",
+      "category": "wallpaper_and_wallcoverings",
+      "price": {
+        "value": 329.0,
+        "currency": "RUB",
+        "sale_unit": "пачка",
+        "sale_unit_original": "пачка 250 г",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 250.0,
+        "unit": "г"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "упаковка 250 г на ~35–45 м² (ориентир по аналогичным клеям)",
+        "rates": []
+      },
+      "source": {
+        "line": 10,
+        "original_text": "Клей для флизелиновых обоев 250 г — медиана 329 ₽/пачка 250 г — расход: упаковка 250 г на ~35–45 м² (ориентир по аналогичным клеям)"
+      }
+    },
+    {
+      "id": "oboi_vinilovye_na_flizelinovoy_osnove_1_06_10_m",
+      "name": "Обои виниловые на флизелиновой основе, 1,06 × 10 м",
+      "category": "wallpaper_and_wallcoverings",
+      "price": {
+        "value": 2190.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 11,
+        "original_text": "Обои виниловые на флизелиновой основе, 1,06 × 10 м — медиана 2 190 ₽/рулон — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "oboi_bumazhnye_dvukhsloynye_0_53_10_m",
+      "name": "Обои бумажные двухслойные, 0,53 × 10 м",
+      "category": "wallpaper_and_wallcoverings",
+      "price": {
+        "value": 403.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 12,
+        "original_text": "Обои бумажные двухслойные, 0,53 × 10 м — медиана 403 ₽/рулон — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "oboi_flizelinovye_pod_pokrasku_1_06_25_m",
+      "name": "Обои флизелиновые под покраску, 1,06 × 25 м",
+      "category": "wallpaper_and_wallcoverings",
+      "price": {
+        "value": 3105.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 13,
+        "original_text": "Обои флизелиновые под покраску, 1,06 × 25 м — медиана 3 105 ₽/рулон — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kley_universalnyy_dlya_bumazhnykh_i_legkikh_vinilovykh_oboev_250_g",
+      "name": "Клей универсальный для бумажных и лёгких виниловых обоев, 250 г",
+      "category": "wallpaper_and_wallcoverings",
+      "price": {
+        "value": 538.0,
+        "currency": "RUB",
+        "sale_unit": "пачка",
+        "sale_unit_original": "пачка",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 250.0,
+        "unit": "г",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "130–200 мл/м²",
+        "rates": [
+          {
+            "min": 130.0,
+            "max": 200.0,
+            "unit": "мл/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 14,
+        "original_text": "Клей универсальный для бумажных и лёгких виниловых обоев, 250 г — медиана 538 ₽/пачка — расход: 130–200 мл/м²"
+      }
+    },
+    {
+      "id": "laminat_32_klassa_8_mm",
+      "name": "Ламинат 32 класса, 8 мм",
+      "category": "flooring",
+      "price": {
+        "value": 748.0,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 15,
+        "original_text": "Ламинат 32 класса, 8 мм — медиана 748 ₽/м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "podlozhka_xps_listovaya_3_mm_10_m",
+      "name": "Подложка XPS листовая, 3 мм, 10 м²",
+      "category": "flooring",
+      "price": {
+        "value": 2275.5,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упаковка",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 16,
+        "original_text": "Подложка XPS листовая, 3 мм, 10 м² — медиана 2 275,50 ₽/упаковка — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "plintus_napolnyy_pvkh_2_5_m",
+      "name": "Плинтус напольный ПВХ, 2,5 м",
+      "category": "flooring",
+      "price": {
+        "value": 211.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "штука",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 17,
+        "original_text": "Плинтус напольный ПВХ, 2,5 м — медиана 211 ₽/штука — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "parketnaya_doska_dub_14_mm",
+      "name": "Паркетная доска, дуб, 14 мм",
+      "category": "flooring",
+      "price": {
+        "value": 4610.0,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 18,
+        "original_text": "Паркетная доска, дуб, 14 мм — медиана 4 610 ₽/м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kley_parketnyy_vodno_dispersionnyy_5_kg",
+      "name": "Клей паркетный водно-дисперсионный, 5 кг",
+      "category": "flooring",
+      "price": {
+        "value": 2659.0,
+        "currency": "RUB",
+        "sale_unit": "ведро",
+        "sale_unit_original": "ведро",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 5.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма зависит от основания, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 19,
+        "original_text": "Клей паркетный водно-дисперсионный, 5 кг — медиана 2 659 ₽/ведро — норма зависит от основания, уточняется"
+      }
+    },
+    {
+      "id": "linoleum_bytovoy_klass_22_23_shirina_3_3_5_m",
+      "name": "Линолеум бытовой, класс 22–23, ширина 3–3,5 м",
+      "category": "flooring",
+      "price": {
+        "value": 525.0,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 20,
+        "original_text": "Линолеум бытовой, класс 22–23, ширина 3–3,5 м — медиана 525 ₽/м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kley_vodno_dispersionnyy_dlya_bytovogo_pvkh_linoleuma_5_kg",
+      "name": "Клей водно-дисперсионный для бытового ПВХ-линолеума, 5 кг",
+      "category": "flooring",
+      "price": {
+        "value": 2459.38,
+        "currency": "RUB",
+        "sale_unit": "ведро",
+        "sale_unit_original": "ведро",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 5.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма зависит от основания, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 21,
+        "original_text": "Клей водно-дисперсионный для бытового ПВХ-линолеума, 5 кг — медиана 2 459,38 ₽/ведро — норма зависит от основания, уточняется"
+      }
+    },
+    {
+      "id": "plintus_derevyannyy_shponirovannyy_70_mm",
+      "name": "Плинтус деревянный/шпонированный, 70 мм",
+      "category": "flooring",
+      "price": {
+        "value": 511.0,
+        "currency": "RUB",
+        "sale_unit": "м",
+        "sale_unit_original": "м.п.",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 22,
+        "original_text": "Плинтус деревянный/шпонированный, 70 мм — медиана 511 ₽/м.п. — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "parket_shtuchnyy_dubovyy_22_mm_standartnaya_sortnost",
+      "name": "Паркет штучный дубовый, 22 мм, стандартная сортность",
+      "category": "flooring",
+      "price": {
+        "value": 3950.0,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 23,
+        "original_text": "Паркет штучный дубовый, 22 мм, стандартная сортность — медиана 3 950 ₽/м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "lak_parketnyy_odnokomponentnyy_vodnyy_polumatovyy_5_l",
+      "name": "Лак паркетный однокомпонентный водный полуматовый, 5 л",
+      "category": "primers_and_paints",
+      "price": {
+        "value": 4300.0,
+        "currency": "RUB",
+        "sale_unit": "ведро",
+        "sale_unit_original": "ведро",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 5.0,
+        "unit": "л",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма зависит от впитываемости, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 24,
+        "original_text": "Лак паркетный однокомпонентный водный полуматовый, 5 л — медиана 4 300 ₽/ведро — норма зависит от впитываемости, уточняется"
+      }
+    },
+    {
+      "id": "plintus_napolnyy_mdf_80_mm_2_4_m",
+      "name": "Плинтус напольный МДФ, 80 мм, 2,4 м",
+      "category": "flooring",
+      "price": {
+        "value": 656.4,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "штука",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 25,
+        "original_text": "Плинтус напольный МДФ, 80 мм, 2,4 м — медиана 656,40 ₽/штука — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "keramicheskaya_plitka_nastennaya_massovyy_segment",
+      "name": "Керамическая плитка настенная, массовый сегмент",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 1680.0,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 26,
+        "original_text": "Керамическая плитка настенная, массовый сегмент — медиана 1 680 ₽/м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "plitochnyy_kley_knauf_flizen_25_kg",
+      "name": "Плиточный клей Knauf Флизен 25 кг",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 442.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок 25 кг",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 25.0,
+        "unit": "кг"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "1,7–4,7 кг/м² (зависит от размера плитки)",
+        "rates": [
+          {
+            "min": 1.7,
+            "max": 4.7,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 27,
+        "original_text": "Плиточный клей Knauf Флизен 25 кг — медиана 442 ₽/мешок 25 кг — расход: 1,7–4,7 кг/м² (зависит от размера плитки)"
+      }
+    },
+    {
+      "id": "zatirka_tsementnaya_ceresit_ce_33_2_kg",
+      "name": "Затирка цементная Ceresit CE 33, 2 кг",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 398.5,
+        "currency": "RUB",
+        "sale_unit": "пачка",
+        "sale_unit_original": "пачка 2 кг",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 2.0,
+        "unit": "кг"
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "0,4–0,7 кг/м² (зависит от размера плитки и шва)",
+        "rates": [
+          {
+            "min": 0.4,
+            "max": 0.7,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 28,
+        "original_text": "Затирка цементная Ceresit CE 33, 2 кг — медиана 398,50 ₽/пачка 2 кг — расход: 0,4–0,7 кг/м² (зависит от размера плитки и шва)"
+      }
+    },
+    {
+      "id": "gruntovka_betonokontakt_10_l",
+      "name": "Грунтовка бетоноконтакт 10 л",
+      "category": "primers_and_paints",
+      "price": {
+        "value": 1760.0,
+        "currency": "RUB",
+        "sale_unit": "канистра",
+        "sale_unit_original": "канистра 10 л",
+        "price_type": "median"
+      },
+      "package": {
+        "quantity": 10.0,
+        "unit": "л"
+      },
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма расхода зависит от основания, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 29,
+        "original_text": "Грунтовка бетоноконтакт 10 л — медиана 1 760 ₽/канистра 10 л — норма расхода зависит от основания, уточняется"
+      }
+    },
+    {
+      "id": "gkl_vlagostoykiy_12_5_mm_list_3_m",
+      "name": "ГКЛ влагостойкий 12,5 мм, лист 3 м²",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 460.0,
+        "currency": "RUB",
+        "sale_unit": "лист",
+        "sale_unit_original": "лист",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 30,
+        "original_text": "ГКЛ влагостойкий 12,5 мм, лист 3 м² — медиана 460 ₽/лист — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "profil_potolochnyy_pp_60_27_3_m_0_6_mm",
+      "name": "Профиль потолочный ПП 60/27, 3 м, 0,6 мм",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 257.5,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "штука",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 31,
+        "original_text": "Профиль потолочный ПП 60/27, 3 м, 0,6 мм — медиана 257,50 ₽/штука — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "polotno_pvkh_beloe_matovoe_ograpunennoe",
+      "name": "Полотно ПВХ белое матовое, ограпуненное",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 160.0,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 32,
+        "original_text": "Полотно ПВХ белое матовое, ограпуненное — медиана 160 ₽/м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "baget_pvkh_stenovoy_garpunnyy_dlya_natyazhnogo_potolka",
+      "name": "Багет ПВХ стеновой гарпунный для натяжного потолка",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 27.4,
+        "currency": "RUB",
+        "sale_unit": "м",
+        "sale_unit_original": "м.п.",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 33,
+        "original_text": "Багет ПВХ стеновой гарпунный для натяжного потолка — медиана 27,40 ₽/м.п. — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "panel_pvkh_2700_250_8_9_mm",
+      "name": "Панель ПВХ 2700 × 250 × 8–9 мм",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 407.4,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 34,
+        "original_text": "Панель ПВХ 2700 × 250 × 8–9 мм — медиана 407,40 ₽/м² — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "plintus_potolochnyy_pvkh_dlya_paneley_3_m",
+      "name": "Плинтус потолочный ПВХ для панелей, 3 м",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 124.5,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "штука",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 35,
+        "original_text": "Плинтус потолочный ПВХ для панелей, 3 м — медиана 124,50 ₽/штука — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "plintus_potolochnyy_dekorativnyy_iz_penopolistirola_35_50_mm_2_m",
+      "name": "Плинтус потолочный декоративный из пенополистирола, 35–50 мм, 2 м",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 46.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "штука",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 36,
+        "original_text": "Плинтус потолочный декоративный из пенополистирола, 35–50 мм, 2 м — медиана 46 ₽/штука — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "dvernoy_blok_mezhkomnatnyy_standartnyy_komplekt",
+      "name": "Дверной блок межкомнатный, стандартный комплект",
+      "category": "doors",
+      "price": {
+        "value": 14657.0,
+        "currency": "RUB",
+        "sale_unit": "комплект",
+        "sale_unit_original": "комплект",
+        "price_type": "median"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 37,
+        "original_text": "Дверной блок межкомнатный, стандартный комплект — медиана 14 657 ₽/комплект — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "truba_polipropilenovaya_ppr_pn20_25_mm",
+      "name": "Труба полипропиленовая PPR PN20 25 мм",
+      "category": "plumbing",
+      "price": {
+        "value": 90.0,
+        "currency": "RUB",
+        "sale_unit": "м",
+        "sale_unit_original": "м",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 38,
+        "original_text": "Труба полипропиленовая PPR PN20 25 мм — цена 90 ₽/м — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "mufta_polipropilenovaya_ppr_25_mm",
+      "name": "Муфта полипропиленовая PPR 25 мм",
+      "category": "plumbing",
+      "price": {
+        "value": 9.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 39,
+        "original_text": "Муфта полипропиленовая PPR 25 мм — цена 9 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "ugol_polipropilenovyy_ppr_25_1_2_vr",
+      "name": "Угол полипропиленовый PPR 25 × 1/2″ ВР",
+      "category": "plumbing",
+      "price": {
+        "value": 80.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 40,
+        "original_text": "Угол полипропиленовый PPR 25 × 1/2″ ВР — цена 80 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "troynik_polipropilenovyy_kombinirovannyy_25_1_2_nr",
+      "name": "Тройник полипропиленовый комбинированный 25 × 1/2″ НР",
+      "category": "plumbing",
+      "price": {
+        "value": 116.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 41,
+        "original_text": "Тройник полипропиленовый комбинированный 25 × 1/2″ НР — цена 116 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kran_sharovoy_muftovyy_1_2",
+      "name": "Кран шаровой муфтовый 1/2″",
+      "category": "plumbing",
+      "price": {
+        "value": 343.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 42,
+        "original_text": "Кран шаровой муфтовый 1/2″ — цена 343 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "smesitel_dlya_vanny_byudzhetnyy_segment",
+      "name": "Смеситель для ванны (бюджетный сегмент)",
+      "category": "plumbing",
+      "price": {
+        "value": 3510.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 43,
+        "original_text": "Смеситель для ванны (бюджетный сегмент) — цена 3 510 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "smesitel_dlya_kukhni_byudzhetnyy_segment",
+      "name": "Смеситель для кухни (бюджетный сегмент)",
+      "category": "plumbing",
+      "price": {
+        "value": 3200.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 44,
+        "original_text": "Смеситель для кухни (бюджетный сегмент) — цена 3 200 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "unitaz_keramicheskiy_napolnyy_massovyy_segment",
+      "name": "Унитаз керамический напольный (массовый сегмент)",
+      "category": "plumbing",
+      "price": {
+        "value": 5225.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 45,
+        "original_text": "Унитаз керамический напольный (массовый сегмент) — цена 5 225 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "rakovina_keramicheskaya_massovyy_segment",
+      "name": "Раковина керамическая (массовый сегмент)",
+      "category": "plumbing",
+      "price": {
+        "value": 2881.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 46,
+        "original_text": "Раковина керамическая (массовый сегмент) — цена 2 881 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "vanna_stalnaya_150_170_sm",
+      "name": "Ванна стальная 150–170 см",
+      "category": "plumbing",
+      "price": {
+        "value": 6000.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 47,
+        "original_text": "Ванна стальная 150–170 см — цена 6 000 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "dushevaya_kabina_90_90_sm_gotovaya",
+      "name": "Душевая кабина 90×90 см (готовая)",
+      "category": "plumbing",
+      "price": {
+        "value": 18000.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 48,
+        "original_text": "Душевая кабина 90×90 см (готовая) — цена 18 000 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kabel_vvgng_ls_3_1_5",
+      "name": "Кабель ВВГнг-LS 3×1,5",
+      "category": "electrical",
+      "price": {
+        "value": 65.62,
+        "currency": "RUB",
+        "sale_unit": "м",
+        "sale_unit_original": "м",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 49,
+        "original_text": "Кабель ВВГнг-LS 3×1,5 — цена 65,62 ₽/м — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kabel_vvgng_ls_3_2_5",
+      "name": "Кабель ВВГнг-LS 3×2,5",
+      "category": "electrical",
+      "price": {
+        "value": 96.44,
+        "currency": "RUB",
+        "sale_unit": "м",
+        "sale_unit_original": "м",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 50,
+        "original_text": "Кабель ВВГнг-LS 3×2,5 — цена 96,44 ₽/м — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "avtomaticheskiy_vyklyuchatel_1p_16a_c",
+      "name": "Автоматический выключатель 1P 16А C",
+      "category": "electrical",
+      "price": {
+        "value": 258.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 51,
+        "original_text": "Автоматический выключатель 1P 16А C — цена 258 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "uzo_dvukhpolyusnoe_40a_30ma",
+      "name": "УЗО двухполюсное 40А 30мА",
+      "category": "electrical",
+      "price": {
+        "value": 2073.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 52,
+        "original_text": "УЗО двухполюсное 40А 30мА — цена 2 073 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "profil_napravlyayushchiy_pn_27_28_3_m",
+      "name": "Профиль направляющий ПН-27/28, 3 м",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 110.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 53,
+        "original_text": "Профиль направляющий ПН-27/28, 3 м — цена 110 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "profil_stoechnyy_ps_50_50_3_m",
+      "name": "Профиль стоечный ПС-50/50, 3 м",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 225.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 54,
+        "original_text": "Профиль стоечный ПС-50/50, 3 м — цена 225 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "podrozetnik_dlya_betona_glubokiy_45_mm",
+      "name": "Подрозетник для бетона (глубокий, 45 мм)",
+      "category": "electrical",
+      "price": {
+        "value": 25.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 55,
+        "original_text": "Подрозетник для бетона (глубокий, 45 мм) — цена 25 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "raspredelitelnaya_korobka_dlya_skrytoy_provodki",
+      "name": "Распределительная коробка для скрытой проводки",
+      "category": "electrical",
+      "price": {
+        "value": 35.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 56,
+        "original_text": "Распределительная коробка для скрытой проводки — цена 35 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "gofra_pvkh_s_zondom_d16_mm_50_m",
+      "name": "Гофра ПВХ с зондом d16 мм, 50 м",
+      "category": "electrical",
+      "price": {
+        "value": 1100.0,
+        "currency": "RUB",
+        "sale_unit": "бухта",
+        "sale_unit_original": "бухта",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 57,
+        "original_text": "Гофра ПВХ с зондом d16 мм, 50 м — цена 1 100 ₽/бухта — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "rozetka_s_zazemleniem_so_shtorkami_mekhanizm",
+      "name": "Розетка с заземлением со шторками (механизм)",
+      "category": "electrical",
+      "price": {
+        "value": 217.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 58,
+        "original_text": "Розетка с заземлением со шторками (механизм) — цена 217 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "ramka_odnopostovaya",
+      "name": "Рамка однопостовая",
+      "category": "electrical",
+      "price": {
+        "value": 54.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 59,
+        "original_text": "Рамка однопостовая — цена 54 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "vyklyuchatel_odnoklavishnyy_mekhanizm",
+      "name": "Выключатель одноклавишный (механизм)",
+      "category": "electrical",
+      "price": {
+        "value": 167.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 60,
+        "original_text": "Выключатель одноклавишный (механизм) — цена 167 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "klemma_wago_221_3_kontakta_5_sht",
+      "name": "Клемма WAGO 221 (3 контакта, 5 шт)",
+      "category": "electrical",
+      "price": {
+        "value": 120.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 61,
+        "original_text": "Клемма WAGO 221 (3 контакта, 5 шт) — цена 120 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "lenta_fum_12_mm_10_m",
+      "name": "Лента ФУМ 12 мм × 10 м",
+      "category": "plumbing",
+      "price": {
+        "value": 10.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 62,
+        "original_text": "Лента ФУМ 12 мм × 10 м — цена 10 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "len_santekhnicheskiy_chesanyy_20_g",
+      "name": "Лён сантехнический чесаный 20 г",
+      "category": "plumbing",
+      "price": {
+        "value": 26.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 63,
+        "original_text": "Лён сантехнический чесаный 20 г — цена 26 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "klipsa_zashchelka_dlya_truby_25_mm",
+      "name": "Клипса-защёлка для трубы 25 мм",
+      "category": "plumbing",
+      "price": {
+        "value": 3.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 64,
+        "original_text": "Клипса-защёлка для трубы 25 мм — цена 3 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "podves_pryamoy_dlya_gkl",
+      "name": "Подвес прямой для ГКЛ",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 10.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 65,
+        "original_text": "Подвес прямой для ГКЛ — цена 10 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "samorez_po_metallu_3_5_25_mm_100_sht",
+      "name": "Саморез по металлу 3,5 × 25 мм (100 шт)",
+      "category": "fasteners",
+      "price": {
+        "value": 150.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 66,
+        "original_text": "Саморез по металлу 3,5 × 25 мм (100 шт) — цена 150 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "dyubel_gvozd_6_40_mm_100_sht",
+      "name": "Дюбель-гвоздь 6 × 40 мм (100 шт)",
+      "category": "fasteners",
+      "price": {
+        "value": 200.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 67,
+        "original_text": "Дюбель-гвоздь 6 × 40 мм (100 шт) — цена 200 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "serpyanka_lenta_dlya_shvov_gkl_50_m",
+      "name": "Серпянка (лента для швов ГКЛ) 50 м",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 180.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 68,
+        "original_text": "Серпянка (лента для швов ГКЛ) 50 м — цена 180 ₽/рулон — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shpaklevka_dlya_shvov_gkl_knauf_uniflot_25_kg",
+      "name": "Шпаклёвка для швов ГКЛ Knauf Унифлот 25 кг",
+      "category": "plaster_and_putty",
+      "price": {
+        "value": 1250.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок",
+        "price_type": "listed"
+      },
+      "package": {
+        "quantity": 25.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма расхода уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 69,
+        "original_text": "Шпаклёвка для швов ГКЛ Knauf Унифлот 25 кг — цена 1 250 ₽/мешок — норма расхода уточняется"
+      }
+    },
+    {
+      "id": "nalivnoy_pol_samovyravnivayushchiysya_20_kg",
+      "name": "Наливной пол самовыравнивающийся 20 кг",
+      "category": "plaster_and_putty",
+      "price": {
+        "value": 450.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок",
+        "price_type": "listed"
+      },
+      "package": {
+        "quantity": 20.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "1,6–1,7 кг/м² при слое 1 мм",
+        "rates": [
+          {
+            "min": 1.6,
+            "max": 1.7,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 70,
+        "original_text": "Наливной пол самовыравнивающийся 20 кг — цена 450 ₽/мешок — расход: 1,6–1,7 кг/м² при слое 1 мм"
+      }
+    },
+    {
+      "id": "shtukaturka_startovaya_gipsovaya_30_kg",
+      "name": "Штукатурка стартовая гипсовая 30 кг",
+      "category": "plaster_and_putty",
+      "price": {
+        "value": 450.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок",
+        "price_type": "listed"
+      },
+      "package": {
+        "quantity": 30.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "~9 кг/м² при слое 10 мм (ориентир по гипсовой штукатурке)",
+        "rates": [
+          {
+            "min": 9.0,
+            "max": 9.0,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 71,
+        "original_text": "Штукатурка стартовая гипсовая 30 кг — цена 450 ₽/мешок — расход: ~9 кг/м² при слое 10 мм (ориентир по гипсовой штукатурке)"
+      }
+    },
+    {
+      "id": "malyarnyy_skotch_48_mm_50_m",
+      "name": "Малярный скотч 48 мм × 50 м",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 80.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 72,
+        "original_text": "Малярный скотч 48 мм × 50 м — цена 80 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "ukryvnaya_plenka_s_malyarnoy_lentoy_2_7_17_m",
+      "name": "Укрывная плёнка с малярной лентой 2,7 × 17 м",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 260.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 73,
+        "original_text": "Укрывная плёнка с малярной лентой 2,7 × 17 м — цена 260 ₽/рулон — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "valik_poliakrilovyy_250_mm",
+      "name": "Валик полиакриловый 250 мм",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 250.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 74,
+        "original_text": "Валик полиакриловый 250 мм — цена 250 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "kist_ploskaya_50_mm",
+      "name": "Кисть плоская 50 мм",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 80.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 75,
+        "original_text": "Кисть плоская 50 мм — цена 80 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shpatel_100_mm",
+      "name": "Шпатель 100 мм",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 120.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 76,
+        "original_text": "Шпатель 100 мм — цена 120 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shpatel_350_mm",
+      "name": "Шпатель 350 мм",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 250.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 77,
+        "original_text": "Шпатель 350 мм — цена 250 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "vedro_stroitelnoe_12_l",
+      "name": "Ведро строительное 12 л",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 120.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 78,
+        "original_text": "Ведро строительное 12 л — цена 120 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "mikser_stroitelnyy_nasadka",
+      "name": "Миксер строительный (насадка)",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 400.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 79,
+        "original_text": "Миксер строительный (насадка) — цена 400 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "uroven_stroitelnyy_60_sm",
+      "name": "Уровень строительный 60 см",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 600.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 80,
+        "original_text": "Уровень строительный 60 см — цена 600 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "ruletka_5_m",
+      "name": "Рулетка 5 м",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 150.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 81,
+        "original_text": "Рулетка 5 м — цена 150 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "podokonnik_pvkh_150_1000_mm",
+      "name": "Подоконник ПВХ 150 × 1000 мм",
+      "category": "other_components",
+      "price": {
+        "value": 200.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 82,
+        "original_text": "Подоконник ПВХ 150 × 1000 мм — цена 200 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "otkos_plastikovyy_komplekt",
+      "name": "Откос пластиковый (комплект)",
+      "category": "other_components",
+      "price": {
+        "value": 500.0,
+        "currency": "RUB",
+        "sale_unit": "комплект",
+        "sale_unit_original": "комплект",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 83,
+        "original_text": "Откос пластиковый (комплект) — цена 500 ₽/комплект — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "meshki_dlya_stroitelnogo_musora_70_l_10_sht",
+      "name": "Мешки для строительного мусора 70 л, 10 шт",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 100.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 84,
+        "original_text": "Мешки для строительного мусора 70 л, 10 шт — цена 100 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "meshki_dlya_stroitelnogo_musora_polipropilenovye_55_95_sm_1_sht",
+      "name": "Мешки для строительного мусора полипропиленовые 55×95 см, 1 шт",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 12.2,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 85,
+        "original_text": "Мешки для строительного мусора полипропиленовые 55×95 см, 1 шт — цена 12,20 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "perchatki_kh_b_s_pvkh_pokrytiem_5_nitey",
+      "name": "Перчатки х/б с ПВХ покрытием, 5 нитей",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 19.0,
+        "currency": "RUB",
+        "sale_unit": "пара",
+        "sale_unit_original": "пара",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 86,
+        "original_text": "Перчатки х/б с ПВХ покрытием, 5 нитей — цена 19 ₽/пара — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "tsement_m500_50_kg",
+      "name": "Цемент М500, 50 кг",
+      "category": "building_mixes",
+      "price": {
+        "value": 365.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок",
+        "price_type": "listed"
+      },
+      "package": {
+        "quantity": 50.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма расхода зависит от раствора, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 87,
+        "original_text": "Цемент М500, 50 кг — цена 365 ₽/мешок — норма расхода зависит от раствора, уточняется"
+      }
+    },
+    {
+      "id": "pesok_stroitelnyy_40_kg",
+      "name": "Песок строительный, 40 кг",
+      "category": "building_mixes",
+      "price": {
+        "value": 180.0,
+        "currency": "RUB",
+        "sale_unit": "мешок",
+        "sale_unit_original": "мешок",
+        "price_type": "listed"
+      },
+      "package": {
+        "quantity": 40.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма расхода зависит от раствора, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 88,
+        "original_text": "Песок строительный, 40 кг — цена 180 ₽/мешок — норма расхода зависит от раствора, уточняется"
+      }
+    },
+    {
+      "id": "rastvor_kladochnyy_tsementnyy_m100",
+      "name": "Раствор кладочный цементный М100",
+      "category": "building_mixes",
+      "price": {
+        "value": 5082.92,
+        "currency": "RUB",
+        "sale_unit": "м³",
+        "sale_unit_original": "м³",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма расхода зависит от кладки, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 89,
+        "original_text": "Раствор кладочный цементный М100 — цена 5 082,92 ₽/м³ — норма расхода зависит от кладки, уточняется"
+      }
+    },
+    {
+      "id": "gidroizolyatsiya_obmazochnaya_odnokomponentnaya_25_kg",
+      "name": "Гидроизоляция обмазочная однокомпонентная, 25 кг",
+      "category": "building_mixes",
+      "price": {
+        "value": 1183.0,
+        "currency": "RUB",
+        "sale_unit": "ведро",
+        "sale_unit_original": "ведро",
+        "price_type": "listed"
+      },
+      "package": {
+        "quantity": 25.0,
+        "unit": "кг",
+        "inferred_from_name": true
+      },
+      "consumption": {
+        "status": "specified",
+        "description": "1,4–1,7 кг/м² при слое 1 мм",
+        "rates": [
+          {
+            "min": 1.4,
+            "max": 1.7,
+            "unit": "кг/м²"
+          }
+        ]
+      },
+      "source": {
+        "line": 90,
+        "original_text": "Гидроизоляция обмазочная однокомпонентная, 25 кг — цена 1 183 ₽/ведро — расход: 1,4–1,7 кг/м² при слое 1 мм"
+      }
+    },
+    {
+      "id": "lenta_armiruyushchaya_dlya_shvov_52_mm_38_m",
+      "name": "Лента армирующая для швов, 52 мм × 38 м",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 669.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 91,
+        "original_text": "Лента армирующая для швов, 52 мм × 38 м — цена 669 ₽/рулон — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "montazhnaya_pena_professionalnaya_750_ml",
+      "name": "Монтажная пена (профессиональная, 750 мл)",
+      "category": "other_components",
+      "price": {
+        "value": 824.0,
+        "currency": "RUB",
+        "sale_unit": "л",
+        "sale_unit_original": "л",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "needs_clarification",
+        "description": "норма расхода зависит от шва, уточняется",
+        "rates": []
+      },
+      "source": {
+        "line": 92,
+        "original_text": "Монтажная пена (профессиональная, 750 мл) — цена 824 ₽/л — норма расхода зависит от шва, уточняется"
+      }
+    },
+    {
+      "id": "krestiki_dlya_plitki_1_5_mm_100_sht",
+      "name": "Крестики для плитки 1,5 мм, 100 шт",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 50.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 93,
+        "original_text": "Крестики для плитки 1,5 мм, 100 шт — цена 50 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "krestiki_dlya_plitki_2_mm_200_sht",
+      "name": "Крестики для плитки 2 мм, 200 шт",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 120.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 94,
+        "original_text": "Крестики для плитки 2 мм, 200 шт — цена 120 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "svp_zazhim_vorota_1_4_mm_100_sht",
+      "name": "СВП зажим «Ворота» 1,4 мм, 100 шт",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 185.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 95,
+        "original_text": "СВП зажим «Ворота» 1,4 мм, 100 шт — цена 185 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "svp_zazhim_vorota_1_5_mm_100_sht",
+      "name": "СВП зажим «Ворота» 1,5 мм, 100 шт",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 655.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 96,
+        "original_text": "СВП зажим «Ворота» 1,5 мм, 100 шт — цена 655 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "svp_klin_50_sht",
+      "name": "СВП клин, 50 шт",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 175.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 97,
+        "original_text": "СВП клин, 50 шт — цена 175 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "profil_okantovochnyy_alyuminievyy_pk_11_10_2700_mm",
+      "name": "Профиль окантовочный алюминиевый ПК 11-10, 2700 мм",
+      "category": "tiles_and_tiling",
+      "price": {
+        "value": 580.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 98,
+        "original_text": "Профиль окантовочный алюминиевый ПК 11-10, 2700 мм — цена 580 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "samorez_po_metallu_3_5_35_mm_dlya_gkl_1000_sht",
+      "name": "Саморез по металлу 3,5×35 мм для ГКЛ, 1000 шт",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 579.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 99,
+        "original_text": "Саморез по металлу 3,5×35 мм для ГКЛ, 1000 шт — цена 579 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "samorez_po_metallu_3_5_51_mm_dlya_gkl_1_kg",
+      "name": "Саморез по металлу 3,5×51 мм для ГКЛ, 1 кг",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 3526.0,
+        "currency": "RUB",
+        "sale_unit": "кг",
+        "sale_unit_original": "кг",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 100,
+        "original_text": "Саморез по металлу 3,5×51 мм для ГКЛ, 1 кг — цена 3 526 ₽/кг — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "podves_pryamoy_dlya_pp_60_27_knauf",
+      "name": "Подвес прямой для ПП 60×27 КНАУФ",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 17.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 101,
+        "original_text": "Подвес прямой для ПП 60×27 КНАУФ — цена 17 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "soedinitel_dvukhurovnevyy_knauf",
+      "name": "Соединитель двухуровневый КНАУФ",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 19.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 102,
+        "original_text": "Соединитель двухуровневый КНАУФ — цена 19 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "udlinitel_profiley_60_27_knauf",
+      "name": "Удлинитель профилей 60×27 КНАУФ",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 12.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 103,
+        "original_text": "Удлинитель профилей 60×27 КНАУФ — цена 12 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "lenta_bumazhnaya_dlya_shvov_52_mm_150_m",
+      "name": "Лента бумажная для швов 52 мм × 150 м",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 420.0,
+        "currency": "RUB",
+        "sale_unit": "рулон",
+        "sale_unit_original": "рулон",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 104,
+        "original_text": "Лента бумажная для швов 52 мм × 150 м — цена 420 ₽/рулон — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shurup_tn_25_200_sht",
+      "name": "Шуруп TN 25 (200 шт)",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 200.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 105,
+        "original_text": "Шуруп TN 25 (200 шт) — цена 200 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shurup_tn_35_200_sht",
+      "name": "Шуруп TN 35 (200 шт)",
+      "category": "drywall_and_ceilings",
+      "price": {
+        "value": 230.0,
+        "currency": "RUB",
+        "sale_unit": "упак",
+        "sale_unit_original": "упак",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 106,
+        "original_text": "Шуруп TN 35 (200 шт) — цена 230 ₽/упак — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "din_reyka_l1000_1_mm_otsinkovannaya_iek",
+      "name": "DIN-рейка L1000, 1 мм оцинкованная IEK",
+      "category": "plumbing",
+      "price": {
+        "value": 154.46,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 107,
+        "original_text": "DIN-рейка L1000, 1 мм оцинкованная IEK — цена 154,46 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shchit_shchrn_p_8_ip41_ekf",
+      "name": "Щит ЩРН-П-8 IP41 EKF",
+      "category": "electrical",
+      "price": {
+        "value": 822.84,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 108,
+        "original_text": "Щит ЩРН-П-8 IP41 EKF — цена 822,84 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shchit_shchrn_p_18_ip41_ekf",
+      "name": "Щит ЩРН-П-18 IP41 EKF",
+      "category": "electrical",
+      "price": {
+        "value": 1709.25,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 109,
+        "original_text": "Щит ЩРН-П-18 IP41 EKF — цена 1 709,25 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shchit_shchrn_p_24_slimbox_ip41_ekf",
+      "name": "Щит ЩРН-П-24 SlimBox IP41 EKF",
+      "category": "electrical",
+      "price": {
+        "value": 2451.25,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 110,
+        "original_text": "Щит ЩРН-П-24 SlimBox IP41 EKF — цена 2 451,25 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "shchitok_nastennyy_4_modulya_ip65_dkc",
+      "name": "Щиток настенный 4 модуля IP65 DKC",
+      "category": "electrical",
+      "price": {
+        "value": 1801.83,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 111,
+        "original_text": "Щиток настенный 4 модуля IP65 DKC — цена 1 801,83 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "truba_kanalizatsionnaya_vnutrennyaya_50_2000_mm",
+      "name": "Труба канализационная внутренняя 50×2000 мм",
+      "category": "plumbing",
+      "price": {
+        "value": 256.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 112,
+        "original_text": "Труба канализационная внутренняя 50×2000 мм — цена 256 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "truba_kanalizatsionnaya_vnutrennyaya_110_1000_mm",
+      "name": "Труба канализационная внутренняя 110×1000 мм",
+      "category": "plumbing",
+      "price": {
+        "value": 279.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 113,
+        "original_text": "Труба канализационная внутренняя 110×1000 мм — цена 279 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "troynik_kanalizatsionnyy_perekhodnoy_110_50_87",
+      "name": "Тройник канализационный переходной 110×50/87",
+      "category": "plumbing",
+      "price": {
+        "value": 227.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 114,
+        "original_text": "Тройник канализационный переходной 110×50/87 — цена 227 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "otvod_kanalizatsionnyy_110_50_90",
+      "name": "Отвод канализационный 110×50/90",
+      "category": "plumbing",
+      "price": {
+        "value": 236.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 115,
+        "original_text": "Отвод канализационный 110×50/90 — цена 236 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "sifon_dlya_rakoviny_1_1_2_40",
+      "name": "Сифон для раковины 1 1/2″×40",
+      "category": "plumbing",
+      "price": {
+        "value": 276.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 116,
+        "original_text": "Сифон для раковины 1 1/2″×40 — цена 276 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "nalichnik_komplekt_na_1_dver",
+      "name": "Наличник (комплект на 1 дверь)",
+      "category": "doors",
+      "price": {
+        "value": 800.0,
+        "currency": "RUB",
+        "sale_unit": "комплект",
+        "sale_unit_original": "комплект",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 117,
+        "original_text": "Наличник (комплект на 1 дверь) — цена 800 ₽/комплект — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "petli_2_sht_na_dver",
+      "name": "Петли (2 шт на дверь)",
+      "category": "doors",
+      "price": {
+        "value": 700.0,
+        "currency": "RUB",
+        "sale_unit": "комплект",
+        "sale_unit_original": "комплект",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 118,
+        "original_text": "Петли (2 шт на дверь) — цена 700 ₽/комплект — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "ruchka_dvernaya_falevaya",
+      "name": "Ручка дверная фалевая",
+      "category": "doors",
+      "price": {
+        "value": 800.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 119,
+        "original_text": "Ручка дверная фалевая — цена 800 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "zamok_zashchelka",
+      "name": "Замок-защёлка",
+      "category": "doors",
+      "price": {
+        "value": 450.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 120,
+        "original_text": "Замок-защёлка — цена 450 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "anker_4_kh_segmentnyy_10_mm",
+      "name": "Анкер 4-х сегментный 10 мм",
+      "category": "fasteners",
+      "price": {
+        "value": 30.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 121,
+        "original_text": "Анкер 4-х сегментный 10 мм — цена 30 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "dyubel_universalnyy_5_25_mm",
+      "name": "Дюбель универсальный 5×25 мм",
+      "category": "fasteners",
+      "price": {
+        "value": 4.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 122,
+        "original_text": "Дюбель универсальный 5×25 мм — цена 4 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "samorez_universalnyy_3_16_mm",
+      "name": "Саморез универсальный 3×16 мм",
+      "category": "fasteners",
+      "price": {
+        "value": 3.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 123,
+        "original_text": "Саморез универсальный 3×16 мм — цена 3 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "disk_otreznoy_po_metallu_125_1_2_22_mm_luga",
+      "name": "Диск отрезной по металлу 125×1,2×22 мм Луга",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 29.07,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 124,
+        "original_text": "Диск отрезной по металлу 125×1,2×22 мм Луга — цена 29,07 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "disk_otreznoy_po_metallu_125_1_0_22_mm_luga",
+      "name": "Диск отрезной по металлу 125×1,0×22 мм Луга",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 27.6,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 125,
+        "original_text": "Диск отрезной по металлу 125×1,0×22 мм Луга — цена 27,60 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "krug_zachistnoy_po_metallu_125_6_22_mm_luga",
+      "name": "Круг зачистной по металлу 125×6×22 мм Луга",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 84.21,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 126,
+        "original_text": "Круг зачистной по металлу 125×6×22 мм Луга — цена 84,21 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "sverlo_po_metallu_6_0_mm_hss_matrix",
+      "name": "Сверло по металлу 6,0 мм HSS Matrix",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 67.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 127,
+        "original_text": "Сверло по металлу 6,0 мм HSS Matrix — цена 67 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "sverlo_po_betonu_sds_plus_6_110_mm_praktika",
+      "name": "Сверло по бетону SDS plus 6×110 мм Практика",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 54.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 128,
+        "original_text": "Сверло по бетону SDS plus 6×110 мм Практика — цена 54 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "sverlo_po_derevu_perovoe_10_152_mm_praktika",
+      "name": "Сверло по дереву перовое 10×152 мм Практика",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 54.65,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 129,
+        "original_text": "Сверло по дереву перовое 10×152 мм Практика — цена 54,65 ₽/шт — норма расхода не требуется"
+      }
+    },
+    {
+      "id": "krug_lepestkovyy_tortsevoy_125_mm_a80_luga",
+      "name": "Круг лепестковый торцевой 125 мм A80 Луга",
+      "category": "tools_and_consumables",
+      "price": {
+        "value": 46.0,
+        "currency": "RUB",
+        "sale_unit": "шт",
+        "sale_unit_original": "шт",
+        "price_type": "listed"
+      },
+      "package": null,
+      "consumption": {
+        "status": "not_required",
+        "description": "норма расхода не требуется",
+        "rates": []
+      },
+      "source": {
+        "line": 130,
+        "original_text": "Круг лепестковый торцевой 125 мм A80 Луга — цена 46 ₽/шт — норма расхода не требуется"
+      }
+    }
+  ],
+  "sources": {
+    "consumption": [
+      "Шпаклёвка Knauf Fugen — официальный сайт Knauf: 0,25 кг/м² для стыков ГКЛ; 0,8–1,0 кг/м² при слое 1 мм .",
+      "Грунтовка глубокого проникновения — Plitonit: 100–200 мл/м² ; ЛАКРА: 50–100 г/м² .",
+      "Краска интерьерная — ЛАКРА PROF it: 130–150 г/м² за слой ; водоэмульсионная: 120–150 мл/м² .",
+      "Штукатурка «короед» — таблица расхода: 2–3 кг/м² в зависимости от зерна .",
+      "Штукатурка Rotband — 8,5 кг/м² при слое 10 мм .",
+      "Клей для флизелиновых обоев — Status 250 г: 35–45 м² ; Quelyd 300 г: 35 м² .",
+      "Клей универсальный для бумажных обоев — Момент Классик: 130–170 мл/м² ; Pufas: 200 мл/м² .",
+      "Плиточный клей Knauf Флизен — официальный Knauf: 1,7–4,7 кг/м² в зависимости от размера плитки ; Леруа Мерлен: 0,6 кг/м² при слое 1 мм .",
+      "Затирка Ceresit CE 33 — официальный Ceresit: 0,4–0,7 кг/м² .",
+      "Наливной пол — Plitonit: 1,6–1,7 кг/м² при слое 1 мм .",
+      "Гидроизоляция обмазочная — Plitonit: 1,4–1,6 кг/м² при слое 1 мм ; Vetonit: 1,7 кг/м² .",
+      "Стартовая штукатурка (гипсовая) — ориентир 9 кг/м² при слое 10 мм ."
+    ],
+    "general": [
+      "Цемент, песок, кладочные и гидроизоляционные смеси — прайс ФаМаркет , сметные цены Института , каталог ГазосиликатСтрой .",
+      "Крестики, СВП, плиточные профили — чеки покупок , каталог ДомоЦентр .",
+      "ГКЛ-комплектующие (подвесы, соединители, шурупы, ленты) — прайс Олеколор (КНАУФ) , чек покупки , прайс Поставка-1 .",
+      "Электрощиты и DIN-рейки — каталоги Эрго-2000 , Union-El .",
+      "Канализационные трубы, сифоны, отводы — каталог Сантерм-Урал .",
+      "Дверная фурнитура (ориентировочные расчёты) — калькулятор межкомнатных дверей .",
+      "Крепёж (анкеры, дюбели, саморезы) — каталог Krepmarket .",
+      "Абразивные и отрезные расходники — прайс Минимакс .",
+      "Мешки для мусора и перчатки — прайс STM13 , тендерная документация , прайс ТД Одис .",
+      "Сантехнические расходники (ФУМ-лента, лён, клипсы): прайсы «Минимакс» , «Термотехника» , «Мир Сантехники» , а также данные по клипсам .",
+      "Электроустановочные изделия (розетки, рамки, выключатели): чеки покупок в магазинах Systeme Electric (AtlasDesign) , а также прайс-листы .",
+      "сайт: https://notiss.ru/issledovanie-materialov/"
+    ]
+  },
+  "notes": [
+    "Категории автоматически определены по названиям и могут потребовать ручной проверки.",
+    "Числовые нормы расхода извлечены только там, где указаны явно. Для неоднозначных условий используйте consumption.description.",
+    "Некоторые упаковки определены из названия и отмечены inferred_from_name.",
+    "Сохранены исходные строки для проверки."
+  ]
+}

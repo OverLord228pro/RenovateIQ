@@ -1,6 +1,11 @@
-venv/
+.env
 .venv/
 __pycache__/
 *.pyc
-.env
+
 .idea/
+.pytest_cache/
+estimator_backup/
+evaluation_results/
+.env.*
+!.env.example
