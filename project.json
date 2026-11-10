@@ -1,0 +1,58 @@
+{
+  "start": "2026-11-09",
+  "tasks": [
+    {
+      "id": "prep",
+      "title": "Подготовка",
+      "days": 2,
+      "crew": "general"
+    },
+    {
+      "id": "electric",
+      "title": "Электрика специалистом",
+      "days": 3,
+      "crew": "electrician",
+      "after": [
+        "prep"
+      ]
+    },
+    {
+      "id": "plumbing",
+      "title": "Сантехника специалистом",
+      "days": 2,
+      "crew": "plumber",
+      "after": [
+        "prep"
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Отделка после подтверждения готовности основания",
+      "days": 4,
+      "crew": "general",
+      "after": [
+        "electric",
+        "plumbing"
+      ],
+      "ready": "2026-11-18",
+      "lag_days": 2
+    }
+  ],
+  "crews": {
+    "general": {
+      "unavailable": [
+        "2026-11-19"
+      ]
+    },
+    "electrician": {
+      "unavailable": []
+    },
+    "plumber": {
+      "unavailable": []
+    }
+  },
+  "holidays": [
+    "2026-11-16"
+  ],
+  "deadline": "2026-12-01"
+}
