@@ -8,6 +8,8 @@ class MaterialCalculationError(ValueError):
 
 
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parent.parent / "renovateiq_materials.json"
+LAMINATE_ID = "laminat_32_klassa_8_mm"
+LINOLEUM_ID = "linoleum_bytovoy_klass_22_23_shirina_3_3_5_m"
 
 
 def load_material_catalog(path: str | Path = DEFAULT_CATALOG_PATH) -> MaterialCatalog:
@@ -19,6 +21,8 @@ def load_material_catalog(path: str | Path = DEFAULT_CATALOG_PATH) -> MaterialCa
 def find_material(catalog: MaterialCatalog, material_id: str) -> CatalogMaterial:
     for material in catalog.materials:
         if material.id == material_id:
+            if material.price is None:
+                raise MaterialCalculationError(f"Для «{material.name}» отсутствует цена.")
             if material.price.currency != "RUB":
                 raise MaterialCalculationError(f"Цена «{material.name}» нужна в RUB.")
             return material
@@ -39,8 +43,17 @@ def get_max_rate(material: CatalogMaterial, unit: str) -> Decimal:
 def make_material_item(
     material: CatalogMaterial,
     quantity: Decimal,
+    required_quantity: Decimal,
+    required_unit: str,
+    *,
+    reserve_percent: int = 0,
+    package_count: int | None = None,
+    roll_width_m: Decimal | None = None,
 ) -> MaterialItem:
-    total_cost = (quantity * material.price.value).quantize(
+    price = material.price
+    if price is None:
+        raise MaterialCalculationError(f"Для «{material.name}» отсутствует цена.")
+    total_cost = (quantity * price.value).quantize(
         Decimal("0.01"),
         rounding=ROUND_HALF_UP,
     )
@@ -48,10 +61,21 @@ def make_material_item(
     return MaterialItem(
         name=material.name,
         quantity=float(quantity),
-        unit=material.price.sale_unit,
-        price_per_unit=float(material.price.value),
+        unit=price.sale_unit,
+        price_per_unit=float(price.value),
         total_cost=float(total_cost),
         catalog_material_id=material.id,
+        required_quantity=float(required_quantity),
+        required_unit=required_unit,
+        reserve_percent=reserve_percent,
+        package_size=float(material.package.quantity) if package_count is not None else None,
+        package_count=package_count,
+        package_inferred_from_name=material.package.inferred_from_name
+        if package_count is not None else None,
+        roll_width_m=roll_width_m,
+        price_source=price.source_url or None,
+        price_source_type="supplier_url" if price.source_url else None,
+        price_date=price.as_of,
     )
 
 
@@ -65,6 +89,7 @@ def make_packaged_item(
     if (
         package is None
         or package.unit != package_unit
+        or material.price is None
         or material.price.sale_unit != sale_unit
     ):
         raise MaterialCalculationError(
@@ -73,19 +98,71 @@ def make_packaged_item(
         )
 
     package_count = math.ceil(required_quantity / package.quantity)
-    return make_material_item(material, Decimal(package_count))
+    return make_material_item(
+        material, Decimal(package_count), required_quantity, package_unit,
+        package_count=package_count,
+    )
 
 
 def calculate_laminate_item(
     request: RenovationRequest,
     catalog: MaterialCatalog,
 ) -> MaterialItem:
-    material = find_material(catalog, "laminat_32_klassa_8_mm")
+    material = find_material(catalog, LAMINATE_ID)
     if material.price.sale_unit != "м²":
         raise MaterialCalculationError("Для ламината нужна цена за м².")
 
     quantity = request.floor_area * Decimal("1.10")
-    return make_material_item(material, quantity)
+    package_count = None
+    if material.package is not None:
+        if material.package.unit != "м²":
+            raise MaterialCalculationError("Для ламината нужна площадь пачки в м².")
+        package_count = math.ceil(quantity / material.package.quantity)
+        quantity = package_count * material.package.quantity
+    item = make_material_item(
+        material, quantity, request.floor_area, "м²",
+        reserve_percent=10, package_count=package_count,
+    )
+    if package_count is None:
+        item.data_gaps.append("Площадь пачки ламината не указана. Цена рассчитана по площади с запасом.")
+    return item
+
+
+def calculate_linoleum_item(request: RenovationRequest, catalog: MaterialCatalog) -> MaterialItem:
+    material = find_material(catalog, LINOLEUM_ID)
+    if material.price.sale_unit != "м²":
+        raise MaterialCalculationError("Для линолеума нужна цена за м².")
+    sides = sorted((Decimal(str(request.length)), Decimal(str(request.width))))
+    # Ширина 3,5 м указана в названии этой позиции. Укладку со швом не оцениваем.
+    roll_width = Decimal("3.5")
+    if sides[0] > roll_width:
+        raise MaterialCalculationError("Комнату нельзя покрыть одним полотном шириной 3,5 м.")
+    area = roll_width * sides[1]
+    return make_material_item(
+        material, area * Decimal("1.10"), area, "м²",
+        reserve_percent=10, roll_width_m=roll_width,
+    )
+
+
+def calculate_underlay_item(request: RenovationRequest, catalog: MaterialCatalog) -> MaterialItem:
+    material = find_material(catalog, "podlozhka_xps_listovaya_3_mm_10_m")
+    return make_packaged_item(material, request.floor_area, "м²", "упак")
+
+
+def calculate_baseboard_item(request: RenovationRequest, catalog: MaterialCatalog) -> MaterialItem:
+    material = find_material(catalog, "plintus_napolnyy_pvkh_2_5_m")
+    segments = request.baseboard_segments_m
+    if not segments:
+        raise MaterialCalculationError("Для плинтуса нужны длины участков без проёмов.")
+    length = sum(segments)
+    perimeter = 2 * (Decimal(str(request.length)) + Decimal(str(request.width)))
+    if length > perimeter:
+        raise MaterialCalculationError("Суммарная длина участков плинтуса превышает периметр.")
+    if material.package is None or material.package.unit != "м" or material.price.sale_unit != "шт":
+        raise MaterialCalculationError("Для плинтуса нужна длина планки в метрах и цена за штуку.")
+    # Считаем каждый участок отдельно. Для повторного использования обрезков нужен раскрой.
+    count = sum(math.ceil(segment / material.package.quantity) for segment in segments)
+    return make_material_item(material, Decimal(count), length, "м", package_count=count)
 
 
 def calculate_primer_item(
@@ -157,12 +234,16 @@ def run_estimator(
         **request.room.model_dump(),
         budget=request.budget,
         work_types=request.work_types,
+        baseboard_segments_m=request.baseboard_segments_m,
         paint_layers=request.paint_layers,
         paint_density_kg_per_l=request.paint_density_kg_per_l,
     )
 
     calculators = {
         "укладка ламината": calculate_laminate_item,
+        "укладка линолеума": calculate_linoleum_item,
+        "укладка подложки": calculate_underlay_item,
+        "монтаж плинтуса": calculate_baseboard_item,
         "грунтование стен": calculate_primer_item,
         "шпаклевание стен": calculate_putty_item,
         "покраска стен": calculate_paint_item,
@@ -172,6 +253,7 @@ def run_estimator(
     unsupported_work_types: list[str] = []
     warnings: list[str] = []
 
+    by_id = {material.id: material for material in catalog.materials}
     for work_type in renovation.work_types:
         calculator = calculators.get(work_type)
         if calculator is None:
@@ -179,7 +261,17 @@ def run_estimator(
             continue
 
         try:
-            materials.append(calculator(renovation, catalog))
+            item = calculator(renovation, catalog)
+            item.work_type = work_type
+            material = by_id[item.catalog_material_id]
+            if item.price_source is None:
+                if material.source is not None and catalog.source_file:
+                    item.price_source = f"{catalog.source_file}, строка {material.source.line}"
+                    item.price_source_type = "catalog_record"
+                item.data_gaps.append("Проверяемая ссылка на прайс поставщика отсутствует.")
+            if item.price_date is None:
+                item.data_gaps.append("Дата цены отсутствует.")
+            materials.append(item)
         except MaterialCalculationError as error:
             warnings.append(f"{work_type.capitalize()} — {error}")
 

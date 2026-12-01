@@ -1,57 +1,31 @@
-import json
-from inspector_agent import RenovateInspectorAgent
+import unittest
 
-def run_live_gigachat_test():
-    # ⚠️ ВСТАВЬТЕ СЮДА CLIENT SECRET (КЛЮЧ) ВАШЕГО КОЛЛЕГИ ИЗ ЛИЧНОГО КАБИНЕТА СБЕРА
-    # Обычно это длинная строка, заканчивающаяся на знаки равенства (например, ZjYwY...==)
-    GIGACHAT_API_KEY = "MDFhMWM1ZmYtNjI0MC03ZTkzLThiOWEtNjdjODFjYzgwN2RhOjI0YmFhNmE4LWRiYjktNGIxMy1iOWJjLTU2NWZhYzMyN2MzMg==" 
-    
-    # Создаем инспектора с ключом Сбера
-    inspector = RenovateInspectorAgent(api_key=GIGACHAT_API_KEY)
-    
-    print("🚀 ЗАПУСК ИНСПЕКЦИИ С ЖИВЫМ API GIGACHAT")
-    print("="*50)
+from inspector.inspector_agent import RenovateInspectorAgent
 
-    # Задаем сложные контекстные условия
-    user_profile = {
-        "max_budget": 500000,
-        "family_features": ["У ребенка сильная аллергия на домашнюю пыль", "В квартире живет лабрадор"]
-    }
 
-    # Имитируем ошибки Дизайнера
-    design_decisions = [
-        {"room": "Детская", "material": "Плотный ковролин с длинным ворсом"},
-        {"room": "Коридор", "material": "Тонкие бумажные обои под покраску"}
-    ]
-    bad_budget = {"total_estimated": 620000, "reserve": 5000}
+class InspectorTests(unittest.TestCase):
+    def setUp(self):
+        self.inspector = RenovateInspectorAgent()
 
-    # Шаг 1: Проверка локальным Python-кодом
-    print("[ШАГ 1] Выполнение базовых проверок сметы...")
-    python_flags = inspector.audit_budget_and_materials(user_profile, bad_budget, [])
-    for flag in python_flags:
-        print(f"  ❌ Код выявил: {flag['message']}")
+    def test_budget_overrun(self):
+        flags = self.inspector.audit_budget_and_materials(
+            {"max_budget": 500_000}, {"total_estimated": 620_000, "reserve": 5_000}, [],
+        )
+        self.assertIn(("budget_overrun", "CRITICAL"), {
+            (flag["code"], flag["severity"]) for flag in flags
+        })
 
-    # Шаг 2: Генерация промпта и отправка в Сбер
-    print("\n[ШАГ 2] Формирование ТЗ и отправка запроса в GigaChat API...")
-    prompt = inspector.generate_llm_prompt(user_profile, design_decisions, python_flags)
-    
-    print("⏳ Ожидание ответа от нейросети GigaChat...")
-    grok_response = inspector.ask_grok(prompt)
+    def test_wrong_technology_sequences(self):
+        for code, rule in self.inspector.HARD_TECH_RULES.items():
+            with self.subTest(rule=code):
+                timeline = [{"name": rule["after"]}, {"name": rule["before"]}]
+                self.assertEqual(self.inspector.audit_timeline(timeline)[0]["code"], code)
+                self.assertEqual(self.inspector.audit_timeline(list(reversed(timeline))), [])
 
-    # Шаг 3: Вывод результатов от ИИ Сбера
-    print("\n[ШАГ 3] Результаты контекстного анализа от GigaChat:")
-    
-    risks = grok_response.get("context_risks", [])
-    if not risks:
-        print("  🤔 Модель не обнаружила контекстных рисков или вернула пустой ответ.")
-    else:
-        for idx, risk in enumerate(risks, start=1):
-            print(f"  🧠 Ошибка №{idx} [{risk.get('level', 'WARNING')}]:")
-            print(f"     Описание: {risk.get('reason')}")
-            print(f"     Основание/Источник: {risk.get('source')}\n")
+    def test_structured_hazards(self):
+        flags = self.inspector.audit_hazards(["live_wiring", "gas_line", "load_bearing_wall"])
+        self.assertEqual([flag["severity"] for flag in flags], ["BLOCKER"] * 3)
 
-    print("="*50)
-    print(inspector.disclaimer)
 
 if __name__ == "__main__":
-    run_live_gigachat_test()
+    unittest.main()

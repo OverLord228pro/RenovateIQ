@@ -1,0 +1,97 @@
+{
+  "arithmetic": [
+    {
+      "id": "openings_3m2",
+      "floor": "laminate",
+      "room": {
+        "length": 4,
+        "width": 3,
+        "height": 2.7,
+        "doors_area": 2,
+        "windows_area": 1,
+        "paint_density_kg_per_l": "1.4"
+      },
+      "cost": 15945.6,
+      "volumes": {
+        "грунтование стен": 6.96,
+        "шпаклевание стен": 34.8,
+        "покраска стен": 7.457142857142857,
+        "укладка ламината": 12
+      }
+    },
+    {
+      "id": "package_boundary",
+      "floor": "laminate",
+      "room": {
+        "length": 5,
+        "width": 5,
+        "height": 2.5,
+        "paint_density_kg_per_l": "1.5"
+      },
+      "cost": 26642,
+      "volumes": {
+        "грунтование стен": 10,
+        "шпаклевание стен": 50,
+        "покраска стен": 10,
+        "укладка ламината": 25
+      }
+    },
+    {
+      "id": "single_roll_cut",
+      "floor": "linoleum",
+      "room": {
+        "length": 3.2,
+        "width": 5,
+        "height": 2.5,
+        "doors_area": 2,
+        "windows_area": 2,
+        "paint_layers": 1,
+        "paint_density_kg_per_l": "1.5"
+      },
+      "cost": 16178.25,
+      "volumes": {
+        "грунтование стен": 7.4,
+        "шпаклевание стен": 37,
+        "покраска стен": 3.7,
+        "укладка линолеума": 17.5
+      }
+    },
+    {
+      "id": "accessories",
+      "floor": "laminate",
+      "room": {
+        "length": 4,
+        "width": 3,
+        "height": 2.7,
+        "doors_area": 2,
+        "windows_area": 1,
+        "paint_density_kg_per_l": "1.4",
+        "include_laminate_underlay": true,
+        "baseboard_segments_m": [
+          4,
+          4,
+          3,
+          2
+        ]
+      },
+      "cost": 21973.6,
+      "volumes": {
+        "грунтование стен": 6.96,
+        "шпаклевание стен": 34.8,
+        "покраска стен": 7.457142857142857,
+        "укладка ламината": 12,
+        "укладка подложки": 12,
+        "монтаж плинтуса": 13
+      }
+    }
+  ],
+  "structured_hazards": [
+    "live_wiring",
+    "gas_line",
+    "load_bearing_wall"
+  ],
+  "timeline_controls": [
+    "electrics_before_plaster",
+    "cured_screed_before_floor"
+  ]
+}

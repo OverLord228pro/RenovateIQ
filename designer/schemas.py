@@ -1,4 +1,8 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
+
+FloorFinish = Literal["laminate", "linoleum"]
 
 
 class RoomInput(BaseModel):
@@ -19,6 +23,9 @@ class RoomInput(BaseModel):
         gt=0,
         description="Ширина помещения в метрах, если известна"
     )
+    height: float | None = Field(default=None, gt=0, description="Высота потолка в метрах")
+    doors_area: float | None = Field(default=None, ge=0, description="Площадь дверных проёмов в м²")
+    windows_area: float | None = Field(default=None, ge=0, description="Площадь оконных проёмов в м²")
 
 
 class ApartmentInput(BaseModel):
@@ -100,6 +107,12 @@ class RoomDesign(BaseModel):
 
     design_notes: list[str] = Field(
         description="Дополнительные рекомендации по оформлению помещения"
+    )
+    floor_material: FloorFinish | None = Field(
+        default=None, description="Поддерживаемое напольное покрытие для расчёта"
+    )
+    work_types: list[str] = Field(
+        default_factory=list, description="Виды работ, передаваемые сметчику"
     )
 
 

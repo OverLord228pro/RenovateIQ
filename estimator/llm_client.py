@@ -1,42 +1,27 @@
 """Опциональное извлечение геометрии. Расчёты выполняются без LLM."""
 import json
 import math
-import os
-from pathlib import Path
+from pydantic import BaseModel, ConfigDict
+
+from xai_provider import GrokClient
 
 
-def get_groq_client():
-    try:
-        from dotenv import load_dotenv
-        from groq import Groq
-    except ImportError as error:
-        raise ValueError('Установите зависимости: pip install -r requirements-llm.txt') from error
-    load_dotenv(Path(__file__).resolve().parent.parent / '.env')
-    key = os.getenv('GROQ_API_KEY')
-    if not key:
-        raise ValueError('Укажите GROQ_API_KEY в .env')
-    return Groq(api_key=key, timeout=30, max_retries=1)
+class ExtractedRoom(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+
+    length: float | None
+    width: float | None
+    height: float | None
 
 
 def _request(prompt: str, system: str, json_mode: bool = False) -> str:
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError('Описание не должно быть пустым')
-    client = get_groq_client()
-    options = {'response_format': {'type': 'json_object'}} if json_mode else {}
-    response = client.chat.completions.create(
-        model=os.getenv('GROQ_MODEL') or 'openai/gpt-oss-20b',
-        messages=[{'role': 'system', 'content': system}, {'role': 'user', 'content': prompt}],
-        temperature=0, max_completion_tokens=1000, **options,
-    )
-    if not response.choices or not response.choices[0].message.content:
-        raise ValueError('Groq вернул пустой ответ')
-    content = response.choices[0].message.content.strip()
-    if not content:
-        raise ValueError('Groq вернул пустой ответ')
-    return content
+    response = GrokClient().request(system, prompt, ExtractedRoom if json_mode else None)
+    return response.model_dump_json() if isinstance(response, BaseModel) else response
 
 
-def ask_groq(prompt: str) -> str:
+def ask_grok(prompt: str) -> str:
     return _request(prompt, 'Ты помощник RenovateIQ по планированию ремонта.')
 
 
@@ -44,7 +29,7 @@ def parse_room_parameters(content: str) -> dict[str, float]:
     try:
         data = json.loads(content)
     except json.JSONDecodeError as error:
-        raise ValueError('Groq вернул некорректный JSON') from error
+        raise ValueError('Grok вернул некорректный JSON') from error
     if not isinstance(data, dict):
         raise ValueError('Ответ должен быть JSON-объектом')
     result = {}

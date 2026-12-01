@@ -1,0 +1,37 @@
+{
+  "project_name": "Демо RenovateIQ — спальня",
+  "rooms": [
+    {
+      "name": "Спальня",
+      "length": 4,
+      "width": 3,
+      "height": 2.7,
+      "doors_area": 2,
+      "windows_area": 1,
+      "paint_density_kg_per_l": "1.4"
+    }
+  ],
+  "preferred_styles": "Современный минимализм",
+  "wishes": "Светлые стены и практичный пол. Ламинат предпочтителен, линолеум допустим при перерасходе.",
+  "preferred_floor": "laminate",
+  "allowed_floor_finishes": [
+    "laminate",
+    "linoleum"
+  ],
+  "start": "2026-12-02",
+  "deadline": "2026-12-18",
+  "crew_calendars": {
+    "floor": [
+      "2026-12-15"
+    ]
+  },
+  "work_crews": {
+    "laminate": "floor",
+    "linoleum": "floor"
+  },
+  "deliveries": {
+    "laminate": "2026-12-10",
+    "linoleum": "2026-12-10"
+  },
+  "budget": 15000
+}

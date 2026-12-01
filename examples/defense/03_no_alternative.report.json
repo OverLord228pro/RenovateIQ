@@ -1,0 +1,363 @@
+{
+  "project_name": "Демо RenovateIQ — спальня",
+  "mode": "offline",
+  "model": null,
+  "concept": {
+    "style": "Современный минимализм",
+    "color_palette": [
+      "Нейтральные светлые тона"
+    ],
+    "style_description": "Светлая отделка стен и практичное покрытие пола.",
+    "rooms": [
+      {
+        "room_name": "Спальня",
+        "wall_finish": [
+          "Грунтовка",
+          "Шпаклёвка",
+          "Интерьерная краска"
+        ],
+        "floor_finish": [
+          "Ламинат"
+        ],
+        "furniture": [],
+        "lighting": [],
+        "design_notes": [],
+        "floor_material": "laminate",
+        "work_types": [
+          "грунтование стен",
+          "шпаклевание стен",
+          "покраска стен",
+          "укладка ламината"
+        ]
+      }
+    ],
+    "assumptions": [
+      "Фиксированная концепция для офлайн-режима."
+    ],
+    "warnings": []
+  },
+  "estimate": {
+    "rooms": {
+      "Спальня": {
+        "status": "ok",
+        "project_name": "Демо RenovateIQ — спальня / Спальня",
+        "estimate": {
+          "project_name": "Демо RenovateIQ — спальня / Спальня",
+          "floor_area": 12.0,
+          "wall_area": 34.8,
+          "materials": [
+            {
+              "name": "Грунтовка глубокого проникновения 10 л",
+              "quantity": 1.0,
+              "unit": "канистра",
+              "price_per_unit": 1050.0,
+              "total_cost": 1050.0,
+              "catalog_material_id": "gruntovka_glubokogo_proniknoveniya_10_l",
+              "work_type": "грунтование стен",
+              "required_quantity": 6.96,
+              "required_unit": "л",
+              "reserve_percent": 0.0,
+              "package_size": 10.0,
+              "package_count": 1,
+              "package_inferred_from_name": false,
+              "roll_width_m": null,
+              "price_source": "данные(3).txt, строка 2",
+              "price_source_type": "catalog_record",
+              "price_date": null,
+              "data_gaps": [
+                "Проверяемая ссылка на прайс поставщика отсутствует.",
+                "Дата цены отсутствует."
+              ]
+            },
+            {
+              "name": "Шпаклёвка Knauf Fugen 25 кг",
+              "quantity": 2.0,
+              "unit": "мешок",
+              "price_per_unit": 716.0,
+              "total_cost": 1432.0,
+              "catalog_material_id": "shpaklevka_knauf_fugen_25_kg",
+              "work_type": "шпаклевание стен",
+              "required_quantity": 34.8,
+              "required_unit": "кг",
+              "reserve_percent": 0.0,
+              "package_size": 25.0,
+              "package_count": 2,
+              "package_inferred_from_name": false,
+              "roll_width_m": null,
+              "price_source": "данные(3).txt, строка 1",
+              "price_source_type": "catalog_record",
+              "price_date": null,
+              "data_gaps": [
+                "Проверяемая ссылка на прайс поставщика отсутствует.",
+                "Дата цены отсутствует."
+              ]
+            },
+            {
+              "name": "Краска интерьерная для стен 10 л",
+              "quantity": 1.0,
+              "unit": "ведро",
+              "price_per_unit": 3590.0,
+              "total_cost": 3590.0,
+              "catalog_material_id": "kraska_interernaya_dlya_sten_10_l",
+              "work_type": "покраска стен",
+              "required_quantity": 7.457142857142857,
+              "required_unit": "л",
+              "reserve_percent": 0.0,
+              "package_size": 10.0,
+              "package_count": 1,
+              "package_inferred_from_name": false,
+              "roll_width_m": null,
+              "price_source": "данные(3).txt, строка 4",
+              "price_source_type": "catalog_record",
+              "price_date": null,
+              "data_gaps": [
+                "Проверяемая ссылка на прайс поставщика отсутствует.",
+                "Дата цены отсутствует."
+              ]
+            },
+            {
+              "name": "Ламинат 32 класса, 8 мм",
+              "quantity": 13.2,
+              "unit": "м²",
+              "price_per_unit": 748.0,
+              "total_cost": 9873.6,
+              "catalog_material_id": "laminat_32_klassa_8_mm",
+              "work_type": "укладка ламината",
+              "required_quantity": 12.0,
+              "required_unit": "м²",
+              "reserve_percent": 10.0,
+              "package_size": null,
+              "package_count": null,
+              "package_inferred_from_name": null,
+              "roll_width_m": null,
+              "price_source": "данные(3).txt, строка 15",
+              "price_source_type": "catalog_record",
+              "price_date": null,
+              "data_gaps": [
+                "Площадь пачки ламината не указана. Цена рассчитана по площади с запасом.",
+                "Проверяемая ссылка на прайс поставщика отсутствует.",
+                "Дата цены отсутствует."
+              ]
+            }
+          ],
+          "total_cost": 15945.6,
+          "currency": "RUB"
+        },
+        "budget": null,
+        "budget_remaining": null,
+        "unsupported_work_types": [],
+        "warnings": [],
+        "message": "Сумма включает только указанные материалы. Работа мастеров, доставка и сопутствующие материалы не включены."
+      }
+    },
+    "status": "ok",
+    "scope": "Основные материалы по поддерживаемым работам",
+    "budget": 10000.0,
+    "total": 15945.6,
+    "difference_from_budget": 5945.6,
+    "overrun": 5945.6,
+    "currency": "RUB",
+    "full_budget_verified": false,
+    "excluded_costs": [
+      "Оплата труда",
+      "Доставка",
+      "Мебель и освещение",
+      "Расходники, клей и подготовка основания",
+      "Подложка и плинтусы там, где их не включили во входные данные",
+      "Работы вне выбранных видов отделки"
+    ]
+  },
+  "schedule": {
+    "tasks": [
+      {
+        "id": "room-1:primer",
+        "title": "Спальня · грунтование стен",
+        "crew": "finish",
+        "start": "2026-12-02",
+        "end": "2026-12-03",
+        "work_dates": [
+          "2026-12-02"
+        ],
+        "reasons": [
+          "Не раньше даты проекта/актуальности: 2026-12-02"
+        ]
+      },
+      {
+        "id": "room-1:putty",
+        "title": "Спальня · шпаклевание стен",
+        "crew": "finish",
+        "start": "2026-12-04",
+        "end": "2026-12-05",
+        "work_dates": [
+          "2026-12-04"
+        ],
+        "reasons": [
+          "Не раньше даты проекта/актуальности: 2026-12-02",
+          "После room-1:primer; календарная пауза: 1 дн."
+        ]
+      },
+      {
+        "id": "room-1:paint",
+        "title": "Спальня · покраска стен",
+        "crew": "finish",
+        "start": "2026-12-07",
+        "end": "2026-12-09",
+        "work_dates": [
+          "2026-12-07",
+          "2026-12-08"
+        ],
+        "reasons": [
+          "Не раньше даты проекта/актуальности: 2026-12-02",
+          "После room-1:putty; календарная пауза: 1 дн.",
+          "Начало перенесено из-за календаря или занятости бригады"
+        ]
+      },
+      {
+        "id": "room-1:laminate",
+        "title": "Спальня · укладка ламината",
+        "crew": "floor",
+        "start": "2026-12-10",
+        "end": "2026-12-12",
+        "work_dates": [
+          "2026-12-10",
+          "2026-12-11"
+        ],
+        "reasons": [
+          "Не раньше даты проекта/актуальности: 2026-12-02",
+          "Готовность материалов/условий: 2026-12-10",
+          "После room-1:paint; календарная пауза: 1 дн."
+        ]
+      }
+    ],
+    "finish_exclusive": "2026-12-12",
+    "deadline_missed": false,
+    "warnings": [
+      "Длительности и технологические зависимости должны быть подтверждены специалистом.",
+      "Алгоритм не гарантирует минимальный срок ремонта.",
+      "Длительности и паузы взяты из демонстрационного шаблона. Готовность поставок учитывается при наличии дат во входе."
+    ],
+    "validation_issues": [],
+    "readiness": {
+      "room-1:primer": null,
+      "room-1:putty": null,
+      "room-1:paint": null,
+      "room-1:laminate": "2026-12-10"
+    },
+    "dependencies": {
+      "room-1:primer": [],
+      "room-1:putty": [
+        "room-1:primer"
+      ],
+      "room-1:paint": [
+        "room-1:putty"
+      ],
+      "room-1:laminate": [
+        "room-1:paint"
+      ]
+    },
+    "costed_tasks": {
+      "room-1:primer": true,
+      "room-1:putty": true,
+      "room-1:paint": true,
+      "room-1:laminate": true
+    }
+  },
+  "audit": {
+    "blocked": false,
+    "budget_exceeded": true,
+    "context_mode": "fixed_empty_fixture",
+    "findings": [
+      {
+        "code": "budget_overrun",
+        "component": "Бюджет",
+        "severity": "CRITICAL",
+        "message": "Учтённые расходы превышают лимит (15945.6 из 10000.0 руб.).",
+        "source": "Бюджет во входном запросе"
+      },
+      {
+        "code": "incomplete_scope",
+        "component": "Смета",
+        "severity": "WARNING",
+        "message": "Учтены отдельные материалы. Проверка полного бюджета невозможна.",
+        "source": "Перечень исключённых расходов в смете"
+      },
+      {
+        "code": "catalog_gaps",
+        "component": "Смета",
+        "severity": "WARNING",
+        "message": "Спальня: Грунтовка глубокого проникновения 10 л: Проверяемая ссылка на прайс поставщика отсутствует. Грунтовка глубокого проникновения 10 л: Дата цены отсутствует. Шпаклёвка Knauf Fugen 25 кг: Проверяемая ссылка на прайс поставщика отсутствует. Шпаклёвка Knauf Fugen 25 кг: Дата цены отсутствует. Краска интерьерная для стен 10 л: Проверяемая ссылка на прайс поставщика отсутствует. Краска интерьерная для стен 10 л: Дата цены отсутствует. Ламинат 32 класса, 8 мм: Площадь пачки ламината не указана. Цена рассчитана по площади с запасом. Ламинат 32 класса, 8 мм: Проверяемая ссылка на прайс поставщика отсутствует. Ламинат 32 класса, 8 мм: Дата цены отсутствует.",
+        "source": "Каталог renovateiq_materials.json"
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "floor_finishes": {
+        "Спальня": "laminate"
+      },
+      "total": 15945.6,
+      "overrun": 5945.6,
+      "finish_exclusive": "2026-12-12",
+      "audit": {
+        "blocked": false,
+        "budget_exceeded": true,
+        "context_mode": "fixed_empty_fixture",
+        "findings": [
+          {
+            "code": "budget_overrun",
+            "component": "Бюджет",
+            "severity": "CRITICAL",
+            "message": "Учтённые расходы превышают лимит (15945.6 из 10000.0 руб.).",
+            "source": "Бюджет во входном запросе"
+          },
+          {
+            "code": "incomplete_scope",
+            "component": "Смета",
+            "severity": "WARNING",
+            "message": "Учтены отдельные материалы. Проверка полного бюджета невозможна.",
+            "source": "Перечень исключённых расходов в смете"
+          },
+          {
+            "code": "catalog_gaps",
+            "component": "Смета",
+            "severity": "WARNING",
+            "message": "Спальня: Грунтовка глубокого проникновения 10 л: Проверяемая ссылка на прайс поставщика отсутствует. Грунтовка глубокого проникновения 10 л: Дата цены отсутствует. Шпаклёвка Knauf Fugen 25 кг: Проверяемая ссылка на прайс поставщика отсутствует. Шпаклёвка Knauf Fugen 25 кг: Дата цены отсутствует. Краска интерьерная для стен 10 л: Проверяемая ссылка на прайс поставщика отсутствует. Краска интерьерная для стен 10 л: Дата цены отсутствует. Ламинат 32 класса, 8 мм: Площадь пачки ламината не указана. Цена рассчитана по площади с запасом. Ламинат 32 класса, 8 мм: Проверяемая ссылка на прайс поставщика отсутствует. Ламинат 32 класса, 8 мм: Дата цены отсутствует.",
+            "source": "Каталог renovateiq_materials.json"
+          }
+        ]
+      },
+      "estimate_status": "ok"
+    }
+  ],
+  "stop_reason": "no_cheaper_permitted_alternative",
+  "stop_explanation": "Среди разрешённых покрытий не осталось более дешёвого варианта с расчётом.",
+  "decision": {
+    "material_savings": 0.0,
+    "initial_finish_exclusive": "2026-12-12",
+    "selected_finish_exclusive": "2026-12-12"
+  },
+  "unresolved_risks": [
+    {
+      "code": "budget_overrun",
+      "component": "Бюджет",
+      "severity": "CRITICAL",
+      "message": "Учтённые расходы превышают лимит (15945.6 из 10000.0 руб.).",
+      "source": "Бюджет во входном запросе"
+    },
+    {
+      "code": "incomplete_scope",
+      "component": "Смета",
+      "severity": "WARNING",
+      "message": "Учтены отдельные материалы. Проверка полного бюджета невозможна.",
+      "source": "Перечень исключённых расходов в смете"
+    },
+    {
+      "code": "catalog_gaps",
+      "component": "Смета",
+      "severity": "WARNING",
+      "message": "Спальня: Грунтовка глубокого проникновения 10 л: Проверяемая ссылка на прайс поставщика отсутствует. Грунтовка глубокого проникновения 10 л: Дата цены отсутствует. Шпаклёвка Knauf Fugen 25 кг: Проверяемая ссылка на прайс поставщика отсутствует. Шпаклёвка Knauf Fugen 25 кг: Дата цены отсутствует. Краска интерьерная для стен 10 л: Проверяемая ссылка на прайс поставщика отсутствует. Краска интерьерная для стен 10 л: Дата цены отсутствует. Ламинат 32 класса, 8 мм: Площадь пачки ламината не указана. Цена рассчитана по площади с запасом. Ламинат 32 класса, 8 мм: Проверяемая ссылка на прайс поставщика отсутствует. Ламинат 32 класса, 8 мм: Дата цены отсутствует.",
+      "source": "Каталог renovateiq_materials.json"
+    }
+  ],
+  "admissible_variant": true
+}
