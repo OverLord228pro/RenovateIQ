@@ -437,7 +437,7 @@
         "sale_unit_original": "упаковка",
         "price_type": "median"
       },
-      "package": null,
+      "package": {"quantity": 10, "unit": "м²", "inferred_from_name": true},
       "consumption": {
         "status": "not_required",
         "description": "норма расхода не требуется",
@@ -459,7 +459,7 @@
         "sale_unit_original": "штука",
         "price_type": "median"
       },
-      "package": null,
+      "package": {"quantity": 2.5, "unit": "м", "inferred_from_name": true},
       "consumption": {
         "status": "not_required",
         "description": "норма расхода не требуется",

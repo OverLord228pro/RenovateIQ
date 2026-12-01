@@ -4,10 +4,9 @@ import random
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from types import SimpleNamespace
-import subprocess
 from engine import plan, audit, revise
-from agent import run_agent
+from agent import PlanExtraction, run_agent
+from xai_provider import GrokError
 
 
 def fixture():
@@ -55,17 +54,23 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(run_agent(project=fixture())['status'],'ok')
         self.assertEqual(run_agent()['status'],'needs_input')
     def test_model_questions(self):
-        with patch('agent.subprocess.run',return_value=SimpleNamespace(stdout='{"questions":["Duration?"],"project":null}')):
-            self.assertEqual(run_agent(text='repair',command=['adapter'])['status'],'needs_input')
+        result = PlanExtraction(questions=['Duration?'], project=None)
+        with patch('agent.GrokClient') as client:
+            client.return_value.request.return_value = result
+            self.assertEqual(run_agent(text='repair')['status'], 'needs_input')
     def test_model_requires_confirmation(self):
-        response=json.dumps({'questions':[],'project':fixture()})
-        with patch('agent.subprocess.run',return_value=SimpleNamespace(stdout=response)):
-            self.assertEqual(run_agent(text='repair',command=['adapter'])['status'],'needs_confirmation')
+        p = fixture()
+        p['crews'] = [{'id': identifier, **crew} for identifier, crew in p['crews'].items()]
+        p['tasks'] = [{'after': [], 'ready': None, 'lag_days': None, **task} for task in p['tasks']]
+        result = PlanExtraction.model_validate({'questions': [], 'project': p})
+        with patch('agent.GrokClient') as client:
+            client.return_value.request.return_value = result
+            self.assertEqual(run_agent(text='repair')['status'], 'needs_confirmation')
     def test_model_errors(self):
-        with patch('agent.subprocess.run',side_effect=subprocess.TimeoutExpired('adapter',90)):
-            self.assertEqual(run_agent(text='repair',command=['adapter'])['status'],'error')
-        with patch('agent.subprocess.run',return_value=SimpleNamespace(stdout='not json')):
-            self.assertEqual(run_agent(text='repair',command=['adapter'])['status'],'error')
+        for message in ('Grok не ответил вовремя.', 'Grok вернул ответ неподходящего формата.'):
+            with self.subTest(message=message), patch('agent.GrokClient') as client:
+                client.return_value.request.side_effect = GrokError(message)
+                self.assertEqual(run_agent(text='repair'), {'status': 'error', 'message': message})
     def test_lag_is_calendar_time(self):
         p={'start':'2026-11-13','crews':{'a':{},'b':{}},'tasks':[
             dict(id='a',title='A',days=1,crew='a'),

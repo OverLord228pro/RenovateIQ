@@ -1,0 +1,40 @@
+{
+  "project_name": "Демо RenovateIQ — расширенная закупка",
+  "rooms": [
+    {
+      "name": "Спальня",
+      "length": 4,
+      "width": 3,
+      "height": 2.7,
+      "doors_area": 2,
+      "windows_area": 1,
+      "paint_density_kg_per_l": "1.4",
+      "include_laminate_underlay": true,
+      "baseboard_segments_m": [
+        4,
+        4,
+        3,
+        2
+      ]
+    }
+  ],
+  "preferred_styles": "Современный минимализм",
+  "wishes": "Светлые стены, ламинат с совместимой подложкой и напольный плинтус.",
+  "preferred_floor": "laminate",
+  "allowed_floor_finishes": [
+    "laminate",
+    "linoleum"
+  ],
+  "budget": 26000,
+  "start": "2026-12-02",
+  "deadline": "2026-12-18",
+  "work_crews": {
+    "underlay": "floor",
+    "laminate": "floor",
+    "linoleum": "floor",
+    "baseboard": "floor"
+  },
+  "crew_calendars": {
+    "floor": []
+  }
+}

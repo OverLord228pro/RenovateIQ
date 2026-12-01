@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 import math
-import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -63,7 +62,7 @@ def summarize(rows):
 
 
 def main():
-    parser=argparse.ArgumentParser(description='Оценка реального извлечения размеров Groq')
+    parser=argparse.ArgumentParser(description='Оценка реального извлечения размеров Grok')
     parser.add_argument('--dataset',type=Path,default=Path(__file__).with_name('rooms.json'))
     parser.add_argument('--output',type=Path,default=Path('evaluation_results')/datetime.now().strftime('%Y%m%d_%H%M%S'))
     parser.add_argument('--limit',type=int)
@@ -75,7 +74,8 @@ def main():
     if args.limit:cases=cases[:args.limit]
     from estimator import llm_client
     # Check dependencies/key before launching the dataset; no network call here.
-    llm_client.get_groq_client()
+    from xai_provider import GrokClient
+    client = GrokClient()
     original=llm_client._request
     args.output.mkdir(parents=True,exist_ok=False)
     rows=[]
@@ -108,7 +108,7 @@ def main():
         print(f"{case['id']}: exact={row['score']['exact_match']}, error={error_type}")
         if args.delay:time.sleep(args.delay)
     report=dict(created_utc=datetime.now(timezone.utc).isoformat(),
-                model=os.getenv('GROQ_MODEL') or 'openai/gpt-oss-20b',
+                model=client.model,
                 dataset_sha256=hashlib.sha256(data_bytes).hexdigest(),
                 llm_client_sha256=hashlib.sha256(Path(llm_client.__file__).read_bytes()).hexdigest(),
                 tolerance_m=TOLERANCE,overall=summarize(rows),

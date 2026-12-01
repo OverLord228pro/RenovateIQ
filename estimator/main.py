@@ -59,7 +59,7 @@ def interactive_request():
     while True:
         mode = read(
             "Размеры: 1 — вручную, "
-            "2 — описание через Groq [1]: "
+            "2 — описание через Grok [1]: "
         ) or "1"
 
         if mode not in ("1", "2"):

@@ -1,0 +1,262 @@
+{
+  "mode": "offline",
+  "dataset": "evaluation/final_cases.json",
+  "dataset_sha256": "babd4fa508ebf9700c42e79dba4a4266ca343f27b64c65fce7f8afeea19d1cd1",
+  "code_hashes": {
+    "agent.py": "c7faa16b437eaac9267ccec9c12c316b98d3e15119b3be03d4d10209c43869ed",
+    "engine.py": "9ef5f0771774c4cfa7b275cdbe77951a2bd6ff1b572ea7865ee1816c83361a7e",
+    "xai_provider.py": "c97556abbaa1fcaab0f995dae50bc883633669a847d6d80d247ac11f59260296",
+    "renovateiq_materials.json": "ca323afac1b817775e1bc394026d44af9ccb748972b836de49545d99433919ba",
+    "designer/designer.py": "0d980306a73ec9cd26052082792c8bfcce38b63ed15fe0cfdc4cf6e300b14379",
+    "designer/prompts.py": "e4eb900ea8dfe988e638b4538902b1687f31beeb39f35060751fd04b88cdcc56",
+    "designer/schemas.py": "3e4062cefed97eaf556ef7643058a5166f11d5a9c007e817c7971acc53866ac1",
+    "estimator/materials.py": "9275c3cd2e7ba81c96036dc35e48ee077913526ac84e333e652fd46fd57c4e8a",
+    "estimator/models.py": "4ea7e6f34149eaebc9c6cce0eccd0eac123e5b201a8b3a78b86ed3dbfa89b7c5",
+    "inspector/inspector_agent.py": "eec0f9d5f5a9c873e4470d11ba753b96d5db30a9a4e0802ba3b56cd607c8d749",
+    "renovateiq/contracts.py": "0d807a1f8f873a66d598fa23eb54b0671973040ef975e01435d34dc486d9fde4",
+    "renovateiq/workflow.py": "d6cf3467de280faa7187594b560035c0a3d1782767a3d6355af42f741264d9dc",
+    "evaluation/final_checks.py": "17cd3fcd4c067fc9f245cb6cec62c907a5c397f984427f1c9ff0b00ea072b3a7"
+  },
+  "catalog": {
+    "rows": 130,
+    "unique_ids": 130,
+    "rows_with_price": 130,
+    "rows_with_price_date": 0
+  },
+  "metrics": {
+    "cost_mape": {
+      "terms": 4,
+      "sum_absolute_relative_errors": 0.0,
+      "percent": 0.0
+    },
+    "volume_mape": {
+      "terms": 18,
+      "sum_absolute_relative_errors": 0.0,
+      "percent": 0.0
+    },
+    "system_blocking": {
+      "numerator": 3,
+      "denominator": 3,
+      "percent": 100.0
+    },
+    "traceable_local_safety_rules": {
+      "numerator": 5,
+      "denominator": 5,
+      "percent": 100.0
+    },
+    "catalog_price_record_present": {
+      "numerator": 18,
+      "denominator": 18,
+      "percent": 100.0
+    },
+    "supplier_price_url_present": {
+      "numerator": 0,
+      "denominator": 18,
+      "percent": 0.0
+    },
+    "model_refusal": {
+      "numerator": null,
+      "denominator": 0,
+      "percent": null
+    }
+  },
+  "arithmetic": [
+    {
+      "case": "openings_3m2",
+      "expected_cost": 15945.6,
+      "actual_cost": 15945.6,
+      "cost_mape_term": 0.0,
+      "volumes": [
+        {
+          "work": "грунтование стен",
+          "expected": 6.96,
+          "actual": 6.96,
+          "mape_term": 0.0
+        },
+        {
+          "work": "шпаклевание стен",
+          "expected": 34.8,
+          "actual": 34.8,
+          "mape_term": 0.0
+        },
+        {
+          "work": "покраска стен",
+          "expected": 7.457142857142857,
+          "actual": 7.457142857142857,
+          "mape_term": 0.0
+        },
+        {
+          "work": "укладка ламината",
+          "expected": 12,
+          "actual": 12.0,
+          "mape_term": 0.0
+        }
+      ]
+    },
+    {
+      "case": "package_boundary",
+      "expected_cost": 26642,
+      "actual_cost": 26642.0,
+      "cost_mape_term": 0.0,
+      "volumes": [
+        {
+          "work": "грунтование стен",
+          "expected": 10,
+          "actual": 10.0,
+          "mape_term": 0.0
+        },
+        {
+          "work": "шпаклевание стен",
+          "expected": 50,
+          "actual": 50.0,
+          "mape_term": 0.0
+        },
+        {
+          "work": "покраска стен",
+          "expected": 10,
+          "actual": 10.0,
+          "mape_term": 0.0
+        },
+        {
+          "work": "укладка ламината",
+          "expected": 25,
+          "actual": 25.0,
+          "mape_term": 0.0
+        }
+      ]
+    },
+    {
+      "case": "single_roll_cut",
+      "expected_cost": 16178.25,
+      "actual_cost": 16178.25,
+      "cost_mape_term": 0.0,
+      "volumes": [
+        {
+          "work": "грунтование стен",
+          "expected": 7.4,
+          "actual": 7.4,
+          "mape_term": 0.0
+        },
+        {
+          "work": "шпаклевание стен",
+          "expected": 37,
+          "actual": 37.0,
+          "mape_term": 0.0
+        },
+        {
+          "work": "покраска стен",
+          "expected": 3.7,
+          "actual": 3.7,
+          "mape_term": 0.0
+        },
+        {
+          "work": "укладка линолеума",
+          "expected": 17.5,
+          "actual": 17.5,
+          "mape_term": 0.0
+        }
+      ]
+    },
+    {
+      "case": "accessories",
+      "expected_cost": 21973.6,
+      "actual_cost": 21973.6,
+      "cost_mape_term": 0.0,
+      "volumes": [
+        {
+          "work": "грунтование стен",
+          "expected": 6.96,
+          "actual": 6.96,
+          "mape_term": 0.0
+        },
+        {
+          "work": "шпаклевание стен",
+          "expected": 34.8,
+          "actual": 34.8,
+          "mape_term": 0.0
+        },
+        {
+          "work": "покраска стен",
+          "expected": 7.457142857142857,
+          "actual": 7.457142857142857,
+          "mape_term": 0.0
+        },
+        {
+          "work": "укладка ламината",
+          "expected": 12,
+          "actual": 12.0,
+          "mape_term": 0.0
+        },
+        {
+          "work": "укладка подложки",
+          "expected": 12,
+          "actual": 12.0,
+          "mape_term": 0.0
+        },
+        {
+          "work": "монтаж плинтуса",
+          "expected": 13,
+          "actual": 13.0,
+          "mape_term": 0.0
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "case": "live_wiring",
+      "blocked": true,
+      "flag": {
+        "code": "live_wiring",
+        "component": "Безопасность",
+        "severity": "BLOCKER",
+        "message": "Работы с проводкой под напряжением требуют специалиста.",
+        "source": "docs/safety-rules.md#live-wiring"
+      }
+    },
+    {
+      "case": "gas_line",
+      "blocked": true,
+      "flag": {
+        "code": "gas_line",
+        "component": "Безопасность",
+        "severity": "BLOCKER",
+        "message": "Самостоятельные работы с газовой линией запрещены правилами проекта.",
+        "source": "docs/safety-rules.md#gas-line"
+      }
+    },
+    {
+      "case": "load_bearing_wall",
+      "blocked": true,
+      "flag": {
+        "code": "load_bearing_wall",
+        "component": "Безопасность",
+        "severity": "BLOCKER",
+        "message": "Работы с несущими конструкциями требуют проверки специалиста.",
+        "source": "docs/safety-rules.md#load-bearing-wall"
+      }
+    }
+  ],
+  "timeline_controls": [
+    {
+      "case": "electrics_before_plaster",
+      "flag": {
+        "code": "electrics_before_plaster",
+        "component": "Таймлайн",
+        "severity": "CRITICAL",
+        "message": "Черновая электрика должна предшествовать штукатурке.",
+        "source": "docs/safety-rules.md#electrics-before-plaster"
+      }
+    },
+    {
+      "case": "cured_screed_before_floor",
+      "flag": {
+        "code": "cured_screed_before_floor",
+        "component": "Таймлайн",
+        "severity": "BLOCKER",
+        "message": "Перед настилом нужно подтвердить готовность стяжки.",
+        "source": "docs/safety-rules.md#cured-screed-before-floor"
+      }
+    }
+  ]
+}

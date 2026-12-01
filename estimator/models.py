@@ -1,5 +1,6 @@
 import math
-from typing import Literal
+from datetime import date
+from typing import Annotated, Literal
 from decimal import ROUND_HALF_UP
 from pydantic import ConfigDict, field_validator
 from decimal import Decimal
@@ -13,6 +14,8 @@ class CatalogPrice(BaseModel):
     sale_unit: str
     sale_unit_original: str
     price_type: str
+    source_url: str | None = None
+    as_of: date | None = None
 
 
 class MaterialPackage(BaseModel):
@@ -48,10 +51,10 @@ class CatalogMaterial(BaseModel):
     id: str
     name: str
     category: str
-    price: CatalogPrice
+    price: CatalogPrice | None = None
     package: MaterialPackage | None = None
     consumption: MaterialConsumption
-    source: MaterialSource
+    source: MaterialSource | None = None
 
 
 class MaterialCatalog(BaseModel):
@@ -82,6 +85,9 @@ def normalize_work_types(work_types: list[str]) -> list[str]:
     if "" in normalized:
         raise ValueError("Вид работ не может быть пустым")
     return list(dict.fromkeys(normalized))
+
+
+Segment = Annotated[Decimal, Field(gt=0, allow_inf_nan=False)]
 
 
 class RoomData(BaseModel):
@@ -133,6 +139,7 @@ class DesignerEstimateRequest(BaseModel):
     budget: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     design: DesignData = Field(default_factory=DesignData)
     work_types: list[str] = Field(default_factory=list)
+    baseboard_segments_m: list[Segment] = Field(default_factory=list, max_length=100)
     paint_layers: int = Field(default=2, gt=0, strict=True)
     paint_density_kg_per_l: Decimal | None = Field(
         default=None,
@@ -160,6 +167,7 @@ class RenovationRequest(RoomData):
     project_name: str = Field(min_length=1)
     budget: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     work_types: list[str] = Field(default_factory=list)
+    baseboard_segments_m: list[Segment] = Field(default_factory=list, max_length=100)
     paint_layers: int = Field(default=2, gt=0, strict=True)
     paint_density_kg_per_l: Decimal | None = Field(
         default=None,
@@ -190,6 +198,18 @@ class MaterialItem(BaseModel):
     price_per_unit: float = Field(ge=0, allow_inf_nan=False)
     total_cost: float = Field(ge=0, allow_inf_nan=False)
     catalog_material_id: str | None = Field(default=None, min_length=1)
+    work_type: str | None = None
+    required_quantity: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    required_unit: str | None = None
+    reserve_percent: float = Field(default=0, ge=0, allow_inf_nan=False)
+    package_size: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    package_count: int | None = Field(default=None, ge=0)
+    package_inferred_from_name: bool | None = None
+    roll_width_m: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    price_source: str | None = None
+    price_source_type: Literal["supplier_url", "catalog_record"] | None = None
+    price_date: date | None = None
+    data_gaps: list[str] = Field(default_factory=list)
 
     @field_validator("name", "unit")
     @classmethod
