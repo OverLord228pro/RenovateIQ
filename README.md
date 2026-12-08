@@ -24,16 +24,6 @@ python -X utf8 -m renovateiq --mode offline --request examples/defense/03_no_alt
 python -X utf8 -m renovateiq --mode offline --request examples/defense/04_accessories.json --output examples/defense/04_accessories.report.json
 ```
 
-## Живой Grok
-
-Задайте `XAI_API_KEY` из разрешённой команды xAI в окружении. Для локального запуска клиент также читает `.env` из корня проекта по шаблону `.env.example`. Через `XAI_MODEL` можно выбрать доступную Grok-модель с поддержкой структурированного вывода. По умолчанию используется `grok-4.7`.
-
-```powershell
-python -X utf8 -m renovateiq --mode live --request examples/defense/01_within_budget.json --output live-report.json
-```
-
-Клиент использует `POST https://api.x.ai/v1/responses`, структурированные ответы Pydantic и максимум один повтор HTTP-запроса. Ошибки живого режима возвращаются в CLI. Офлайн-режим выбирается через `--mode offline`. [Структурированные ответы Grok](https://docs.grok.com/developers/model-capabilities/text/structured-outputs) · [Responses API](https://docs.grok.com/developers/model-capabilities/text/comparison)
-
 ## Данные и расчёт
 
 - `rooms` содержит размеры в метрах и площади дверей и окон в м². `budget` задаётся в рублях. Пожелания и ограничения можно написать обычным текстом в `wishes` и `restrictions`.
