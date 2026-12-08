@@ -10,7 +10,7 @@ COPY renovateiq ./renovateiq
 COPY designer ./designer
 COPY estimator ./estimator
 COPY inspector ./inspector
-COPY engine.py xai_provider.py renovateiq_materials.json ./
+COPY engine.py language_service.py renovateiq_materials.json ./
 COPY examples/defense ./examples/defense
 
 RUN groupadd --system app && useradd --system --gid app app

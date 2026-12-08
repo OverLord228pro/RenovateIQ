@@ -152,8 +152,6 @@ function addChatReminder(article) {
 
 function showProvider(provider) {
   const statuses = {
-    xai: "Разбор через Grok",
-    ollama: "Разбор через Ollama",
     pollinations: "Разбор через Pollinations",
     fallback: "Локальный разбор · модель недоступна",
   };
@@ -260,7 +258,7 @@ fetch("/api/chat/config").then((response) => {
   if (!data) return;
   if (data.provider === "pollinations") byId("cloud-note").hidden = false;
   if (pending || byId("messages").children.length) return;
-  const configured = { xai: "Настроен Grok", ollama: "Настроен Ollama", pollinations: "Настроен Pollinations", invalid: "Проверьте настройку модели" };
+  const configured = { pollinations: "Настроен Pollinations", invalid: "Проверьте настройку модели" };
   if (configured[data.provider]) byId("provider").textContent = configured[data.provider];
 }).catch(() => {});
 

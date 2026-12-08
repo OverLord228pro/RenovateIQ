@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from engine import plan, audit, revise
 from agent import PlanExtraction, run_agent
-from xai_provider import GrokError
+from language_service import ModelError
 
 
 def fixture():
@@ -55,7 +55,7 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(run_agent()['status'],'needs_input')
     def test_model_questions(self):
         result = PlanExtraction(questions=['Duration?'], project=None)
-        with patch('agent.GrokClient') as client:
+        with patch('agent.ModelClient') as client:
             client.return_value.request.return_value = result
             self.assertEqual(run_agent(text='repair')['status'], 'needs_input')
     def test_model_requires_confirmation(self):
@@ -63,13 +63,13 @@ class EngineTests(unittest.TestCase):
         p['crews'] = [{'id': identifier, **crew} for identifier, crew in p['crews'].items()]
         p['tasks'] = [{'after': [], 'ready': None, 'lag_days': None, **task} for task in p['tasks']]
         result = PlanExtraction.model_validate({'questions': [], 'project': p})
-        with patch('agent.GrokClient') as client:
+        with patch('agent.ModelClient') as client:
             client.return_value.request.return_value = result
             self.assertEqual(run_agent(text='repair')['status'], 'needs_confirmation')
     def test_model_errors(self):
-        for message in ('Grok не ответил вовремя.', 'Grok вернул ответ неподходящего формата.'):
-            with self.subTest(message=message), patch('agent.GrokClient') as client:
-                client.return_value.request.side_effect = GrokError(message)
+        for message in ('Облачная модель не ответила вовремя.', 'Модель вернула ответ неподходящего формата.'):
+            with self.subTest(message=message), patch('agent.ModelClient') as client:
+                client.return_value.request.side_effect = ModelError(message)
                 self.assertEqual(run_agent(text='repair'), {'status': 'error', 'message': message})
     def test_lag_is_calendar_time(self):
         p={'start':'2026-11-13','crews':{'a':{},'b':{}},'tasks':[

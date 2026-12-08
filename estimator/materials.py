@@ -171,7 +171,6 @@ def calculate_primer_item(
 ) -> MaterialItem:
     material = find_material(catalog, "gruntovka_glubokogo_proniknoveniya_10_l")
 
-    # В каталоге та же норма продублирована в мл/м².
     liters_per_m2 = get_max_rate(material, "л/м²")
     required_liters = request.wall_area * liters_per_m2
     return make_packaged_item(material, required_liters, "л", "канистра")

@@ -3,25 +3,25 @@
   "dataset": "evaluation/final_cases.json",
   "dataset_sha256": "babd4fa508ebf9700c42e79dba4a4266ca343f27b64c65fce7f8afeea19d1cd1",
   "code_hashes": {
-    "agent.py": "c7faa16b437eaac9267ccec9c12c316b98d3e15119b3be03d4d10209c43869ed",
+    "agent.py": "3cb284586a5c548658e89d833234791b5ddb1b9d9426685feeacebd434974e98",
     "engine.py": "9ef5f0771774c4cfa7b275cdbe77951a2bd6ff1b572ea7865ee1816c83361a7e",
-    "xai_provider.py": "c97556abbaa1fcaab0f995dae50bc883633669a847d6d80d247ac11f59260296",
-    "renovateiq_materials.json": "ca323afac1b817775e1bc394026d44af9ccb748972b836de49545d99433919ba",
-    "designer/designer.py": "0d980306a73ec9cd26052082792c8bfcce38b63ed15fe0cfdc4cf6e300b14379",
+    "language_service.py": "402c2e2fb150bff5051aa8628c8914ca41161fe2aa8d8a0a91001dc8c87e3ec9",
+    "renovateiq_materials.json": "585ad0ebe04edc6068a9edebbb9e2554f40ef53d18073e3cc844dda6220a7694",
+    "designer/designer.py": "047e0a34c613576363e5b169457c7fd642c81855d332d69f6112ad407b6079c8",
     "designer/prompts.py": "e4eb900ea8dfe988e638b4538902b1687f31beeb39f35060751fd04b88cdcc56",
     "designer/schemas.py": "3e4062cefed97eaf556ef7643058a5166f11d5a9c007e817c7971acc53866ac1",
-    "estimator/materials.py": "9275c3cd2e7ba81c96036dc35e48ee077913526ac84e333e652fd46fd57c4e8a",
-    "estimator/models.py": "4ea7e6f34149eaebc9c6cce0eccd0eac123e5b201a8b3a78b86ed3dbfa89b7c5",
-    "inspector/inspector_agent.py": "eec0f9d5f5a9c873e4470d11ba753b96d5db30a9a4e0802ba3b56cd607c8d749",
+    "estimator/materials.py": "3f46d9bb9375401da22cec88623826fb3dc1384f10d08fefa8a557d842f0fa24",
+    "estimator/models.py": "9b1f97a334be9f36fea2d4fabf9b6a752dd505bf1b1815a4eba853c96f89cb53",
+    "inspector/inspector_agent.py": "1b30b88c266bb8ee7170ba7515e1c812be4165c57531625dc66addd525d678fa",
     "renovateiq/contracts.py": "0d807a1f8f873a66d598fa23eb54b0671973040ef975e01435d34dc486d9fde4",
-    "renovateiq/workflow.py": "d6cf3467de280faa7187594b560035c0a3d1782767a3d6355af42f741264d9dc",
-    "evaluation/final_checks.py": "17cd3fcd4c067fc9f245cb6cec62c907a5c397f984427f1c9ff0b00ea072b3a7"
+    "renovateiq/workflow.py": "91faafdc6f93a67eb423f2a41b8ae7ffacb51523a0532ed0491d8c1205a2af3d",
+    "evaluation/final_checks.py": "370b9761622fcd52b19ca508b22bf8abc8150372b6626d9fba3f101d3315ed00"
   },
   "catalog": {
-    "rows": 130,
-    "unique_ids": 130,
-    "rows_with_price": 130,
-    "rows_with_price_date": 0
+    "rows": 176,
+    "unique_ids": 176,
+    "rows_with_price": 140,
+    "rows_with_price_date": 10
   },
   "metrics": {
     "cost_mape": {

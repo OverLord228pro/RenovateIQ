@@ -13,7 +13,7 @@ from renovateiq.workflow import run_project
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = Path(__file__).with_name("final_cases.json")
 CODE_PATHS = (
-    "agent.py", "engine.py", "xai_provider.py", "renovateiq_materials.json",
+    "agent.py", "engine.py", "language_service.py", "renovateiq_materials.json",
     "designer/designer.py", "designer/prompts.py", "designer/schemas.py",
     "estimator/materials.py", "estimator/models.py", "inspector/inspector_agent.py",
     "renovateiq/contracts.py", "renovateiq/workflow.py", "evaluation/final_checks.py",

@@ -2,6 +2,17 @@
 
 Четыре агента превращают параметры квартиры, пожелания и лимит расходов в концепцию отделки, смету материалов, график и аудит. LangGraph передаёт результаты между этапами. Если инспектор находит перерасход, граф проверяет допустимые покрытия и пересчитывает вариант с меньшими учтёнными расходами.
 
+## Участники и файлы
+
+| Участник | Модуль | Файлы |
+|---|---|---|
+| Мария Нечаева | Дизайн | [`designer/`](designer/), [`renovateiq/interiors.py`](renovateiq/interiors.py), [`tests/test_designer.py`](tests/test_designer.py) |
+| Святослав Пчелинцев | Смета и материалы | [`estimator/`](estimator/), [`renovateiq_materials.json`](renovateiq_materials.json), [`tests/test_estimator.py`](tests/test_estimator.py) |
+| Анастасия Федосеева | Планирование | [`engine.py`](engine.py), [`agent.py`](agent.py), [`planner/`](planner/), [`project.json`](project.json), [`delays.json`](delays.json), [`test_engine.py`](test_engine.py) |
+| Фатима Мамедова | Инспекция | [`inspector/`](inspector/), [`docs/safety-rules.md`](docs/safety-rules.md) |
+
+Общие файлы команды включают [веб-интерфейс](frontend/), [API и граф расчёта](renovateiq/), [клиент облачной модели](language_service.py) и [проверки качества](evaluation/). [Ветки участников и команды для скачивания](docs/team.md)
+
 ## Установка
 
 Нужен Python 3.11 или новее. Команды выполняются из корня репозитория в активном окружении Python. На Windows проверка выполнена с Python 3.14.
@@ -16,23 +27,13 @@ python -m pip install -r requirements.txt
 python -X utf8 -m renovateiq --mode offline --request examples/defense/01_within_budget.json --output examples/defense/01_within_budget.report.json
 ```
 
-`--mode offline` использует фиксированную концепцию и пустой ответ контекстного аудитора. Смета, календарь, формальный аудит и цикл подбора работают на тех же функциях, что и при живом запуске. Числа и статусы можно сверить в [сценарии защиты](docs/defense.md).
+`--mode offline` подбирает концепцию по типу помещения и пожеланиям. Смета, календарь и формальный аудит работают локально. Числа и статусы можно сверить в [сценарии защиты](docs/defense.md).
 
 ```powershell
 python -X utf8 -m renovateiq --mode offline --request examples/defense/02_alternative.json --output examples/defense/02_alternative.report.json
 python -X utf8 -m renovateiq --mode offline --request examples/defense/03_no_alternative.json --output examples/defense/03_no_alternative.report.json
 python -X utf8 -m renovateiq --mode offline --request examples/defense/04_accessories.json --output examples/defense/04_accessories.report.json
 ```
-
-## Живой Grok
-
-Задайте `XAI_API_KEY` из разрешённой команды xAI в окружении. Для локального запуска клиент также читает `.env` из корня проекта по шаблону `.env.example`. Через `XAI_MODEL` можно выбрать доступную Grok-модель с поддержкой структурированного вывода. По умолчанию используется `grok-4.7`.
-
-```powershell
-python -X utf8 -m renovateiq --mode live --request examples/defense/01_within_budget.json --output live-report.json
-```
-
-Клиент использует `POST https://api.x.ai/v1/responses`, структурированные ответы Pydantic и максимум один повтор HTTP-запроса. Ошибки живого режима возвращаются в CLI. Офлайн-режим выбирается через `--mode offline`. [Структурированные ответы Grok](https://docs.grok.com/developers/model-capabilities/text/structured-outputs) · [Responses API](https://docs.grok.com/developers/model-capabilities/text/comparison)
 
 ## Данные и расчёт
 
@@ -53,7 +54,7 @@ python -X utf8 -m estimator --request examples/request.json
 python -X utf8 engine.py project.json --delays delays.json
 ```
 
-Сметчик можно запустить интерактивно через `python -X utf8 -m estimator`. Дизайнер сохраняет функцию `designer.designer.generate_design(apartment)`. Самостоятельный запуск планировщика из описания доступен через `python -X utf8 agent.py --request request.txt`. После проверки извлечённых параметров планировщик просит подтвердить их. Для инспектора сохранены `audit_budget_and_materials`, `audit_timeline` и `ask_grok`.
+Сметчик можно запустить интерактивно через `python -X utf8 -m estimator`. Планировщик принимает текстовое описание через `python -X utf8 agent.py --request request.txt` и просит подтвердить извлечённые параметры.
 
 [План показа и вклад участников](docs/defense.md) · [Отчёт по метрикам КП1](docs/metrics.md)
 
@@ -80,11 +81,6 @@ python -m uvicorn renovateiq.web:app --host 127.0.0.1 --port 8000
 |---|---|
 | `off` | Локальные правила. Это значение по умолчанию. |
 | `pollinations` | Бесплатный облачный текстовый API Pollinations Classic. Регистрация и ключ для этого режима не нужны. |
-| `ollama` | Локальный API уже запущенного Ollama. Значения по умолчанию: адрес `http://127.0.0.1:11434`, модель `qwen3:4b-instruct`. Их можно выбрать через `RENOVATEIQ_OLLAMA_URL` и `RENOVATEIQ_OLLAMA_MODEL`. |
-| `xai` | Grok через официальный текстовый API. Используется серверный `XAI_API_KEY` команды с разрешённым доступом и `XAI_MODEL`. |
-
-Ollama поддерживает схему JSON для ответа. При выборе внешнего провайдера сервер передаёт ему сообщение и параметры текущего диалога. Ключ хранится на сервере. При ошибке модели чат применяет локальный разбор и показывает уведомление. Смета, календарь и аудит рассчитываются существующим графом. [Документация Ollama](https://docs.ollama.com/capabilities/structured-outputs) · [Модель Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
-
 Для облачного демо укажите `RENOVATEIQ_CHAT_PROVIDER=pollinations` в корневом `.env` и перезапустите сервер. Classic API допускает один запрос каждые 45 секунд на IP и до 100 текстовых ответов в сутки. При достижении лимита уточнения можно отправлять подряд, используя локальный разбор. Используйте обезличенные описания комнат. [Документация Pollinations Classic API](https://github.com/pollinations/pollinations/blob/master/APIDOCS.md#text)
 
 [Распределение файлов и работа с ветками](docs/team.md) · [Результаты проверки чата](docs/metrics.md#проверка-чата)

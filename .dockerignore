@@ -2,7 +2,7 @@
 !requirements.txt
 !requirements-web.txt
 !engine.py
-!xai_provider.py
+!language_service.py
 !renovateiq_materials.json
 !renovateiq/
 !renovateiq/**

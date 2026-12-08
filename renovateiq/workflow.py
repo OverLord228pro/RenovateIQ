@@ -11,7 +11,7 @@ from designer.schemas import DesignConcept, FloorFinish, RoomDesign, RoomInput
 from estimator import DesignerEstimateRequest, load_material_catalog, run_estimator
 from estimator.models import DesignData, MaterialCatalog, RoomData
 from inspector.inspector_agent import RenovateInspectorAgent
-from xai_provider import GrokError, configured_model
+from language_service import ModelError, configured_model
 
 from .contracts import DesignBrief, ProjectRequest, RoomRequest
 from .interiors import INTERIORS, named_interior, room_interior
@@ -24,7 +24,6 @@ WORK_NAMES = {
     "laminate": "укладка ламината", "linoleum": "укладка линолеума",
     "underlay": "укладка подложки", "baseboard": "монтаж плинтуса",
 }
-# Демонстрационные длительности и паузы на высыхание в рабочих и календарных днях.
 DAYS = {"primer": 1, "putty": 1, "paint": 2, "laminate": 2, "linoleum": 1,
         "underlay": 1, "baseboard": 1}
 LAG = {"primer": 0, "putty": 1, "paint": 1, "laminate": 1, "linoleum": 1,
@@ -130,12 +129,12 @@ def design_project(request: ProjectRequest, mode: Mode) -> DesignConcept:
     by_name = {room.room_name: room for room in concept.rooms}
     requested_names = {room.name for room in request.rooms}
     if set(by_name) != requested_names or len(concept.rooms) != len(request.rooms):
-        raise GrokError("В концепции Grok должны быть ровно все помещения из запроса.")
+        raise ModelError("В концепции модели должны быть ровно все помещения из запроса.")
     ordered = []
     for room in request.rooms:
         proposed = by_name[room.name]
         if proposed.floor_material not in request.allowed_floor_finishes:
-            raise GrokError(f"В концепции Grok недопустимое покрытие для помещения «{room.name}».")
+            raise ModelError(f"В концепции модели недопустимое покрытие для помещения «{room.name}».")
         ordered.append(apply_floor(proposed, room, proposed.floor_material))
     return concept.model_copy(update={"rooms": ordered})
 
@@ -277,23 +276,33 @@ def inspect_project(
                 "code": "catalog_gaps", "component": "Смета", "severity": "WARNING",
                 "message": f"{name}: " + " ".join(gaps), "source": "Каталог renovateiq_materials.json",
             })
+    context_mode = "fixed_empty_fixture"
     if mode == "live":
         prompt = inspector.generate_llm_prompt(
             {"wishes": request.wishes, "restrictions": request.restrictions},
             concept.model_dump(mode="json"), findings,
         )
-        risks = inspector.ask_grok(prompt)["context_risks"]
-        findings.extend({
-            "code": "context_risk", "component": "Контекст", "severity": risk["level"],
-            "message": risk["reason"], "source": risk["source"],
-        } for risk in risks)
+        try:
+            risks = inspector.ask_model(prompt)["context_risks"]
+        except ModelError as error:
+            context_mode = "unavailable"
+            findings.append({
+                "code": "context_unavailable", "component": "Контекст", "severity": "WARNING",
+                "message": str(error), "source": None,
+            })
+        else:
+            context_mode = "cloud_model"
+            findings.extend({
+                "code": "context_risk", "component": "Контекст", "severity": risk["level"],
+                "message": risk["reason"], "source": risk["source"],
+            } for risk in risks)
     blocked = any(flag["severity"] == "BLOCKER" or (
         flag["severity"] == "CRITICAL" and flag["code"] != "budget_overrun"
     ) for flag in findings)
     return {
         "blocked": blocked,
         "budget_exceeded": any(flag["code"] == "budget_overrun" for flag in findings),
-        "context_mode": "grok" if mode == "live" else "fixed_empty_fixture",
+        "context_mode": context_mode,
         "findings": findings,
     }
 
@@ -360,7 +369,7 @@ def run_project(request: ProjectRequest, *, mode: Mode, catalog: MaterialCatalog
 
     def report_node(state: State):
         rejected = state["audit"]["blocked"] and len(state["attempts"]) > 1
-        # A contextual block on a cheaper variant must not replace the last admissible variant.
+        # При блокировке альтернативы сохраняется предыдущий допустимый вариант.
         if rejected:
             previous = state["concepts"][-2]
             estimate = estimate_project(state["request"], previous, catalog)

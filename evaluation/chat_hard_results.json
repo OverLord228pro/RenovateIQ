@@ -5,7 +5,7 @@
   "multi_turn_dialogues": 13,
   "sha256": {
     "chat_hard_cases.json": "aaf54ae2f850391a1b88b6c5955f9707afb9deb86096c16f70d30b0c0975cdd8",
-    "chat.py": "1e4b74a8633e3628593eb481e95be1329bc1ecd679335d494686671819c5bdd3",
+    "chat.py": "c01b4e85dfb7945cb7cc78d02533f350e1398a1b6f4efa1052da3212612cd92a",
     "chat_hard_checks.py": "d8c7eb74295d6d7e8664719f75c70ffdc4d655bdc6c80450f12be3c57ecfd633"
   },
   "metrics": {

@@ -3,7 +3,7 @@ import json
 import math
 from pydantic import BaseModel, ConfigDict
 
-from xai_provider import GrokClient
+from language_service import ModelClient
 
 
 class ExtractedRoom(BaseModel):
@@ -17,11 +17,11 @@ class ExtractedRoom(BaseModel):
 def _request(prompt: str, system: str, json_mode: bool = False) -> str:
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError('Описание не должно быть пустым')
-    response = GrokClient().request(system, prompt, ExtractedRoom if json_mode else None)
+    response = ModelClient().request(system, prompt, ExtractedRoom if json_mode else None)
     return response.model_dump_json() if isinstance(response, BaseModel) else response
 
 
-def ask_grok(prompt: str) -> str:
+def ask_model(prompt: str) -> str:
     return _request(prompt, 'Ты помощник RenovateIQ по планированию ремонта.')
 
 
@@ -29,7 +29,7 @@ def parse_room_parameters(content: str) -> dict[str, float]:
     try:
         data = json.loads(content)
     except json.JSONDecodeError as error:
-        raise ValueError('Grok вернул некорректный JSON') from error
+        raise ValueError('Модель вернула некорректный JSON') from error
     if not isinstance(data, dict):
         raise ValueError('Ответ должен быть JSON-объектом')
     result = {}

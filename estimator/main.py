@@ -59,7 +59,7 @@ def interactive_request():
     while True:
         mode = read(
             "Размеры: 1 — вручную, "
-            "2 — описание через Grok [1]: "
+            "2 — описание через облачную модель [1]: "
         ) or "1"
 
         if mode not in ("1", "2"):
@@ -123,7 +123,6 @@ def interactive_request():
             if confirmation not in ("да", "yes"):
                 continue
 
-        # В обеих ветках выше dims уже определена.
         while True:
             doors_area = number(
                 "Площадь дверей, м² [0]: ",

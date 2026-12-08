@@ -1,4 +1,4 @@
-"""Самостоятельная точка входа планировщика через Grok или готовый проект."""
+"""Самостоятельная точка входа планировщика через облачную модель или готовый проект."""
 import argparse
 import json
 from datetime import date
@@ -7,7 +7,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from engine import plan, validate
-from xai_provider import GrokClient
+from language_service import ModelClient
 
 BASE_DIR = Path(__file__).resolve().parent
 SYSTEM_PROMPT = (
@@ -59,7 +59,7 @@ def run_agent(*, project=None, text=None):
     try:
         if project is not None:
             return {"status": "ok", "schedule": plan(project)}
-        result = GrokClient().request(SYSTEM_PROMPT, text, PlanExtraction)
+        result = ModelClient().request(SYSTEM_PROMPT, text, PlanExtraction)
         if result.questions or result.project is None:
             return {
                 "status": "needs_input",
@@ -73,7 +73,7 @@ def run_agent(*, project=None, text=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Подготовка входа планировщика через Grok")
+    parser = argparse.ArgumentParser(description="Подготовка входа планировщика через облачную модель")
     parser.add_argument("--request", type=Path, default=BASE_DIR / "request.txt")
     parser.add_argument("--output", type=Path, default=BASE_DIR / "schedule.json")
     args = parser.parse_args()

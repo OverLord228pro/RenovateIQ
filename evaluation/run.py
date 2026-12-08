@@ -62,20 +62,17 @@ def summarize(rows):
 
 
 def main():
-    parser=argparse.ArgumentParser(description='Оценка реального извлечения размеров Grok')
+    parser=argparse.ArgumentParser(description='Оценка облачного извлечения размеров')
     parser.add_argument('--dataset',type=Path,default=Path(__file__).with_name('rooms.json'))
     parser.add_argument('--output',type=Path,default=Path('evaluation_results')/datetime.now().strftime('%Y%m%d_%H%M%S'))
     parser.add_argument('--limit',type=int)
-    parser.add_argument('--delay',type=float,default=1.0)
+    parser.add_argument('--delay',type=float,default=46.0)
     args=parser.parse_args()
     if args.delay<0 or (args.limit is not None and args.limit<1):parser.error('delay >= 0, limit >= 1')
     data_bytes=args.dataset.read_bytes()
     cases=json.loads(data_bytes.decode('utf-8-sig'))
     if args.limit:cases=cases[:args.limit]
     from estimator import llm_client
-    # Check dependencies/key before launching the dataset; no network call here.
-    from xai_provider import GrokClient
-    client = GrokClient()
     original=llm_client._request
     args.output.mkdir(parents=True,exist_ok=False)
     rows=[]
@@ -91,7 +88,6 @@ def main():
         try:
             with patch.object(llm_client,'_request',side_effect=capture):
                 result=llm_client.extract_room_parameters(case['text'])
-            # Same application bounds, even if an old local RoomData lacks them.
             accepted=all(numeric(result.get(f)) and 0<result[f]<=500 for f in FIELDS)
         except Exception as error:
             error_type=type(error).__name__

@@ -141,7 +141,6 @@ def measurements(message: str) -> dict:
     openings = list(OPENING.finditer(message))
     result = opening_areas(message, openings)
     if openings:
-        # A door or window's height and width do not describe the room.
         geometry_end = re.search(r"\b(?:длина|ширина|высота|высотой|потолок|потолки)\b", message[openings[-1].end():], re.I)
         room_dimensions = message[:openings[0].start()]
         if geometry_end:

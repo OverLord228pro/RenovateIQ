@@ -20,8 +20,8 @@ def request(name="01_within_budget"):
 
 class WorkflowTests(unittest.TestCase):
     def test_offline_handoff_openings_packages_and_delivery(self):
-        with patch("designer.designer.GrokClient", side_effect=AssertionError("API in offline")), patch(
-            "inspector.inspector_agent.GrokClient", side_effect=AssertionError("API in offline")
+        with patch("designer.designer.ModelClient", side_effect=AssertionError("API in offline")), patch(
+            "inspector.inspector_agent.ModelClient", side_effect=AssertionError("API in offline")
         ):
             report = run_project(request(), mode="offline")
         self.assertEqual(report["stop_reason"], "within_itemized_budget")
@@ -133,7 +133,7 @@ class WorkflowTests(unittest.TestCase):
 
         risk = {"context_risks": [{"level": "BLOCKER", "reason": "Проверка", "source": None}]}
         with patch("renovateiq.workflow.generate_design", return_value=design_project(data, "offline")), patch(
-            "inspector.inspector_agent.RenovateInspectorAgent.ask_grok",
+            "inspector.inspector_agent.RenovateInspectorAgent.ask_model",
             side_effect=[{"context_risks": []}, risk],
         ):
             result = run_project(data, mode="live")

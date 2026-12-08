@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
-from xai_provider import GrokError
+from language_service import ModelError
 from estimator import load_material_catalog
 
 from .chat import ChatTurn, project_from_draft
@@ -94,7 +94,7 @@ def example(preset: str):
 def reports(calculation: Calculation):
     try:
         return run_project(calculation.project, mode=calculation.mode)
-    except GrokError as error:
+    except ModelError as error:
         raise HTTPException(502, str(error)) from None
     except (ValueError, OverflowError):
         raise HTTPException(422, "Не удалось рассчитать проект. Проверьте параметры и даты.") from None
