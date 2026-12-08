@@ -2,10 +2,11 @@
   "schema_version": "1.0",
   "project": "RenovateIQ",
   "source_file": "данные(3).txt",
-  "material_count": 130,
+  "material_count": 176,
   "materials": [
     {
       "id": "shpaklevka_knauf_fugen_25_kg",
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=46",
       "name": "Шпаклёвка Knauf Fugen 25 кг",
       "category": "plaster_and_putty",
       "price": {
@@ -3030,6 +3031,648 @@
         "line": 130,
         "original_text": "Круг лепестковый торцевой 125 мм A80 Луга — цена 46 ₽/шт — норма расхода не требуется"
       }
+    },
+    {
+      "id": "knauf_rotband",
+      "name": "КНАУФ Ротбанд",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая штукатурка; около 8,5 кг/м² при слое 10 мм.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=14"
+    },
+    {
+      "id": "knauf_mp75",
+      "name": "КНАУФ МП 75",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая штукатурка для машинного нанесения.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=26"
+    },
+    {
+      "id": "knauf_mp75_master",
+      "name": "КНАУФ МП 75 Мастер",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая штукатурка для машинного нанесения.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=30"
+    },
+    {
+      "id": "knauf_mp75_long",
+      "name": "КНАУФ МП 75 Лонг",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая штукатурка для машинного нанесения.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=34"
+    },
+    {
+      "id": "knauf_mn_start",
+      "name": "КНАУФ МН Старт",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая штукатурка для стен.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=38"
+    },
+    {
+      "id": "knauf_profi_m",
+      "name": "КНАУФ Профи М",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая штукатурка для стен.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=42"
+    },
+    {
+      "id": "knauf_unihard",
+      "name": "КНАУФ Унихард",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая шпаклёвка высокой прочности.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=50"
+    },
+    {
+      "id": "knauf_rotband_finish",
+      "name": "КНАУФ Ротбанд Финиш",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая финишная шпаклёвка; около 1 кг/м² при слое 1 мм.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=54"
+    },
+    {
+      "id": "knauf_satengips",
+      "name": "КНАУФ Сатенгипс",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая финишная шпаклёвка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=58"
+    },
+    {
+      "id": "knauf_hp_finish",
+      "name": "КНАУФ ХП Финиш",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая финишная шпаклёвка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=62"
+    },
+    {
+      "id": "knauf_basis",
+      "name": "КНАУФ Базис",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовая шпаклёвка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=66"
+    },
+    {
+      "id": "knauf_polymer_finish",
+      "name": "КНАУФ Полимер Финиш",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Полимерная шпаклёвка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=78"
+    },
+    {
+      "id": "knauf_virton",
+      "name": "КНАУФ Виртон",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Тонкослойная защитная цементная штукатурка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=94"
+    },
+    {
+      "id": "knauf_grunband",
+      "name": "КНАУФ Грюнбанд",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Трещиностойкая цементная штукатурка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=98"
+    },
+    {
+      "id": "knauf_unterputz",
+      "name": "КНАУФ Унтерпутц",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Фасадная цементная штукатурка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=102"
+    },
+    {
+      "id": "knauf_sockelputz",
+      "name": "КНАУФ Зокельпутц",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Цокольная цементная штукатурка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=106"
+    },
+    {
+      "id": "knauf_diamant",
+      "name": "КНАУФ Диамант",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Декоративная цементная штукатурка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=110"
+    },
+    {
+      "id": "knauf_adgesiv",
+      "name": "КНАУФ Адгезив",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Цементный состав для штукатурного обрызга.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=114"
+    },
+    {
+      "id": "knauf_rasler",
+      "name": "КНАУФ Раслер",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Финишная цементно-полимерная шпаклёвка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=116"
+    },
+    {
+      "id": "knauf_rotband_pasta",
+      "name": "КНАУФ Ротбанд Паста Профи",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Готовая финишная шпаклёвка.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=144"
+    },
+    {
+      "id": "knauf_mp_pasta",
+      "name": "КНАУФ МП Паста",
+      "category": "plaster_and_putty",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Готовая финишная шпаклёвка для машинного нанесения.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=146"
+    },
+    {
+      "id": "knauf_tifengrund",
+      "name": "КНАУФ Тифенгрунд",
+      "category": "primers_and_paints",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Грунтовка глубокого проникновения; около 0,1 кг/м².",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=148"
+    },
+    {
+      "id": "knauf_multigrund",
+      "name": "КНАУФ Мультигрунд",
+      "category": "primers_and_paints",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Грунтовка впитывающих оснований; около 0,2 кг/м².",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=150"
+    },
+    {
+      "id": "knauf_mittelgrund",
+      "name": "КНАУФ Миттельгрунд",
+      "category": "primers_and_paints",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Концентрат грунтовки впитывающих оснований; расход зависит от разведения.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=152"
+    },
+    {
+      "id": "knauf_betogrund",
+      "name": "КНАУФ Бетогрунд",
+      "category": "primers_and_paints",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Адгезионная грунтовка для гладких оснований.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=154"
+    },
+    {
+      "id": "knauf_weissgrund",
+      "name": "КНАУФ Вайсгрунд",
+      "category": "primers_and_paints",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Фактурная грунт-краска.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=156"
+    },
+    {
+      "id": "knauf_weissgrund_m",
+      "name": "КНАУФ Вайсгрунд М",
+      "category": "primers_and_paints",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Тиксотропная грунт-краска.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=158"
+    },
+    {
+      "id": "knauf_perlfix",
+      "name": "КНАУФ Перлфикс",
+      "category": "tile_adhesives",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гипсовый монтажный клей.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=80"
+    },
+    {
+      "id": "knauf_flizen",
+      "name": "КНАУФ Флизен",
+      "category": "tile_adhesives",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Клей для облицовки плиткой.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=130"
+    },
+    {
+      "id": "knauf_flizen_plus",
+      "name": "КНАУФ Флизен Плюс",
+      "category": "tile_adhesives",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Усиленный плиточный клей.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=132"
+    },
+    {
+      "id": "knauf_flex",
+      "name": "КНАУФ Флекс",
+      "category": "tile_adhesives",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Эластичный плиточный клей.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=134"
+    },
+    {
+      "id": "knauf_marble",
+      "name": "КНАУФ Мрамор",
+      "category": "tile_adhesives",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Плиточный клей на белом цементе.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=136"
+    },
+    {
+      "id": "knauf_flizen_max",
+      "name": "КНАУФ Флизен Макс",
+      "category": "tile_adhesives",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Плиточный клей для толстого слоя.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=138"
+    },
+    {
+      "id": "knauf_tribon",
+      "name": "КНАУФ Трибон",
+      "category": "floor_leveling",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Универсальная смесь для наливного пола.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=82"
+    },
+    {
+      "id": "knauf_titalin",
+      "name": "КНАУФ Титалин",
+      "category": "floor_leveling",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Смесь для наливного пола.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=86"
+    },
+    {
+      "id": "knauf_flachendicht",
+      "name": "КНАУФ Флэхендихт",
+      "category": "waterproofing",
+      "price": null,
+      "consumption": {
+        "status": "reference",
+        "description": "Гидроизоляционная мастика.",
+        "rates": []
+      },
+      "technical_url": "https://www.knauf.ru/upload/iblock/178/hwzmpn7ndzqcuvrvjffck33qxs8m2o82/Katalog-SSS-i-GS-KNAUF-A4-_19_02_2026_-v01-Preview.pdf#page=142"
+    },
+    {
+      "id": "tarkett_force_r_canasta_3",
+      "name": "Линолеум Tarkett Force R Canasta 3",
+      "category": "flooring",
+      "price": {
+        "value": 1026,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-force-r-canasta-3-33-klass-35-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 33. Ширина рулона 3,5 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-force-r-canasta-3-33-klass-35-m"
+    },
+    {
+      "id": "tarkett_idylle_nova_tango_4",
+      "name": "Линолеум Tarkett Idylle Nova Tango 4",
+      "category": "flooring",
+      "price": {
+        "value": 1279,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-idylle-nova-tango-4-32-klass-35-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 32. Ширина рулона 3,5 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-idylle-nova-tango-4-32-klass-35-m"
+    },
+    {
+      "id": "tarkett_gladiator_gloriosa_1",
+      "name": "Линолеум Tarkett Gladiator Gloriosa 1",
+      "category": "flooring",
+      "price": {
+        "value": 1226,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-gladiator-gloriosa-1-31-klass-4-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 31. Ширина рулона 4 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-gladiator-gloriosa-1-31-klass-4-m"
+    },
+    {
+      "id": "tarkett_favorit_stobo_1",
+      "name": "Линолеум Tarkett Фаворит Stobo 1",
+      "category": "flooring",
+      "price": {
+        "value": 1016,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-favorit-stobo-1-31-klass-4-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 31. Ширина рулона 4 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-favorit-stobo-1-31-klass-4-m"
+    },
+    {
+      "id": "tarkett_sprint_pro_corsar_1",
+      "name": "Линолеум Tarkett Sprint Pro Corsar 1",
+      "category": "flooring",
+      "price": {
+        "value": 1020,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-sprint-pro-corsar-1-32-klass-3-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 32. Ширина рулона 3 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-sprint-pro-corsar-1-32-klass-3-m"
+    },
+    {
+      "id": "tarkett_gladiator_formosa_2",
+      "name": "Линолеум Tarkett Gladiator Formosa 2",
+      "category": "flooring",
+      "price": {
+        "value": 1226,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-gladiator-formosa-2-31-klass-35-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 31. Ширина рулона 3,5 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-gladiator-formosa-2-31-klass-35-m"
+    },
+    {
+      "id": "tarkett_idylle_nova_marlon_1",
+      "name": "Линолеум Tarkett Idylle Nova Marlon 1",
+      "category": "flooring",
+      "price": {
+        "value": 1279,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-idylle-nova-marlon-1-32-klass-35-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 32. Ширина рулона 3,5 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-idylle-nova-marlon-1-32-klass-35-m"
+    },
+    {
+      "id": "tarkett_caprice_aventura_1",
+      "name": "Линолеум Tarkett Caprice Aventura 1",
+      "category": "flooring",
+      "price": {
+        "value": 901,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-caprice-aventura-1-31-klass-35-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 31. Ширина рулона 3,5 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-caprice-aventura-1-31-klass-35-m"
+    },
+    {
+      "id": "tarkett_gladiator_muskat_9",
+      "name": "Линолеум Tarkett Gladiator Muskat 9",
+      "category": "flooring",
+      "price": {
+        "value": 1226,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-gladiator-muskat-9-31-klass-35-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 31. Ширина рулона 3,5 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-gladiator-muskat-9-31-klass-35-m"
+    },
+    {
+      "id": "tarkett_force_r_sorbona_2",
+      "name": "Линолеум Tarkett Force R Sorbona 2",
+      "category": "flooring",
+      "price": {
+        "value": 1026,
+        "currency": "RUB",
+        "sale_unit": "м²",
+        "sale_unit_original": "м²",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-force-r-sorbona-2-33-klass-35-m",
+        "as_of": "2026-12-08",
+        "region": "Москва"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "Класс 33. Ширина рулона 3,5 м.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-force-r-sorbona-2-33-klass-35-m"
     }
   ],
   "sources": {

@@ -5,6 +5,9 @@ services:
     environment:
       XAI_API_KEY: ${XAI_API_KEY:-}
       XAI_MODEL: ${XAI_MODEL:-grok-4.7}
+      RENOVATEIQ_CHAT_PROVIDER: ${RENOVATEIQ_CHAT_PROVIDER:-off}
+      RENOVATEIQ_OLLAMA_URL: ${RENOVATEIQ_OLLAMA_URL:-http://host.docker.internal:11434}
+      RENOVATEIQ_OLLAMA_MODEL: ${RENOVATEIQ_OLLAMA_MODEL:-qwen3:4b-instruct}
     healthcheck:
       test:
         - CMD

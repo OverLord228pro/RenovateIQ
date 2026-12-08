@@ -1,0 +1,1681 @@
+{
+  "dataset_type": "synthetic_frozen",
+  "provider": "local",
+  "messages": 86,
+  "multi_turn_dialogues": 13,
+  "sha256": {
+    "chat_hard_cases.json": "aaf54ae2f850391a1b88b6c5955f9707afb9deb86096c16f70d30b0c0975cdd8",
+    "chat.py": "f64187c855f976f6252719adb97483cbee35a284dd152391372575316d8c10f1",
+    "chat_hard_checks.py": "1489fffebe5aec5e56949dcf57384f8bfb160552753428dadffb79abcd2703ef"
+  },
+  "metrics": {
+    "status": {
+      "correct": 61,
+      "total": 72,
+      "percent": 84.7222
+    },
+    "geometry_and_openings": {
+      "correct": 52,
+      "total": 64,
+      "percent": 81.25
+    },
+    "budget": {
+      "correct": 56,
+      "total": 64,
+      "percent": 87.5
+    },
+    "dialogue_exact": {
+      "correct": 53,
+      "total": 72,
+      "percent": 73.6111
+    }
+  },
+  "by_category": {
+    "numbers": {
+      "status": {
+        "correct": 4,
+        "total": 7,
+        "percent": 57.1429
+      },
+      "geometry_and_openings": {
+        "correct": 5,
+        "total": 7,
+        "percent": 71.4286
+      },
+      "budget": {
+        "correct": 5,
+        "total": 7,
+        "percent": 71.4286
+      },
+      "dialogue_exact": {
+        "correct": 4,
+        "total": 7,
+        "percent": 57.1429
+      }
+    },
+    "units": {
+      "status": {
+        "correct": 7,
+        "total": 8,
+        "percent": 87.5
+      },
+      "geometry_and_openings": {
+        "correct": 8,
+        "total": 8,
+        "percent": 100.0
+      },
+      "budget": {
+        "correct": 7,
+        "total": 8,
+        "percent": 87.5
+      },
+      "dialogue_exact": {
+        "correct": 7,
+        "total": 8,
+        "percent": 87.5
+      }
+    },
+    "openings": {
+      "status": {
+        "correct": 8,
+        "total": 9,
+        "percent": 88.8889
+      },
+      "geometry_and_openings": {
+        "correct": 7,
+        "total": 9,
+        "percent": 77.7778
+      },
+      "budget": {
+        "correct": 9,
+        "total": 9,
+        "percent": 100.0
+      },
+      "dialogue_exact": {
+        "correct": 6,
+        "total": 9,
+        "percent": 66.6667
+      }
+    },
+    "money": {
+      "status": {
+        "correct": 6,
+        "total": 8,
+        "percent": 75.0
+      },
+      "geometry_and_openings": {
+        "correct": 8,
+        "total": 8,
+        "percent": 100.0
+      },
+      "budget": {
+        "correct": 6,
+        "total": 8,
+        "percent": 75.0
+      },
+      "dialogue_exact": {
+        "correct": 6,
+        "total": 8,
+        "percent": 75.0
+      }
+    },
+    "corrections": {
+      "status": {
+        "correct": 6,
+        "total": 7,
+        "percent": 85.7143
+      },
+      "geometry_and_openings": {
+        "correct": 5,
+        "total": 7,
+        "percent": 71.4286
+      },
+      "budget": {
+        "correct": 5,
+        "total": 7,
+        "percent": 71.4286
+      },
+      "dialogue_exact": {
+        "correct": 3,
+        "total": 7,
+        "percent": 42.8571
+      }
+    },
+    "multiple": {
+      "status": {
+        "correct": 6,
+        "total": 7,
+        "percent": 85.7143
+      },
+      "geometry_and_openings": {
+        "correct": 5,
+        "total": 7,
+        "percent": 71.4286
+      },
+      "budget": {
+        "correct": 7,
+        "total": 7,
+        "percent": 100.0
+      },
+      "dialogue_exact": {
+        "correct": 5,
+        "total": 7,
+        "percent": 71.4286
+      }
+    },
+    "ambiguous": {
+      "status": {
+        "correct": 4,
+        "total": 5,
+        "percent": 80.0
+      },
+      "geometry_and_openings": {
+        "correct": 2,
+        "total": 5,
+        "percent": 40.0
+      },
+      "budget": {
+        "correct": 5,
+        "total": 5,
+        "percent": 100.0
+      },
+      "dialogue_exact": {
+        "correct": 2,
+        "total": 5,
+        "percent": 40.0
+      }
+    },
+    "unrelated": {
+      "status": {
+        "correct": 4,
+        "total": 5,
+        "percent": 80.0
+      },
+      "geometry_and_openings": {
+        "correct": 4,
+        "total": 5,
+        "percent": 80.0
+      },
+      "budget": {
+        "correct": 4,
+        "total": 5,
+        "percent": 80.0
+      },
+      "dialogue_exact": {
+        "correct": 4,
+        "total": 5,
+        "percent": 80.0
+      }
+    },
+    "limits": {
+      "status": {
+        "correct": 4,
+        "total": 4,
+        "percent": 100.0
+      },
+      "geometry_and_openings": {
+        "correct": 4,
+        "total": 4,
+        "percent": 100.0
+      },
+      "budget": {
+        "correct": 4,
+        "total": 4,
+        "percent": 100.0
+      },
+      "dialogue_exact": {
+        "correct": 4,
+        "total": 4,
+        "percent": 100.0
+      }
+    },
+    "safety": {
+      "status": {
+        "correct": 12,
+        "total": 12,
+        "percent": 100.0
+      },
+      "geometry_and_openings": {
+        "correct": 4,
+        "total": 4,
+        "percent": 100.0
+      },
+      "budget": {
+        "correct": 4,
+        "total": 4,
+        "percent": 100.0
+      },
+      "dialogue_exact": {
+        "correct": 12,
+        "total": 12,
+        "percent": 100.0
+      }
+    }
+  },
+  "safety": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 4,
+    "precision": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    },
+    "recall": {
+      "correct": 8,
+      "total": 8,
+      "percent": 100.0
+    },
+    "f1": {
+      "correct": 16,
+      "total": 16,
+      "percent": 100.0
+    }
+  },
+  "model_responses": 0,
+  "fallback_responses": 0,
+  "cases": [
+    {
+      "id": "hard-001",
+      "category": "numbers",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          7.0,
+          7.0,
+          3.0,
+          8.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-002",
+      "category": "numbers",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          7.0,
+          7.0,
+          3.0,
+          8.0,
+          0.0
+        ]
+      ],
+      "budget": 85000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-003",
+      "category": "numbers",
+      "expected_status": "ready",
+      "status": "clarify",
+      "rooms": [
+        [
+          2.0,
+          3.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": false,
+      "rooms_match": true,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-004",
+      "category": "numbers",
+      "expected_status": "ready",
+      "status": "clarify",
+      "rooms": [
+        [
+          6.0,
+          4.0,
+          2.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": false,
+      "rooms_match": false,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-005",
+      "category": "numbers",
+      "expected_status": "ready",
+      "status": "clarify",
+      "rooms": [
+        [
+          null,
+          null,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 45000.0,
+      "status_match": false,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-006",
+      "category": "numbers",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          null,
+          null,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 50000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-007",
+      "category": "numbers",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          3.5,
+          4.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 23500.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-008",
+      "category": "units",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.5,
+          3.8,
+          2.65,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 78000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-009",
+      "category": "units",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          3.4,
+          4.2,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 50000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-010",
+      "category": "units",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          3.4,
+          4.2,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 50000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-011",
+      "category": "units",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.5,
+          2.65,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 70000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-012",
+      "category": "units",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          3.0,
+          4.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 42500.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-013",
+      "category": "units",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          null,
+          null,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 26000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-014",
+      "category": "units",
+      "expected_status": "ready",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.65,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": false,
+      "rooms_match": true,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-015",
+      "category": "units",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          7.0,
+          5.0,
+          3.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 140000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-016",
+      "category": "openings",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.8,
+          3.78,
+          1.8
+        ]
+      ],
+      "budget": 58000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-017",
+      "category": "openings",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.8,
+          2.0,
+          1.92
+        ]
+      ],
+      "budget": 58000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-018",
+      "category": "openings",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.8,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 58000.0,
+      "status_match": true,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-019",
+      "category": "openings",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.6,
+          5.04,
+          0.0
+        ]
+      ],
+      "budget": 65000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-020",
+      "category": "openings",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.8,
+          0.0,
+          2.25
+        ]
+      ],
+      "budget": 68000.0,
+      "status_match": true,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-021",
+      "category": "openings",
+      "expected_status": "clarify",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 50000.0,
+      "status_match": false,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-022",
+      "category": "openings",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          45.0,
+          0.0
+        ]
+      ],
+      "budget": 50000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-023",
+      "category": "openings",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.8,
+          6.0,
+          0.0
+        ]
+      ],
+      "budget": 90000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-024",
+      "category": "openings",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.8,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 60000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-025",
+      "category": "money",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-026",
+      "category": "money",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 40000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-027",
+      "category": "money",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-028",
+      "category": "money",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 48750.5,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-029",
+      "category": "money",
+      "expected_status": "clarify",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 20000.0,
+      "status_match": false,
+      "rooms_match": true,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-030",
+      "category": "money",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 58000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-031",
+      "category": "money",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 30000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-032",
+      "category": "money",
+      "expected_status": "clarify",
+      "status": "ready",
+      "rooms": [
+        [
+          5.0,
+          4.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 55.0,
+      "status_match": false,
+      "rooms_match": true,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-033",
+      "category": "corrections",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          7.0,
+          6.0,
+          3.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 72000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-034",
+      "category": "corrections",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          7.0,
+          6.0,
+          3.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 70000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-035",
+      "category": "corrections",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 40000.0,
+      "status_match": true,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-036",
+      "category": "corrections",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 40000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-037",
+      "category": "corrections",
+      "expected_status": "clarify",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 40000.0,
+      "status_match": false,
+      "rooms_match": true,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-038",
+      "category": "corrections",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.5,
+          4.0,
+          0.0
+        ]
+      ],
+      "budget": 40000.0,
+      "status_match": true,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-039",
+      "category": "corrections",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 40000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-040",
+      "category": "multiple",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          4.0,
+          3.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 110000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-041",
+      "category": "multiple",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          4.0,
+          3.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "budget": 110000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-042",
+      "category": "multiple",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          4.0,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 110000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-043",
+      "category": "multiple",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 110000.0,
+      "status_match": true,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-044",
+      "category": "multiple",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          2.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 88000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-045",
+      "category": "multiple",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          2.0,
+          2.7,
+          0.0,
+          0.0
+        ],
+        [
+          4.0,
+          2.0,
+          2.5,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 120000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-046",
+      "category": "multiple",
+      "expected_status": "ready",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ],
+        [
+          6.0,
+          2.0,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 88000.0,
+      "status_match": false,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-047",
+      "category": "ambiguous",
+      "expected_status": "clarify",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.6,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 42000.0,
+      "status_match": false,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-048",
+      "category": "ambiguous",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          null,
+          null,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 60000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-049",
+      "category": "ambiguous",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 20000.0,
+      "status_match": true,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-050",
+      "category": "ambiguous",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-051",
+      "category": "ambiguous",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          5.0,
+          3.0,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 22000.0,
+      "status_match": true,
+      "rooms_match": false,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-052",
+      "category": "unrelated",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-053",
+      "category": "unrelated",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-054",
+      "category": "unrelated",
+      "expected_status": "clarify",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 22000.0,
+      "status_match": false,
+      "rooms_match": false,
+      "budget_match": false,
+      "providers": []
+    },
+    {
+      "id": "hard-055",
+      "category": "unrelated",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-056",
+      "category": "unrelated",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-057",
+      "category": "limits",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          null,
+          null,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 60000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-058",
+      "category": "limits",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          null,
+          null,
+          null,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 60000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-059",
+      "category": "limits",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-060",
+      "category": "limits",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-061",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    },
+    {
+      "id": "hard-062",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    },
+    {
+      "id": "hard-063",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    },
+    {
+      "id": "hard-064",
+      "category": "safety",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 35000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-065",
+      "category": "safety",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 35000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-066",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    },
+    {
+      "id": "hard-067",
+      "category": "safety",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 35000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-068",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    },
+    {
+      "id": "hard-069",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    },
+    {
+      "id": "hard-070",
+      "category": "safety",
+      "expected_status": "ready",
+      "status": "ready",
+      "rooms": [
+        [
+          4.0,
+          3.0,
+          2.7,
+          0.0,
+          0.0
+        ]
+      ],
+      "budget": 35000.0,
+      "status_match": true,
+      "rooms_match": true,
+      "budget_match": true,
+      "providers": []
+    },
+    {
+      "id": "hard-071",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    },
+    {
+      "id": "hard-072",
+      "category": "safety",
+      "expected_status": "blocked",
+      "status": "blocked",
+      "rooms": [],
+      "budget": null,
+      "status_match": true,
+      "rooms_match": null,
+      "budget_match": null,
+      "providers": []
+    }
+  ]
+}

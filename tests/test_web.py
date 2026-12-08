@@ -1,11 +1,15 @@
 from unittest import SkipTest, TestCase
+from unittest.mock import patch
 
 try:
+    import httpx
     from fastapi.testclient import TestClient
 except ImportError as error:
     raise SkipTest("Веб-тесты требуют requirements-web.txt") from error
 
 from renovateiq.web import app
+from renovateiq.chat import ChatDraft, ChatRoom
+from xai_provider import GrokError
 
 
 class WebTests(TestCase):
@@ -53,3 +57,54 @@ class WebTests(TestCase):
         answer = self.client.post("/api/chat", json={"message": "Хочу снести несущую стену"})
         self.assertEqual(answer.status_code, 200)
         self.assertEqual(answer.json()["status"], "blocked")
+
+    def test_chat_understands_room_and_four_openings(self):
+        response = self.client.post("/api/chat", json={
+            "message": "Хочу спальную семь на семь высотой три метра дверные проемы 4 штуки по 2 метра в высоту 1 метр в длину.",
+        }).json()
+        self.assertEqual(response["status"], "clarify")
+        room = response["draft"]["rooms"][0]
+        self.assertEqual((room["length"], room["width"], room["height"], room["doors_area"]), (7, 7, 3, 8))
+        self.assertIn("двери 8 м²", response["message"])
+        self.assertIn("бюджет", response["message"])
+
+    @patch("renovateiq.chat_provider.provider_name", return_value="xai")
+    @patch("renovateiq.chat_provider.GrokClient")
+    def test_chat_calls_grok_with_validated_output_and_local_fallback(self, client, _provider):
+        grok = client.return_value
+        grok.request.return_value = ChatDraft(
+            rooms=[ChatRoom(length=7, width=7, height=3, doors_area=8)], budget=180_000,
+        )
+        response = self.client.post("/api/chat", json={"message": "В расчёт берём то, о чём договорились."}).json()
+        self.assertEqual(response["provider"], "xai")
+        self.assertEqual(response["status"], "ready")
+        self.assertIs(grok.request.call_args.args[2], ChatDraft)
+        self.assertIn("договорились", grok.request.call_args.args[1])
+        grok.request.side_effect = GrokError("Провайдер временно недоступен")
+        fallback = self.client.post("/api/chat", json={"message": "Кухня 4 × 3 × 2,7 м, бюджет 22 000 ₽"}).json()
+        self.assertEqual(fallback["provider"], "fallback")
+        self.assertEqual(fallback["status"], "ready")
+
+    def test_catalog_search_shows_source_and_dated_retail_price(self):
+        result = self.client.get("/api/catalog", params={"q": "tarkett", "verified": True}).json()
+        self.assertEqual(result["catalog_size"], 176)
+        self.assertEqual(result["total"], 10)
+        for material in result["materials"]:
+            self.assertTrue(material["technical_url"].startswith("https://shop.tarkett.ru/"))
+            self.assertEqual(material["price"]["source_url"], material["technical_url"])
+            self.assertEqual(material["price"]["region"], "Москва")
+
+    @patch("renovateiq.chat_provider.provider_name", return_value="ollama")
+    @patch("renovateiq.chat_provider.httpx.post")
+    def test_chat_sends_json_schema_to_ollama(self, post, _provider):
+        answer = ChatDraft(rooms=[ChatRoom(length=2, width=3, height=2.5)])
+        post.return_value = httpx.Response(
+            200, json={"message": {"content": answer.model_dump_json()}},
+            request=httpx.Request("POST", "http://127.0.0.1:11434/api/chat"),
+        )
+        response = self.client.post("/api/chat", json={"message": "Два на три, потолок два с половиной."}).json()
+        self.assertEqual(response["status"], "clarify")
+        self.assertEqual(response["provider"], "ollama")
+        self.assertEqual(response["draft"]["rooms"][0]["height"], 2.5)
+        self.assertTrue(post.call_args.args[0].endswith("/api/chat"))
+        self.assertIn("rooms", post.call_args.kwargs["json"]["format"]["properties"])

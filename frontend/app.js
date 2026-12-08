@@ -4,6 +4,7 @@ const presets = {
   standard: "Спальня 4 × 3 × 2,7 м, бюджет 22 000 ₽, ламинат, двери 2 м², окна 1 м², плотность краски 1,4 кг/л",
   saving: "Спальня 4 × 3 × 2,7 м, бюджет 15 000 ₽, ламинат, можно заменить покрытие, двери 2 м², окна 1 м², плотность краски 1,4 кг/л",
   expanded: "Спальня 4 × 3 × 2,7 м, бюджет 26 000 ₽, ламинат с подложкой, двери 2 м², окна 1 м², плотность краски 1,4 кг/л, плинтус: 4/4/3/2",
+  spoken: "Хочу спальную семь на семь высотой три метра, дверные проёмы 4 штуки по 2 метра в высоту 1 метр в длину.",
 };
 let draft = {};
 let pending;
@@ -24,15 +25,57 @@ function appendMessage(role, text, style = "") {
   const article = node("article", "", "message " + role + " " + style);
   if (role === "assistant") article.append(node("div", "RenovateIQ", "speaker"));
   article.append(node("p", text));
+  if (text) article.append(copyButton("Копировать", () => text, "Копировать " + (role === "user" ? "своё сообщение" : "ответ")));
   byId("messages").append(article);
   bottom();
   return article;
 }
 
+function copyButton(label, content, accessibleLabel = label) {
+  const button = node("button", label, "secondary copy");
+  button.type = "button";
+  button.setAttribute("aria-label", accessibleLabel);
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(content());
+      button.textContent = "Скопировано";
+    } catch {
+      button.textContent = "Копирование недоступно";
+    }
+    const feedback = button.textContent;
+    button.setAttribute("aria-label", feedback);
+    setTimeout(() => {
+      if (button.textContent === feedback) {
+        button.textContent = label;
+        button.setAttribute("aria-label", accessibleLabel);
+      }
+    }, 1900);
+  });
+  return button;
+}
+
+function sourceLink(url, label) {
+  try {
+    const target = new URL(url);
+    if (target.protocol !== "https:" && target.protocol !== "http:") return "";
+    const link = node("a", label);
+    link.href = target.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  } catch {
+    return "";
+  }
+}
+
 function section(title, rows) {
   const details = node("details");
   const list = node("ul");
-  for (const row of rows) list.append(node("li", row));
+  for (const row of rows) {
+    const item = node("li");
+    item.append(row);
+    list.append(item);
+  }
   details.append(node("summary", title), list);
   return details;
 }
@@ -57,16 +100,22 @@ function showReport(article, report) {
   const save = node("button", "Скачать JSON");
   save.type = "button";
   save.addEventListener("click", () => saveReport(report));
-  head.append(totals, save);
+  const actions = node("div", "", "report-actions");
+  actions.append(save);
+  head.append(totals, actions);
   card.append(head);
   if (report.attempts.length > 1) {
     card.append(node("p", "Подбор покрытия снизил смету на " + money.format(report.decision.material_savings) + "."));
   }
   if (report.estimate.overrun > 0) card.append(node("p", "Перерасход " + money.format(report.estimate.overrun) + "."));
   const lines = Object.entries(report.estimate.rooms).flatMap(([name, room]) =>
-    (room.estimate?.materials || []).map((item) =>
-      name + " · " + item.name + " · " + item.quantity + " " + item.unit + " · " + money.format(item.total_cost)
-    )
+    (room.estimate?.materials || []).map((item) => {
+      const line = node("span", name + " · " + item.name + " · " + item.quantity + " " + item.unit + " · " + money.format(item.total_cost));
+      if (item.price_source) {
+        line.append(" · ", sourceLink(item.price_source, "Источник цены") || item.price_source);
+      }
+      return line;
+    })
   );
   card.append(
     section("Смета", [...lines, "Вне сметы · " + report.estimate.excluded_costs.join(", ")]),
@@ -80,7 +129,27 @@ function showReport(article, report) {
       risk.severity + " · " + risk.message + (risk.source ? " · " + risk.source : "")
     )),
   );
+  actions.prepend(copyButton("Копировать отчёт", () => [
+    "Смета · " + money.format(report.estimate.total),
+    ...Array.from(card.querySelectorAll("details"), (item) => [
+      item.querySelector("summary").textContent,
+      ...Array.from(item.querySelectorAll("li"), (row) => row.textContent),
+    ].join("\n")),
+  ].join("\n\n")));
   article.append(card);
+}
+
+function addChatReminder(article) {
+  article.append(node("p", "Для каждого нового запроса начните новый чат. Уточнения можно отправить здесь.", "chat-reminder"));
+}
+
+function showProvider(provider) {
+  const statuses = {
+    xai: "Разбор через Grok",
+    ollama: "Разбор через Ollama",
+    fallback: "Локальный разбор · модель недоступна",
+  };
+  byId("provider").textContent = statuses[provider] || "Локальный разбор";
 }
 
 function setBusy(isBusy) {
@@ -112,14 +181,17 @@ async function submit(text) {
     if (pending !== controller) return;
     if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : data.message || "Проверьте параметры.");
     draft = data.draft;
+    showProvider(data.provider);
     loading.remove();
     const article = appendMessage("assistant", data.message);
     if (data.report) showReport(article, data.report);
+    if (data.provider === "fallback") article.append(node("p", "Модель недоступна. Этот ответ разобран локально.", "chat-reminder"));
+    addChatReminder(article);
     bottom();
   } catch (error) {
     if (pending === controller) {
       loading.remove();
-      appendMessage("assistant", error.message || "Сервис сейчас недоступен.", "error");
+      addChatReminder(appendMessage("assistant", error.message || "Сервис сейчас недоступен.", "error"));
     }
   } finally {
     if (pending === controller) {
@@ -155,3 +227,57 @@ for (const button of document.querySelectorAll("[data-preset]")) {
 }
 byId("new").addEventListener("click", reset);
 byId("mobile-new").addEventListener("click", reset);
+
+fetch("/api/chat/config").then((response) => {
+  if (!response.ok) return null;
+  return response.json();
+}).then((data) => {
+  if (!data || pending || byId("messages").children.length) return;
+  const configured = { xai: "Настроен Grok", ollama: "Настроен Ollama", invalid: "Проверьте настройку модели" };
+  if (configured[data.provider]) byId("provider").textContent = configured[data.provider];
+}).catch(() => {});
+
+let catalogData;
+async function showCatalog() {
+  const status = byId("catalog-status");
+  const results = byId("catalog-results");
+  try {
+    if (!catalogData) {
+      status.textContent = "Загружаю каталог…";
+      const response = await fetch("/api/catalog");
+      if (!response.ok) throw new Error();
+      catalogData = await response.json();
+    }
+    const terms = byId("catalog-query").value.toLocaleLowerCase("ru").trim().split(/\s+/);
+    const verifiedOnly = byId("catalog-verified").checked;
+    const matches = catalogData.materials.filter((item) =>
+      (!verifiedOnly || item.technical_url) && terms.every((term) =>
+        (item.name + " " + item.consumption.description).toLocaleLowerCase("ru").includes(term),
+      ),
+    );
+    status.textContent = matches.length ? `Найдено ${matches.length} из ${catalogData.catalog_size}` : "Материалов по этому запросу нет";
+    results.replaceChildren(...matches.map((item) => {
+      const card = node("li", "", "material");
+      const description = node("p", item.consumption.description);
+      const price = item.price;
+      const priceText = !price ? "Цена не указана" : money.format(price.value) + " / " + price.sale_unit +
+        (price.region && price.as_of ? ` · ${price.region} · ${price.as_of}` : " · историческая цена");
+      const source = sourceLink(item.technical_url, "Характеристики");
+      const priceSite = sourceLink(price?.source_url, "Источник цены");
+      const links = node("div", "", "material-links");
+      links.append(source || (item.source ? "Исходный каталог · строка " + item.source.line : ""));
+      if (priceSite) links.append(priceSite);
+      card.append(node("h3", item.name), description, node("strong", priceText), links);
+      return card;
+    }));
+  } catch {
+    status.textContent = "Каталог сейчас недоступен. Откройте его снова, чтобы повторить.";
+  }
+}
+
+byId("catalog-open").addEventListener("click", () => {
+  byId("catalog").showModal();
+  showCatalog();
+});
+byId("catalog-query").addEventListener("input", showCatalog);
+byId("catalog-verified").addEventListener("change", showCatalog);

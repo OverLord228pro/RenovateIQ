@@ -1,17 +1,20 @@
 """HTTP-интерфейс для сквозного сценария RenovateIQ."""
 
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
 from xai_provider import GrokError
+from estimator import load_material_catalog
 
-from .chat import ChatTurn, project_from_draft, update_draft
+from .chat import ChatTurn, project_from_draft
+from .chat_provider import interpret_turn, provider_name
 from .contracts import ProjectRequest
 from .workflow import run_project
 
@@ -48,6 +51,29 @@ def health():
     return {"status": "ok"}
 
 
+@app.get("/api/chat/config")
+def chat_config():
+    provider = provider_name()
+    return {"provider": provider if provider in {"off", "ollama", "xai"} else "invalid"}
+
+
+@lru_cache(maxsize=1)
+def catalog_data():
+    return load_material_catalog()
+
+
+@app.get("/api/catalog")
+def materials(q: str = Query(default="", max_length=100), verified: bool = False):
+    catalog = catalog_data()
+    terms = q.casefold().split()
+    matches = [
+        item for item in catalog.materials
+        if (not verified or item.technical_url)
+        and all(term in f"{item.name} {item.consumption.description}".casefold() for term in terms)
+    ]
+    return {"total": len(matches), "catalog_size": catalog.material_count, "materials": matches}
+
+
 @app.get("/api/examples")
 def examples():
     return [
@@ -76,15 +102,22 @@ def reports(calculation: Calculation):
 
 @app.post("/api/chat")
 def chat(turn: ChatTurn):
-    draft = update_draft(turn.draft, turn.message)
+    draft, provider = interpret_turn(turn)
     if draft.hazards:
         return {
-            "draft": draft, "status": "blocked",
+            "draft": draft, "status": "blocked", "provider": provider,
             "message": "Такие работы требуют проверки специалистом. Начните новый диалог с безопасным объёмом ремонта.",
         }
     project, question = project_from_draft(draft)
     if project is None:
-        return {"draft": draft, "status": "clarify", "message": question}
+        geometry = [
+            f"{room.name}: {room.length:g} × {room.width:g} × {room.height:g} м"
+            + (f", двери {room.doors_area:g} м²" if room.doors_area else "")
+            + (f", окна {room.windows_area:g} м²" if room.windows_area else "")
+            for room in draft.rooms if room.length and room.width and room.height
+        ]
+        message = "\n".join([*geometry, question])
+        return {"draft": draft, "status": "clarify", "provider": provider, "message": message}
     try:
         report = run_project(project, mode="offline")
     except (ValueError, OverflowError):
@@ -92,7 +125,7 @@ def chat(turn: ChatTurn):
     message = report["stop_explanation"]
     if any(room.doors_area == room.windows_area == 0 for room in project.rooms):
         message += " Для комнат без указанных проёмов их площадь принята за 0 м²."
-    return {"draft": draft, "status": "ready", "message": message, "report": report}
+    return {"draft": draft, "status": "ready", "provider": provider, "message": message, "report": report}
 
 
 STATIC = ROOT / "frontend"

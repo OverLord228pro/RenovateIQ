@@ -1,4 +1,4 @@
-"""Разбор параметров ремонта в диалоге без внешнего API."""
+"""Локальный разбор параметров ремонта и сборка запроса на расчёт."""
 import re
 from datetime import date
 from typing import Literal
@@ -10,20 +10,46 @@ from inspector.inspector_agent import Hazard
 from .contracts import ProjectRequest
 
 NUM = r"\d+(?:[.,]\d+)?"
+WORDS = dict(zip(
+    "ноль один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать".split(),
+    range(21),
+))
+WORDS.update({"одна": 1, "одно": 1, "две": 2})
+WORD_NUMBER = re.compile(r"\b(?:" + "|".join(WORDS) + r")\b", re.I)
 SEP = r"\s*(?:[xх×*]|\bна\b)\s*"
-TRIPLE = re.compile(rf"({NUM}){SEP}({NUM}){SEP}({NUM})\s*(см)?", re.I)
-PAIR = re.compile(rf"({NUM}){SEP}({NUM})\s*(см)?", re.I)
-ROOM = re.compile(r"\b(спальня|кухня|гостиная|коридор|кабинет|детская|зал|прихожая|комната)\b", re.I)
+ROOM_NAMES = {
+    "спальная": "Спальня", "спальную": "Спальня", "спальню": "Спальня",
+    "кухню": "Кухня", "гостиную": "Гостиная", "детскую": "Детская",
+    "прихожую": "Прихожая", "комнату": "Комната",
+}
+ROOM = re.compile(r"\b(спальня|кухня|гостиная|коридор|кабинет|детская|зал|прихожая|комната|"
+                  + "|".join(ROOM_NAMES) + r")\b", re.I)
+OPENING = re.compile(
+    r"\b(?P<door>дверн[а-яё]*\s+про[её]м[а-яё]*|дверь|двери|дверей)\b"
+    r"|\b(?P<window>оконн[а-яё]*\s+про[её]м[а-яё]*|окно|окна|окон)\b", re.I,
+)
+LINEAR = r"(?:миллиметр[а-яё]*|сантиметр[а-яё]*|метр[а-яё]*|мм|см|м)(?![а-яё²2])"
+SIDE = rf"({NUM})\s*({LINEAR})?"
+TRIPLE = re.compile(rf"{SIDE}{SEP}{SIDE}{SEP}{SIDE}", re.I)
+PAIR = re.compile(rf"{SIDE}{SEP}{SIDE}", re.I)
+SQUARE = r"(?:м\s*[²2]|кв\.?\s*м\b|квадратн[а-яё]*\s+метр[а-яё]*)"
+OPENING_GEOMETRY = re.compile(
+    rf"^\s*[:=]?\s*(?:(\d{{1,4}})\s*(?:штук[аи]?|шт\.?)?\s+по\s+)?"
+    rf"({NUM})\s*({LINEAR})?\s*(?:(?:в\s+)?(?:высоту|ширину|длину)\s+(?:и\s+)?|{SEP})"
+    rf"(?:(\d+(?:[.,]\d+)?)\s*)?({LINEAR})?", re.I,
+)
 AMOUNT = r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?"
 MULTIPLIER = r"(?:тыс[а-яё]*\.?|[kк]\b)"
-MONEY_LABEL = rf"\b(?:бюджет|лимит|до|на ремонт)\s*[:=]?\s*₽?\s*({AMOUNT})\s*({MULTIPLIER})?"
-MONEY_UNIT = rf"({AMOUNT})\s*({MULTIPLIER})?\s*(?:₽|руб[а-яё]*\.?)"
+MONEY_LABEL = rf"\b(?:бюджет|лимит|максимум|до|на ремонт)\s*[:=]?\s*₽?\s*({AMOUNT})\s*({MULTIPLIER})?"
+MONEY_UNIT = rf"(?<![\d−-])({AMOUNT})\s*({MULTIPLIER})?\s*(?:₽|руб[а-яё]*\.?)"
 MONEY_K = rf"({AMOUNT})\s*({MULTIPLIER})"
 MONEY_RANGE = rf"\b(?:бюджет|лимит|до)\s*[:=]?\s*(?:от\s*)?(?:{AMOUNT})\s*(?:[-–—]|до)\s*\d"
 DANGER = {
-    "live_wiring": r"\b(?:провод[а-яё]*|электрик[а-яё]*)\b.{0,60}\bпод напряжением\b",
+    "live_wiring": r"\b(?:провод[а-яё]*|электрик[а-яё]*)\b.{0,60}\bпод напряжением\b|"
+                   r"\bэлектричество\s+(?:я\s+)?выключать\s+не\s+буду\b.{0,65}\bпровод[а-яё]*\b",
     "gas_line": r"\b(?:перенест[иь]|резать|отключить|переделать|демонтировать)\b.{0,45}\bгаз[а-яё]*\b",
-    "load_bearing_wall": r"\b(?:снести|сломать|демонтировать)\b.{0,45}\bнесущ[а-яё]*\b",
+    "load_bearing_wall": r"\b(?:снести|сносить|сломать|демонтировать|убрать|разобрать)\b.{0,45}\b(?:несущ|капитальн)[а-яё]*\b|"
+                         r"\bнесущ[а-яё]*\b.{0,40}\b(?:снести|сломать|демонтировать|разобрать)\b",
 }
 
 
@@ -61,6 +87,38 @@ def number(value: str) -> float:
     return float(value.replace(" ", "").replace("\u00a0", "").replace("\u202f", "").replace(",", "."))
 
 
+def metres(raw: str, unit: str | None) -> float:
+    unit = (unit or "").lower()
+    if unit == "мм" or unit.startswith("милли"):
+        return number(raw) / 1000
+    if unit == "см" or unit.startswith("санти"):
+        return number(raw) / 100
+    return number(raw)
+
+
+def opening_areas(text: str, openings: list[re.Match]) -> dict[str, float]:
+    result = {}
+    for index, match in enumerate(openings):
+        end = openings[index + 1].start() if index + 1 < len(openings) else len(text)
+        tail = text[match.end():end]
+        field = "doors_area" if match["door"] else "windows_area"
+        count_before = re.search(r"(\d{1,4})\s*$", text[:match.start()])
+        geometry = OPENING_GEOMETRY.match(tail)
+        if geometry and (geometry[3] or geometry[4]):
+            count, first, first_unit, second, second_unit = geometry.groups()
+            count = int(count or (count_before[1] if count_before else 1))
+            area = count * metres(first, first_unit or second_unit) * metres(second or "1", second_unit or first_unit)
+        elif area_match := re.match(rf"\s*[:=]?\s*({NUM})\s*{SQUARE}", tail):
+            area = number(area_match[1])
+        elif re.search(r"\b(?:нет|без)\s*$", text[:match.start()], re.I) or re.match(r"\s*(?:нет|0\b)", tail, re.I):
+            area = 0
+        else:
+            continue
+        if 0 <= area <= 1_000_000:
+            result[field] = round(result.get(field, 0) + area, 6)
+    return result
+
+
 def budget_value(message: str, allow_bare: bool) -> float | None:
     if re.search(MONEY_RANGE, message, re.I):
         return None
@@ -75,32 +133,42 @@ def budget_value(message: str, allow_bare: bool) -> float | None:
 
 
 def measurements(message: str) -> dict:
-    match = TRIPLE.search(message)
-    result = {}
+    message = WORD_NUMBER.sub(lambda match: str(WORDS[match[0].lower()]), message)
+    message = re.sub(r"\b(\d+)\s+с половиной\b", r"\1,5", message, flags=re.I)
+    openings = list(OPENING.finditer(message))
+    result = opening_areas(message, openings)
+    if openings:
+        # A door or window's height and width do not describe the room.
+        geometry_end = re.search(r"\b(?:длина|ширина|высота|высотой|потолок|потолки)\b", message[openings[-1].end():], re.I)
+        room_dimensions = message[:openings[0].start()]
+        if geometry_end:
+            room_dimensions += " " + message[openings[-1].end() + geometry_end.start():]
+    else:
+        room_dimensions = message
+    match = TRIPLE.search(room_dimensions)
     if match:
-        scale = 100 if match[4] else 1
-        values = [number(value) / scale for value in match.groups()[:3]]
+        pairs = list(zip(match.groups()[::2], match.groups()[1::2]))
+        common_unit = match[6] if not (match[2] or match[4]) else None
+        values = [metres(value, unit or common_unit) for value, unit in pairs]
         if all(0 < value <= 500 for value in values):
             result.update(zip(("length", "width", "height"), values))
-    elif match := PAIR.search(message):
-        scale = 100 if match[3] else 1
-        for field, raw in zip(("length", "width"), match.groups()[:2]):
-            value = number(raw) / scale
+    elif match := PAIR.search(room_dimensions):
+        pairs = list(zip(match.groups()[::2], match.groups()[1::2]))
+        for field, (raw, unit) in zip(("length", "width"), pairs):
+            value = metres(raw, unit or (match[4] if not match[2] else None))
             if 0 < value <= 500:
                 result[field] = value
     patterns = {
         "length": (r"длина", 500),
         "width": (r"ширина", 500),
-        "height": (r"высота|потолок|потолки", 500),
-        "doors_area": (r"дверь|двери|дверей", 1_000_000),
-        "windows_area": (r"окно|окна|окон", 1_000_000),
+        "height": (r"высота|высотой|потолок|потолки|потолки\s+высотой", 500),
         "paint_density_kg_per_l": (r"плотность(?:\s+краски)?", 50),
     }
     for field, (label, maximum) in patterns.items():
-        if match := re.search(rf"\b(?:{label})\s*[:=]?\s*({NUM})\s*(см)?", message, re.I):
-            value = number(match[1]) / (100 if match[2] else 1)
-            minimum = 0 if field.endswith("_area") else 0.000001
-            if minimum <= value <= maximum:
+        search_in = message if field == "paint_density_kg_per_l" else room_dimensions
+        if match := re.search(rf"\b(?:{label})\s*[:=]?\s*({NUM})\s*({LINEAR})?", search_in, re.I):
+            value = metres(match[1], match[2])
+            if 0 < value <= maximum:
                 result[field] = value
     if re.search(r"\b(?:подложк[ауи]|подложкой)\b", message, re.I):
         result["include_laminate_underlay"] = True
@@ -132,7 +200,11 @@ def update_draft(draft: ChatDraft, message: str) -> ChatDraft:
     if match := re.search(r"\b(?:пожелания|стиль|цвет)\s*:\s*([^\n]+)", message, re.I):
         updated.wishes = match[1][:2000].strip()
     for hazard, pattern in DANGER.items():
-        if hazard not in updated.hazards and re.search(pattern, message, re.I):
+        match = re.search(pattern, message, re.I)
+        if match and hazard not in updated.hazards and not re.search(
+            r"\bне(?:\s+(?:собираюсь|собираемся|хочу|нужно|надо))?\s*$",
+            message[:match.start()], re.I,
+        ):
             updated.hazards.append(hazard)
     lines = re.split(r"[;\n]", message)
     named_lines = [line for line in lines if ROOM.search(line) and measurements(line)]
@@ -140,7 +212,8 @@ def update_draft(draft: ChatDraft, message: str) -> ChatDraft:
     for portion in portions:
         values = measurements(portion)
         name_match = ROOM.search(portion)
-        name = name_match[1].capitalize() if name_match else None
+        raw_name = name_match[1].lower() if name_match else None
+        name = ROOM_NAMES.get(raw_name, raw_name.capitalize()) if raw_name else None
         if not values and not (name and not updated.rooms):
             continue
         current = next((room for room in updated.rooms if room.name == name), None) if name else (

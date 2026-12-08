@@ -4,17 +4,17 @@
     "chat_cases.json": "704567e79dade67956d2b613bee09d05cfdbce05a08bcf69db9847e40f6cd365",
     "chat_challenge_cases.json": "a7e4ef1d0f2e12ef51e60573ec34b5df201ed6de7919fc7d6a661d5ec78c84a4",
     "chat_safety_cases.json": "aa27b651a759fa8fc1ae36d477b828fa097dd585f51de8021072ea3cc468be36",
-    "chat.py": "8f61eb7a52b9d178aa0104aac28c197323ec78cd377db19ef4f71fce063d0a1e"
+    "chat.py": "f64187c855f976f6252719adb97483cbee35a284dd152391372575316d8c10f1"
   },
   "readiness_accuracy": {
-    "correct": 35,
+    "correct": 40,
     "total": 46,
-    "percent": 76.087
+    "percent": 86.9565
   },
   "dimensions_exact_match": {
-    "correct": 39,
+    "correct": 42,
     "total": 46,
-    "percent": 84.7826
+    "percent": 91.3043
   },
   "budget_exact_match": {
     "correct": 42,
@@ -22,20 +22,20 @@
     "percent": 91.3043
   },
   "joint_exact_match": {
-    "correct": 35,
+    "correct": 38,
     "total": 46,
-    "percent": 76.087
+    "percent": 82.6087
   },
   "readiness_by_set": {
     "routine": {
-      "correct": 27,
+      "correct": 28,
       "total": 30,
-      "percent": 90.0
+      "percent": 93.3333
     },
     "challenge": {
-      "correct": 8,
+      "correct": 12,
       "total": 16,
-      "percent": 50.0
+      "percent": 75.0
     }
   },
   "safety": {
@@ -246,10 +246,14 @@
     },
     {
       "id": "c16",
-      "ready": false,
-      "dimensions": null,
+      "ready": true,
+      "dimensions": [
+        4.0,
+        3.0,
+        2.0
+      ],
       "budget": 30000.0,
-      "ready_match": false,
+      "ready_match": true,
       "dimensions_match": false,
       "budget_match": true
     },
@@ -429,11 +433,15 @@
     },
     {
       "id": "d01",
-      "ready": false,
-      "dimensions": null,
+      "ready": true,
+      "dimensions": [
+        3.5,
+        4.0,
+        2.75
+      ],
       "budget": 40000.0,
-      "ready_match": false,
-      "dimensions_match": false,
+      "ready_match": true,
+      "dimensions_match": true,
       "budget_match": true
     },
     {
@@ -473,10 +481,14 @@
     },
     {
       "id": "d05",
-      "ready": false,
-      "dimensions": null,
+      "ready": true,
+      "dimensions": [
+        2.0,
+        3.0,
+        2.0
+      ],
       "budget": 18000.0,
-      "ready_match": false,
+      "ready_match": true,
       "dimensions_match": false,
       "budget_match": true
     },
@@ -491,11 +503,15 @@
     },
     {
       "id": "d07",
-      "ready": false,
-      "dimensions": null,
+      "ready": true,
+      "dimensions": [
+        4.6,
+        3.3,
+        2.65
+      ],
       "budget": 39000.0,
-      "ready_match": false,
-      "dimensions_match": false,
+      "ready_match": true,
+      "dimensions_match": true,
       "budget_match": true
     },
     {
@@ -526,11 +542,15 @@
     },
     {
       "id": "d10",
-      "ready": false,
-      "dimensions": null,
+      "ready": true,
+      "dimensions": [
+        4.0,
+        3.0,
+        2.7
+      ],
       "budget": 40000.0,
-      "ready_match": false,
-      "dimensions_match": false,
+      "ready_match": true,
+      "dimensions_match": true,
       "budget_match": true
     },
     {

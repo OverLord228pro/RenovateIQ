@@ -16,6 +16,7 @@ class CatalogPrice(BaseModel):
     price_type: str
     source_url: str | None = None
     as_of: date | None = None
+    region: str | None = None
 
 
 class MaterialPackage(BaseModel):
@@ -55,6 +56,7 @@ class CatalogMaterial(BaseModel):
     package: MaterialPackage | None = None
     consumption: MaterialConsumption
     source: MaterialSource | None = None
+    technical_url: str | None = None
 
 
 class MaterialCatalog(BaseModel):

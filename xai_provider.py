@@ -23,13 +23,17 @@ class GrokError(ValueError):
     """Безопасное сообщение об ошибке провайдера для CLI и отчётов."""
 
 
-def configured_model() -> str:
+def load_local_env() -> None:
     load_dotenv(Path(__file__).with_name(".env"), override=False)
+
+
+def configured_model() -> str:
+    load_local_env()
     return os.getenv("XAI_MODEL", "").strip() or DEFAULT_MODEL
 
 
 class GrokClient:
-    def __init__(self, *, api_key: str | None = None):
+    def __init__(self, *, api_key: str | None = None, timeout: int = 60, max_retries: int = 1):
         self.model = configured_model()
         key = (os.getenv("XAI_API_KEY", "") if api_key is None else api_key).strip()
         if not key:
@@ -41,7 +45,7 @@ class GrokClient:
             )
         from openai import OpenAI
 
-        self.client = OpenAI(api_key=key, base_url=BASE_URL, timeout=60, max_retries=1)
+        self.client = OpenAI(api_key=key, base_url=BASE_URL, timeout=timeout, max_retries=max_retries)
 
     def request(
         self, system: str, user: str, schema: type[Schema] | None = None

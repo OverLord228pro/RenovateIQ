@@ -12,26 +12,27 @@
   <div class="layout">
     <aside class="rail">
       <a class="brand" href="/" aria-label="RenovateIQ, главная"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Renovate<span>IQ</span></a>
-      <button id="new" type="button" class="new"><span aria-hidden="true">＋</span> Новый расчёт</button>
+      <button id="new" type="button" class="new"><span aria-hidden="true">＋</span> Новый чат</button>
       <div class="rail-examples">
         <h2>Примеры</h2>
         <button type="button" data-preset="standard">Спальня с ламинатом</button>
         <button type="button" data-preset="saving">Уложиться в бюджет</button>
         <button type="button" data-preset="expanded">Подложка и плинтус</button>
+        <button type="button" data-preset="spoken">Размеры словами</button>
       </div>
-      <footer><i aria-hidden="true"></i><span>Локальный расчёт</span></footer>
+      <footer><i aria-hidden="true"></i><span id="provider" role="status">Локальный разбор</span></footer>
     </aside>
     <main>
-      <header class="top"><div><p>RenovateIQ</p><h1>План ремонта</h1></div><button id="mobile-new" type="button" aria-label="Новый расчёт">＋</button></header>
+      <header class="top"><div><p>RenovateIQ</p><h1>План ремонта</h1></div><div class="top-actions"><button id="catalog-open" type="button">Материалы</button><button id="mobile-new" type="button" aria-label="Новый чат">＋</button></div></header>
       <section id="workspace" aria-label="Чат проекта">
         <div id="intro" class="intro">
           <div class="emblem" aria-hidden="true"><i></i><i></i><i></i></div>
           <h2>Что будем ремонтировать?</h2>
           <p>Опишите помещение и бюджет одним сообщением. Если данных не хватит, чат попросит уточнение.</p>
           <div class="shortcuts">
-            <button type="button" data-preset="standard"><strong>Ремонт спальни</strong><small>4 × 3 × 2,7 м · 22 000 ₽</small></button>
-            <button type="button" data-preset="saving"><strong>Подобрать покрытие</strong><small>Лимит 15 000 ₽</small></button>
-            <button type="button" data-preset="expanded"><strong>Включить плинтус</strong><small>Подложка и участки стен</small></button>
+            <button type="button" data-preset="spoken"><span class="shortcut-icon" aria-hidden="true">✦</span><strong>Описать спальню словами</strong><small>Семь на семь и четыре дверных проёма</small></button>
+            <button type="button" data-preset="saving"><span class="shortcut-icon" aria-hidden="true">₽</span><strong>Подобрать покрытие</strong><small>Лимит 15 000 ₽</small></button>
+            <button type="button" data-preset="expanded"><span class="shortcut-icon" aria-hidden="true">▰</span><strong>Включить плинтус</strong><small>Подложка и участки стен</small></button>
           </div>
         </div>
         <div id="messages" role="log" aria-live="polite" aria-label="Сообщения"></div>
@@ -42,9 +43,19 @@
           <textarea id="message" rows="2" maxlength="2000" placeholder="Например, спальня 4 × 3 × 2,7 м, бюджет 22 000 ₽" required></textarea>
           <button type="submit" id="send" aria-label="Отправить">↑</button>
         </form>
-        <p>Размеры в метрах · Проёмы в м² · Бюджет в рублях</p>
+        <p>Для нового запроса откройте новый чат. Уточнения отправляйте здесь.</p>
       </div>
     </main>
   </div>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <header class="catalog-head">
+      <div><h2 id="catalog-title">Материалы для ремонта</h2><p id="catalog-status" role="status"></p></div>
+      <form method="dialog"><button type="submit" class="secondary" aria-label="Закрыть материалы">Закрыть</button></form>
+    </header>
+    <label class="sr-only" for="catalog-query">Найти материал</label>
+    <input id="catalog-query" type="search" maxlength="100" placeholder="Например, грунтовка или Tarkett">
+    <label class="catalog-filter"><input id="catalog-verified" type="checkbox" checked> С внешними источниками</label>
+    <ul id="catalog-results"></ul>
+  </dialog>
 </body>
 </html>

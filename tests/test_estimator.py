@@ -184,7 +184,10 @@ class Tests(unittest.TestCase):
         self.assertTrue(response.warnings)
 
     def test_catalog(self):
-        self.assertEqual(self.catalog.material_count, 130)
+        self.assertEqual(self.catalog.material_count, len(self.catalog.materials))
+        referenced = [item for item in self.catalog.materials if item.technical_url]
+        self.assertGreaterEqual(len(referenced), 45)
+        self.assertTrue(all(item.technical_url.startswith("https://") for item in referenced))
 
         data = self.catalog.model_dump()
         data["materials"][1] = data["materials"][0]
