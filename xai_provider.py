@@ -6,17 +6,6 @@ from pathlib import Path
 from typing import TypeVar
 
 from dotenv import load_dotenv
-from openai import (
-    APIConnectionError,
-    APIResponseValidationError,
-    APIStatusError,
-    APITimeoutError,
-    AuthenticationError,
-    BadRequestError,
-    OpenAI,
-    PermissionDeniedError,
-    RateLimitError,
-)
 from pydantic import BaseModel, ValidationError
 
 DEFAULT_MODEL = "grok-4.7"
@@ -50,6 +39,8 @@ class GrokClient:
                 "В XAI_API_KEY и GROQ_API_KEY записано одинаковое значение. "
                 "Для прямого подключения укажите ключ xAI."
             )
+        from openai import OpenAI
+
         self.client = OpenAI(api_key=key, base_url=BASE_URL, timeout=60, max_retries=1)
 
     def request(
@@ -57,6 +48,17 @@ class GrokClient:
     ) -> Schema | str:
         if not user.strip():
             raise GrokError("Описание для Grok не должно быть пустым.")
+        from openai import (
+            APIConnectionError,
+            APIResponseValidationError,
+            APIStatusError,
+            APITimeoutError,
+            AuthenticationError,
+            BadRequestError,
+            PermissionDeniedError,
+            RateLimitError,
+        )
+
         arguments = {
             "model": self.model,
             "input": [{"role": "system", "content": system},
