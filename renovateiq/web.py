@@ -14,7 +14,7 @@ from xai_provider import GrokError
 from estimator import load_material_catalog
 
 from .chat import ChatTurn, project_from_draft
-from .chat_provider import interpret_turn, provider_name
+from .chat_provider import MODEL_PROVIDERS, interpret_turn, provider_name
 from .contracts import ProjectRequest
 from .workflow import run_project
 
@@ -54,7 +54,7 @@ def health():
 @app.get("/api/chat/config")
 def chat_config():
     provider = provider_name()
-    return {"provider": provider if provider in {"off", "ollama", "xai"} else "invalid"}
+    return {"provider": provider if provider == "off" or provider in MODEL_PROVIDERS else "invalid"}
 
 
 @lru_cache(maxsize=1)

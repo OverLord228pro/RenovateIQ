@@ -77,10 +77,13 @@ python -m uvicorn renovateiq.web:app --host 127.0.0.1 --port 8000
 | Значение `RENOVATEIQ_CHAT_PROVIDER` | Разбор сообщений |
 |---|---|
 | `off` | Локальные правила. Это значение по умолчанию. |
+| `pollinations` | Бесплатный облачный текстовый API Pollinations Classic. Регистрация и ключ для этого режима не нужны. |
 | `ollama` | Локальный API уже запущенного Ollama. Значения по умолчанию: адрес `http://127.0.0.1:11434`, модель `qwen3:4b-instruct`. Их можно выбрать через `RENOVATEIQ_OLLAMA_URL` и `RENOVATEIQ_OLLAMA_MODEL`. |
 | `xai` | Grok через официальный текстовый API. Используется серверный `XAI_API_KEY` команды с разрешённым доступом и `XAI_MODEL`. |
 
 Ollama поддерживает схему JSON для ответа. При выборе внешнего провайдера сервер передаёт ему сообщение и параметры текущего диалога. Ключ хранится на сервере. При ошибке модели чат применяет локальный разбор и показывает уведомление. Смета, календарь и аудит рассчитываются существующим графом. [Документация Ollama](https://docs.ollama.com/capabilities/structured-outputs) · [Модель Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
+
+Для облачного демо укажите `RENOVATEIQ_CHAT_PROVIDER=pollinations` в корневом `.env` и перезапустите сервер. Classic API допускает один запрос каждые 45 секунд на IP и до 100 текстовых ответов в сутки. При достижении лимита уточнения можно отправлять подряд, используя локальный разбор. Используйте обезличенные описания комнат. [Документация Pollinations Classic API](https://github.com/pollinations/pollinations/blob/master/APIDOCS.md#text)
 
 [Распределение файлов и работа с ветками](docs/team.md) · [Результаты проверки чата](docs/metrics.md#проверка-чата)
 

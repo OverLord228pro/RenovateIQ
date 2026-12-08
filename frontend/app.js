@@ -147,6 +147,7 @@ function showProvider(provider) {
   const statuses = {
     xai: "Разбор через Grok",
     ollama: "Разбор через Ollama",
+    pollinations: "Разбор через Pollinations",
     fallback: "Локальный разбор · модель недоступна",
   };
   byId("provider").textContent = statuses[provider] || "Локальный разбор";
@@ -185,6 +186,7 @@ async function submit(text) {
     loading.remove();
     const article = appendMessage("assistant", data.message);
     if (data.report) showReport(article, data.report);
+    if (data.provider === "pollinations") article.append(node("p", "Параметры извлекла облачная модель Pollinations.", "chat-reminder"));
     if (data.provider === "fallback") article.append(node("p", "Модель недоступна. Этот ответ разобран локально.", "chat-reminder"));
     addChatReminder(article);
     bottom();
@@ -232,8 +234,10 @@ fetch("/api/chat/config").then((response) => {
   if (!response.ok) return null;
   return response.json();
 }).then((data) => {
-  if (!data || pending || byId("messages").children.length) return;
-  const configured = { xai: "Настроен Grok", ollama: "Настроен Ollama", invalid: "Проверьте настройку модели" };
+  if (!data) return;
+  if (data.provider === "pollinations") byId("cloud-note").hidden = false;
+  if (pending || byId("messages").children.length) return;
+  const configured = { xai: "Настроен Grok", ollama: "Настроен Ollama", pollinations: "Настроен Pollinations", invalid: "Проверьте настройку модели" };
   if (configured[data.provider]) byId("provider").textContent = configured[data.provider];
 }).catch(() => {});
 

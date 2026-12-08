@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from renovateiq.chat import ChatDraft, ChatTurn, project_from_draft, update_draft
-from renovateiq.chat_provider import interpret_turn, provider_name
+from renovateiq.chat_provider import MODEL_PROVIDERS, interpret_turn, provider_name
 
 from .chat_checks import count
 
@@ -58,7 +58,7 @@ def main():
     parser.add_argument("--model", action="store_true", help="Отправить примеры модели, настроенной на сервере.")
     args = parser.parse_args()
     provider = provider_name() if args.model else "local"
-    if args.model and provider not in {"ollama", "xai"}:
+    if args.model and provider not in MODEL_PROVIDERS:
         parser.error("Включите модель в RENOVATEIQ_CHAT_PROVIDER для запуска с --model.")
     samples = json.loads(DATA.read_bytes())
     assert len({case["id"] for case in samples}) == len(samples)

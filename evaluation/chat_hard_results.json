@@ -6,7 +6,7 @@
   "sha256": {
     "chat_hard_cases.json": "aaf54ae2f850391a1b88b6c5955f9707afb9deb86096c16f70d30b0c0975cdd8",
     "chat.py": "f64187c855f976f6252719adb97483cbee35a284dd152391372575316d8c10f1",
-    "chat_hard_checks.py": "1489fffebe5aec5e56949dcf57384f8bfb160552753428dadffb79abcd2703ef"
+    "chat_hard_checks.py": "d8c7eb74295d6d7e8664719f75c70ffdc4d655bdc6c80450f12be3c57ecfd633"
   },
   "metrics": {
     "status": {
