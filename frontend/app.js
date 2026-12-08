@@ -8,6 +8,7 @@ const presets = {
 };
 let draft = {};
 let pending;
+let conversationClosed = false;
 
 function node(tag, text, className) {
   const item = document.createElement(tag);
@@ -104,7 +105,7 @@ function showReport(article, report) {
   actions.append(save);
   head.append(totals, actions);
   card.append(head);
-  if (report.attempts.length > 1) {
+  if (report.decision.material_savings > 0) {
     card.append(node("p", "Подбор покрытия снизил смету на " + money.format(report.decision.material_savings) + "."));
   }
   if (report.estimate.overrun > 0) card.append(node("p", "Перерасход " + money.format(report.estimate.overrun) + "."));
@@ -119,9 +120,15 @@ function showReport(article, report) {
   );
   card.append(
     section("Смета", [...lines, "Вне сметы · " + report.estimate.excluded_costs.join(", ")]),
-    section("Концепция", [report.concept.style, ...report.concept.rooms.map((room) =>
-      room.room_name + " · стены: " + room.wall_finish.join(", ") + " · пол: " + room.floor_finish.join(", ")
-    )]),
+    section("Концепция", [
+      report.concept.style,
+      report.concept.style_description,
+      "Палитра · " + report.concept.color_palette.join(", "),
+      ...report.concept.rooms.flatMap((room) => [
+        room.room_name + " · стены: " + room.wall_finish.join(", ") + " · пол: " + room.floor_finish.join(", "),
+        ...room.design_notes,
+      ]),
+    ].filter(Boolean)),
     section("График", report.schedule.tasks.map((task) =>
       task.title + " · " + task.start + " · " + task.work_dates.length + " раб. дн."
     )),
@@ -154,13 +161,27 @@ function showProvider(provider) {
 }
 
 function setBusy(isBusy) {
-  byId("send").disabled = isBusy;
-  document.querySelectorAll("[data-preset]").forEach((button) => { button.disabled = isBusy; });
+  byId("message").disabled = conversationClosed;
+  for (const button of document.querySelectorAll("#send, [data-preset]")) {
+    button.disabled = isBusy || conversationClosed;
+  }
+}
+
+function closeConversation(article) {
+  conversationClosed = true;
+  setBusy(false);
+  const action = node("button", "Начать новый чат", "secondary restart-chat");
+  action.type = "button";
+  action.addEventListener("click", reset);
+  const panel = node("div", "", "chat-finished");
+  panel.append(node("p", "Этот чат завершён. Начните новый чат, чтобы продолжить расчёты."), action);
+  article.append(panel);
+  action.focus({ preventScroll: true });
 }
 
 async function submit(text) {
   text = text.trim();
-  if (!text || pending) return;
+  if (!text || pending || conversationClosed) return;
   const controller = new AbortController();
   pending = controller;
   setBusy(true);
@@ -188,7 +209,8 @@ async function submit(text) {
     if (data.report) showReport(article, data.report);
     if (data.provider === "pollinations") article.append(node("p", "Параметры извлекла облачная модель Pollinations.", "chat-reminder"));
     if (data.provider === "fallback") article.append(node("p", "Модель недоступна. Этот ответ разобран локально.", "chat-reminder"));
-    addChatReminder(article);
+    if (data.conversation_closed) closeConversation(article);
+    else addChatReminder(article);
     bottom();
   } catch (error) {
     if (pending === controller) {
@@ -207,6 +229,7 @@ function reset() {
   pending?.abort();
   pending = undefined;
   draft = {};
+  conversationClosed = false;
   byId("messages").replaceChildren();
   byId("intro").hidden = false;
   byId("message").value = "";
@@ -259,7 +282,12 @@ async function showCatalog() {
         (item.name + " " + item.consumption.description).toLocaleLowerCase("ru").includes(term),
       ),
     );
-    status.textContent = matches.length ? `Найдено ${matches.length} из ${catalogData.catalog_size}` : "Материалов по этому запросу нет";
+    const sourced = catalogData.materials.filter((item) => item.technical_url).length;
+    byId("catalog-source-count").textContent = `(${sourced})`;
+    const available = verifiedOnly ? sourced : catalogData.catalog_size;
+    status.textContent = !matches.length ? "Материалов по этому запросу нет" :
+      matches.length === available ? (verifiedOnly ? `С внешними ссылками · ${available}` : `Все позиции · ${available}`) :
+      `Найдено ${matches.length} из ${available}`;
     results.replaceChildren(...matches.map((item) => {
       const card = node("li", "", "material");
       const description = node("p", item.consumption.description);
@@ -269,7 +297,7 @@ async function showCatalog() {
       const source = sourceLink(item.technical_url, "Характеристики");
       const priceSite = sourceLink(price?.source_url, "Источник цены");
       const links = node("div", "", "material-links");
-      links.append(source || (item.source ? "Исходный каталог · строка " + item.source.line : ""));
+      links.append(source || (item.source ? "Исходный каталог · строка " + item.source.line + " · без внешней ссылки" : "Источник не указан"));
       if (priceSite) links.append(priceSite);
       card.append(node("h3", item.name), description, node("strong", priceText), links);
       return card;

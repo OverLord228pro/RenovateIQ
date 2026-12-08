@@ -106,6 +106,7 @@ def chat(turn: ChatTurn):
     if draft.hazards:
         return {
             "draft": draft, "status": "blocked", "provider": provider,
+            "conversation_closed": True,
             "message": "Такие работы требуют проверки специалистом. Начните новый диалог с безопасным объёмом ремонта.",
         }
     project, question = project_from_draft(draft)
@@ -125,7 +126,11 @@ def chat(turn: ChatTurn):
     message = report["stop_explanation"]
     if any(room.doors_area == room.windows_area == 0 for room in project.rooms):
         message += " Для комнат без указанных проёмов их площадь принята за 0 м²."
-    return {"draft": draft, "status": "ready", "provider": provider, "message": message, "report": report}
+    return {
+        "draft": draft, "status": "ready", "provider": provider, "message": message,
+        "report": report,
+        "conversation_closed": report["stop_reason"] in {"attempt_limit", "safety_blocked"},
+    }
 
 
 STATIC = ROOT / "frontend"

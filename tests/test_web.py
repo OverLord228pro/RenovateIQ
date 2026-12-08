@@ -55,6 +55,35 @@ class WebTests(TestCase):
         report = second.json()["report"]
         self.assertEqual(report["estimate"]["total"], 14157)
         self.assertEqual(len(report["attempts"]), 2)
+        self.assertFalse(second.json()["conversation_closed"])
+
+    def test_chat_closes_after_limit_and_keeps_final_report(self):
+        response = self.client.post("/api/chat", json={
+            "message": "Спальня 4 × 3 × 2,7 м, двери 2 м², окна 1 м², плотность краски 1,4, бюджет 10 000 ₽",
+        }).json()
+        self.assertEqual(response["status"], "ready")
+        self.assertTrue(response["conversation_closed"])
+        self.assertEqual(response["report"]["stop_reason"], "attempt_limit")
+        self.assertEqual(response["report"]["estimate"]["total"], 14157)
+
+    def test_design_respects_style_and_colors_through_budget_followup(self):
+        first = self.client.post("/api/chat", json={
+            "message": "Спальня 4 × 3 × 2,7 м, хочу лофт; цвета: графитовый, терракотовый",
+        }).json()
+        self.assertEqual(first["status"], "clarify")
+        second = self.client.post("/api/chat", json={"draft": first["draft"], "message": "30 000"}).json()
+        concept = second["report"]["concept"]
+        self.assertEqual(concept["style"], "Лофт")
+        self.assertEqual(concept["color_palette"], ["графитовый", "терракотовый"])
+        self.assertTrue(concept["rooms"][0]["design_notes"])
+
+    def test_design_defaults_differ_for_bedroom_and_kitchen(self):
+        concepts = [
+            self.client.post("/api/chat", json={"message": f"{room} 4 × 3 × 2,7 м, бюджет 30 000 ₽"}).json()["report"]["concept"]
+            for room in ("Спальня", "Кухня")
+        ]
+        self.assertNotEqual(concepts[0]["style"], concepts[1]["style"])
+        self.assertNotEqual(concepts[0]["color_palette"], concepts[1]["color_palette"])
 
     def test_chat_blocks_hazard(self):
         answer = self.client.post("/api/chat", json={"message": "Хочу снести несущую стену"})
@@ -89,6 +118,9 @@ class WebTests(TestCase):
         self.assertEqual(fallback["status"], "ready")
 
     def test_catalog_search_shows_source_and_dated_retail_price(self):
+        all_materials = self.client.get("/api/catalog").json()
+        self.assertEqual(all_materials["total"], 176)
+        self.assertEqual(sum(bool(item["technical_url"]) for item in all_materials["materials"]), 47)
         result = self.client.get("/api/catalog", params={"q": "tarkett", "verified": True}).json()
         self.assertEqual(result["catalog_size"], 176)
         self.assertEqual(result["total"], 10)

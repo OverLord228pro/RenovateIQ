@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from inspector.inspector_agent import Hazard
 
 from .contracts import ProjectRequest
+from .interiors import named_interior
 
 NUM = r"\d+(?:[.,]\d+)?"
 WORDS = dict(zip(
@@ -72,6 +73,8 @@ class ChatDraft(BaseModel):
     budget: float | None = Field(default=None, gt=0, le=10**10)
     start: date | None = None
     wishes: str = Field(default="", max_length=2000)
+    preferred_styles: str = Field(default="", max_length=100)
+    preferred_colors: str = Field(default="", max_length=150)
     preferred_floor: Literal["laminate", "linoleum"] = "laminate"
     allow_alternative: bool = True
     hazards: list[Hazard] = Field(default_factory=list, max_length=3)
@@ -197,8 +200,14 @@ def update_draft(draft: ChatDraft, message: str) -> ChatDraft:
         updated.allow_alternative = False
     elif re.search(r"\bразреш[аи][а-яё]*\s+замен|\bможно\s+замен", message, re.I):
         updated.allow_alternative = True
-    if match := re.search(r"\b(?:пожелания|стиль|цвет)\s*:\s*([^\n]+)", message, re.I):
+    if match := re.search(r"\bпожелания\s*:\s*([^\n;]+)", message, re.I):
         updated.wishes = match[1][:2000].strip()
+    if match := re.search(r"\bстиль\s*:\s*([^\n;,]+)", message, re.I):
+        updated.preferred_styles = match[1].strip()[:100]
+    elif interior := named_interior(message):
+        updated.preferred_styles = interior.name
+    if match := re.search(r"\b(?:цвета?|палитра)\s*:\s*([^\n;]+)", message, re.I):
+        updated.preferred_colors = match[1].strip()[:150]
     for hazard, pattern in DANGER.items():
         match = re.search(pattern, message, re.I)
         if match and hazard not in updated.hazards and not re.search(
@@ -242,7 +251,8 @@ def project_from_draft(draft: ChatDraft):
             project_name="Ремонт · " + ", ".join(room.name for room in draft.rooms)[:100],
             rooms=rooms, budget=draft.budget, start=draft.start or date.today(),
             preferred_floor=draft.preferred_floor, allowed_floor_finishes=allowed,
-            wishes=draft.wishes, hazards=draft.hazards,
+            wishes=draft.wishes, preferred_styles=draft.preferred_styles,
+            preferred_colors=draft.preferred_colors, hazards=draft.hazards,
         )
     except ValidationError:
         return None, "Проверьте размеры и площади проёмов. Проёмы должны помещаться в стенах."

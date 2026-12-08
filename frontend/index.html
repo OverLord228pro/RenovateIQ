@@ -55,7 +55,7 @@
     </header>
     <label class="sr-only" for="catalog-query">Найти материал</label>
     <input id="catalog-query" type="search" maxlength="100" placeholder="Например, грунтовка или Tarkett">
-    <label class="catalog-filter"><input id="catalog-verified" type="checkbox" checked> С внешними источниками</label>
+    <label class="catalog-filter"><input id="catalog-verified" type="checkbox" autocomplete="off"> <span>Только с внешними ссылками <span id="catalog-source-count"></span></span></label>
     <ul id="catalog-results"></ul>
   </dialog>
 </body>

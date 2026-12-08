@@ -23,6 +23,8 @@ SYSTEM = """Извлекай только параметры для расчёт
 length=7, width=7, height=3, doors_area=8. Бюджет в рублях. Не угадывай неизвестные числа.
 Для диапазона или нескольких взаимоисключающих значений оставляй поле null, если выбор не указан.
 Учитывай отрицания и явные поправки. Существующую разметку опасностей не удаляй.
+Записывай явно желаемый стиль в preferred_styles и желаемые цвета в preferred_colors.
+Если стиль или цвет не указан, оставляй соответствующее поле черновика без изменений.
 Не давай инструкций по ремонту и не придумывай цены, материалы или источники."""
 
 
@@ -100,6 +102,11 @@ def interpret_turn(turn: ChatTurn) -> tuple[ChatDraft, str]:
     if provider not in MODEL_PROVIDERS:
         return local, "fallback"
     try:
-        return extract_with_model(turn, provider), provider
+        answer = extract_with_model(turn, provider)
+        if not answer.preferred_styles:
+            answer.preferred_styles = local.preferred_styles
+        if not answer.preferred_colors:
+            answer.preferred_colors = local.preferred_colors
+        return answer, provider
     except (GrokError, ValidationError, httpx.HTTPError, LookupError, TypeError, ValueError):
         return local, "fallback"

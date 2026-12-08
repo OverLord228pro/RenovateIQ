@@ -1,3 +1,4 @@
+import re
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Literal, TypedDict
 
@@ -13,6 +14,7 @@ from inspector.inspector_agent import RenovateInspectorAgent
 from xai_provider import GrokError, configured_model
 
 from .contracts import DesignBrief, ProjectRequest, RoomRequest
+from .interiors import INTERIORS, named_interior, room_interior
 
 Mode = Literal["offline", "live"]
 FLOOR_LABEL = {"laminate": "Ламинат", "linoleum": "Линолеум"}
@@ -71,25 +73,46 @@ def apply_floor(
         "floor_material": finish,
         "work_types": [WORK_NAMES[code] for code in works],
         "design_notes": (
-            ["Покрытие изменено после проверки бюджета."] if substituted else room.design_notes
+            [*room.design_notes, "Покрытие изменено после проверки бюджета."]
+            if substituted else room.design_notes
         ),
     })
 
 
 def design_project(request: ProjectRequest, mode: Mode) -> DesignConcept:
     if mode == "offline":
+        chosen = named_interior(request.preferred_styles or request.wishes)
+        custom_style = request.preferred_styles if not chosen else ""
+        profiles = [
+            chosen or (INTERIORS["minimal"] if custom_style else room_interior(room.name))
+            for room in request.rooms
+        ]
+        varied = len(set(profiles)) > 1
+        style, _, description, _ = profiles[0]
+        if custom_style:
+            style = custom_style
+            description = "Эскиз для указанного стиля. Палитру можно уточнить в описании проекта."
+        elif varied:
+            style = "Отдельные решения для комнат"
+            description = "У каждого помещения своя палитра и идея отделки."
+        palette = [part.strip() for part in re.split(r"[,;/]", request.preferred_colors) if part.strip()]
         concept = DesignConcept(
-            style=request.preferred_styles or "Современный минимализм",
-            color_palette=[request.preferred_colors or "Нейтральные светлые тона"],
-            style_description="Светлая отделка стен и практичное покрытие пола.",
+            style=style,
+            color_palette=palette or list(dict.fromkeys(color for profile in profiles for color in profile.colors)),
+            style_description=description,
             rooms=[
                 RoomDesign(
                     room_name=room.name, wall_finish=[], floor_finish=[], furniture=[],
-                    lighting=[], design_notes=[], floor_material=request.preferred_floor,
+                    lighting=[],
+                    design_notes=[
+                        f"{profile.name} · " + ", ".join(palette or profile.colors),
+                        profile.accent,
+                    ] if not custom_style else [],
+                    floor_material=request.preferred_floor,
                 )
-                for room in request.rooms
+                for room, profile in zip(request.rooms, profiles, strict=True)
             ],
-            assumptions=["Фиксированная концепция для офлайн-режима."],
+            assumptions=["Палитра и декоративные идеи описывают концепцию интерьера."],
             warnings=[],
         )
     else:
