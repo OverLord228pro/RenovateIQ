@@ -45,3 +45,5 @@ python -X utf8 engine.py project.json --delays delays.json
 Сметчик можно запустить интерактивно через `python -X utf8 -m estimator`. Дизайнер сохраняет функцию `designer.designer.generate_design(apartment)`. Самостоятельный запуск планировщика из описания доступен через `python -X utf8 agent.py --request request.txt`. После проверки извлечённых параметров планировщик просит подтвердить их. Для инспектора сохранены `audit_budget_and_materials`, `audit_timeline` и `ask_grok`.
 
 [План показа и вклад участников](docs/defense.md) · [Отчёт по метрикам КП1](docs/metrics.md)
+
+Откройте [контейнерный интерфейс](http://127.0.0.1:8080). Compose запускает Python API и Nginx для фронтенда. Веб-порт доступен на локальном компьютере, API работает в сети Compose. Значения из `.env` передаются API при запуске. Файлы с настройками окружения исключены из образов.
