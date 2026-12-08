@@ -1,6 +1,7 @@
 """Общий клиент xAI Responses API для агентов RenovateIQ."""
 
 import os
+import re
 from pathlib import Path
 from typing import TypeVar
 
@@ -21,6 +22,12 @@ from pydantic import BaseModel, ValidationError
 DEFAULT_MODEL = "grok-4.7"
 BASE_URL = "https://api.x.ai/v1"
 Schema = TypeVar("Schema", bound=BaseModel)
+INVALID_KEY = re.compile(
+    r"\b(?:incorrect|invalid)\b.{0,30}\bapi[ _-]+key\b"
+    r"|\bapi[ _-]+key\b.{0,30}\b(?:incorrect|invalid)\b"
+    r"|\b(?:unauthenticated|unauthorized)\b",
+    re.IGNORECASE,
+)
 
 
 class GrokError(ValueError):
@@ -38,6 +45,11 @@ class GrokClient:
         key = (os.getenv("XAI_API_KEY", "") if api_key is None else api_key).strip()
         if not key:
             raise GrokError("Укажите XAI_API_KEY для живого режима Grok.")
+        if key == os.getenv("GROQ_API_KEY", "").strip():
+            raise GrokError(
+                "В XAI_API_KEY и GROQ_API_KEY записано одинаковое значение. "
+                "Для прямого подключения укажите ключ xAI."
+            )
         self.client = OpenAI(api_key=key, base_url=BASE_URL, timeout=60, max_retries=1)
 
     def request(
@@ -67,7 +79,9 @@ class GrokClient:
             raise GrokError("Достигнут лимит запросов Grok. Повторите позже.") from None
         except (AuthenticationError, PermissionDeniedError):
             raise GrokError("xAI отклонила доступ. Проверьте ключ и разрешения команды.") from None
-        except BadRequestError:
+        except BadRequestError as error:
+            if INVALID_KEY.search(str(error.body or "")):
+                raise GrokError("xAI отклонила API-ключ. Проверьте XAI_API_KEY.") from None
             raise GrokError("xAI отклонила запрос. Проверьте модель и поддержку схемы.") from None
         except (APIConnectionError, APIStatusError):
             raise GrokError("API Grok недоступен или модель не найдена.") from None

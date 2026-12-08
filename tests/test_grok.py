@@ -61,6 +61,25 @@ class GrokTests(unittest.TestCase):
         with self.assertRaisesRegex(GrokError, "неподходящего формата"):
             client.request("system", "user", Answer)
 
+    def test_existing_groq_key_is_rejected_locally(self):
+        variables = {"XAI_API_KEY": "mock-legacy-key", "GROQ_API_KEY": "mock-legacy-key"}
+        with patch("xai_provider.load_dotenv"), patch.dict(os.environ, variables):
+            with self.assertRaisesRegex(GrokError, "одинаковое значение"):
+                GrokClient()
+
+    def test_bad_request_distinguishes_invalid_key_from_schema(self):
+        for message, hint in (
+            ("Incorrect API key provided: PRIVATE", "отклонила API-ключ"),
+            ("Invalid JSON schema: PRIVATE", "Проверьте модель"),
+        ):
+            with self.subTest(message=message):
+                client = self.make_client(
+                    lambda request: httpx.Response(400, json={"error": {"message": message}})
+                )
+                with self.assertRaisesRegex(GrokError, hint) as caught:
+                    client.request("system", "user", Answer)
+                self.assertNotIn("PRIVATE", str(caught.exception))
+
     def test_rate_limit_auth_and_unavailability(self):
         for status, expected in ((429, "лимит"), (401, "доступ"), (503, "недоступен")):
             with self.subTest(status=status):
