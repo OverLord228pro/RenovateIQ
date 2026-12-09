@@ -7,7 +7,7 @@
 | Анастасия Федосеева | `modules/planner` | `planner/`, `engine.py`, `agent.py`, `project.json`, `delays.json`, `test_engine.py` |
 | Фатима Мамедова | `modules/inspector` | `inspector/`, `docs/safety-rules.md` |
 
-Все четыре ветки начинаются с общей интеграционной версии. Существующее авторство сохранено. Общие файлы обмена, чат и замеры координируются в `final-defense`.
+Рабочая версия проекта находится в `main`. Ветки `modules/*` предназначены для разработки соответствующих агентов.
 
 ## Мария Нечаева · дизайн интерьера
 
@@ -64,6 +64,6 @@ git commit -m "Describe the estimator changes"
 git push origin modules/estimator
 ```
 
-Замените сообщение коммита на описание сделанных вами правок. При повторной работе переключайтесь командой `git switch modules/estimator`. Следующий шаг команды после проверки - pull request в `final-defense`.
+Замените сообщение коммита на описание сделанных вами правок. При повторной работе переключайтесь командой `git switch modules/estimator`. После проверки откройте pull request в `main`.
 
 Для остальных компонентов используйте `python -X utf8 -m unittest tests.test_designer -v`, `python -X utf8 -m unittest test_engine -v` или `python -X utf8 -m unittest inspector.test_inspector -v` соответственно.
