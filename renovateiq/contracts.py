@@ -8,7 +8,7 @@ from designer.schemas import ApartmentInput, FloorFinish
 from estimator.models import RoomData, Segment
 from inspector.inspector_agent import Hazard
 
-WorkCode = Literal["primer", "putty", "paint", "laminate", "linoleum", "underlay", "baseboard"]
+WorkCode = Literal["primer", "putty", "paint", "laminate", "linoleum", "parquet", "underlay", "baseboard"]
 
 
 class RoomRequest(RoomData):

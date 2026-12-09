@@ -20,7 +20,7 @@
         <button type="button" data-preset="expanded">Подложка и плинтус</button>
         <button type="button" data-preset="spoken">Размеры словами</button>
       </div>
-      <footer><i aria-hidden="true"></i><span id="provider" role="status">Локальный разбор</span></footer>
+      <footer><i aria-hidden="true"></i><span id="provider" role="status">Подключение модели</span></footer>
     </aside>
     <main>
       <header class="top"><div><p>RenovateIQ</p><h1>План ремонта</h1></div><div class="top-actions"><button id="catalog-open" type="button">Материалы</button><button id="mobile-new" type="button" aria-label="Новый чат">＋</button></div></header>
@@ -28,10 +28,10 @@
         <div id="intro" class="intro">
           <div class="emblem" aria-hidden="true"><i></i><i></i><i></i></div>
           <h2>Что будем ремонтировать?</h2>
-          <p>Опишите помещение и бюджет одним сообщением. Если данных не хватит, чат попросит уточнение.</p>
+          <p>Опишите комнату и бюджет. Чат уточнит покрытие, стиль и нужны ли плинтусы.</p>
           <div class="shortcuts">
             <button type="button" data-preset="spoken"><span class="shortcut-icon" aria-hidden="true">✦</span><strong>Описать спальню словами</strong><small>Семь на семь и четыре дверных проёма</small></button>
-            <button type="button" data-preset="saving"><span class="shortcut-icon" aria-hidden="true">₽</span><strong>Подобрать покрытие</strong><small>Лимит 15 000 ₽</small></button>
+            <button type="button" data-preset="saving"><span class="shortcut-icon" aria-hidden="true">₽</span><strong>Заменить дорогой паркет</strong><small>Лимит 15 000 ₽</small></button>
             <button type="button" data-preset="expanded"><span class="shortcut-icon" aria-hidden="true">▰</span><strong>Включить плинтус</strong><small>Подложка и участки стен</small></button>
           </div>
         </div>
@@ -44,7 +44,8 @@
           <button type="submit" id="send" aria-label="Отправить">↑</button>
         </form>
         <p>Для нового запроса откройте новый чат. Уточнения отправляйте здесь.</p>
-        <p id="cloud-note" hidden>Облачный разбор Pollinations. Пишите размеры и бюджет без личных данных.</p>
+        <p id="cloud-note" hidden>Размеры, бюджет и пожелания отправляются облачной модели. Не указывайте личные данные.</p>
+        <p id="retry-notice" hidden></p>
       </div>
     </main>
   </div>

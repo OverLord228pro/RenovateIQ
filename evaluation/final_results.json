@@ -5,23 +5,23 @@
   "code_hashes": {
     "agent.py": "3cb284586a5c548658e89d833234791b5ddb1b9d9426685feeacebd434974e98",
     "engine.py": "9ef5f0771774c4cfa7b275cdbe77951a2bd6ff1b572ea7865ee1816c83361a7e",
-    "language_service.py": "402c2e2fb150bff5051aa8628c8914ca41161fe2aa8d8a0a91001dc8c87e3ec9",
-    "renovateiq_materials.json": "585ad0ebe04edc6068a9edebbb9e2554f40ef53d18073e3cc844dda6220a7694",
+    "language_service.py": "e6240b2b56d8bf1a5bfd28dcaf2b75fadf7397e8c7e18ab65b4e90197d476e4d",
+    "renovateiq_materials.json": "c23b4bae7b9ca3b023964b19756450f96fb046561a764afc4a9fa4102e6c9a7e",
     "designer/designer.py": "047e0a34c613576363e5b169457c7fd642c81855d332d69f6112ad407b6079c8",
-    "designer/prompts.py": "e4eb900ea8dfe988e638b4538902b1687f31beeb39f35060751fd04b88cdcc56",
-    "designer/schemas.py": "3e4062cefed97eaf556ef7643058a5166f11d5a9c007e817c7971acc53866ac1",
-    "estimator/materials.py": "3f46d9bb9375401da22cec88623826fb3dc1384f10d08fefa8a557d842f0fa24",
+    "designer/prompts.py": "b10c6e5a06842b17fc75d523fdc0fdcdc61661d6db4c20bdfd88a0886dbab1a3",
+    "designer/schemas.py": "67265858455ae1ebf3089b56269779a26b7dd97a99aa21e12098e220eeaff763",
+    "estimator/materials.py": "87a3736ec192dc0bdebed614f475940a77c9822c60c071d0511e3a55dd54d184",
     "estimator/models.py": "9b1f97a334be9f36fea2d4fabf9b6a752dd505bf1b1815a4eba853c96f89cb53",
     "inspector/inspector_agent.py": "1b30b88c266bb8ee7170ba7515e1c812be4165c57531625dc66addd525d678fa",
-    "renovateiq/contracts.py": "0d807a1f8f873a66d598fa23eb54b0671973040ef975e01435d34dc486d9fde4",
-    "renovateiq/workflow.py": "91faafdc6f93a67eb423f2a41b8ae7ffacb51523a0532ed0491d8c1205a2af3d",
+    "renovateiq/contracts.py": "84ea9a7784b586cd6d31380eebac9eeaa0b3f1106facdd9c7a835b929b6b2c8b",
+    "renovateiq/workflow.py": "bc7f4a9cd0a94a4594530baedadc4d46374938e81bd1f8c9738c7dec70bc158b",
     "evaluation/final_checks.py": "370b9761622fcd52b19ca508b22bf8abc8150372b6626d9fba3f101d3315ed00"
   },
   "catalog": {
-    "rows": 176,
-    "unique_ids": 176,
-    "rows_with_price": 140,
-    "rows_with_price_date": 10
+    "rows": 191,
+    "unique_ids": 191,
+    "rows_with_price": 155,
+    "rows_with_price_date": 25
   },
   "metrics": {
     "cost_mape": {

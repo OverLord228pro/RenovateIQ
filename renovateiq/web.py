@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
-from language_service import ModelError
+from language_service import ModelError, ModelRateLimit
 from estimator import load_material_catalog
 
 from .chat import ChatTurn, project_from_draft
@@ -54,7 +54,7 @@ def health():
 @app.get("/api/chat/config")
 def chat_config():
     provider = provider_name()
-    return {"provider": provider if provider == "off" or provider in MODEL_PROVIDERS else "invalid"}
+    return {"provider": provider if provider in MODEL_PROVIDERS else "invalid"}
 
 
 @lru_cache(maxsize=1)
@@ -62,16 +62,19 @@ def catalog_data():
     return load_material_catalog()
 
 
-@app.get("/api/catalog")
-def materials(q: str = Query(default="", max_length=100), verified: bool = False):
-    catalog = catalog_data()
+def catalog_matches(q, verified=False):
     terms = q.casefold().split()
-    matches = [
-        item for item in catalog.materials
+    return [
+        item for item in catalog_data().materials
         if (not verified or item.technical_url)
         and all(term in f"{item.name} {item.consumption.description}".casefold() for term in terms)
     ]
-    return {"total": len(matches), "catalog_size": catalog.material_count, "materials": matches}
+
+
+@app.get("/api/catalog")
+def materials(q: str = Query(default="", max_length=100), verified: bool = False):
+    matches = catalog_matches(q, verified)
+    return {"total": len(matches), "catalog_size": catalog_data().material_count, "materials": matches}
 
 
 @app.get("/api/examples")
@@ -102,12 +105,30 @@ def reports(calculation: Calculation):
 
 @app.post("/api/chat")
 def chat(turn: ChatTurn):
-    draft, provider = interpret_turn(turn)
+    if provider_name() not in MODEL_PROVIDERS:
+        raise HTTPException(503, "Облачная модель не настроена.")
+    try:
+        answer, provider = interpret_turn(turn)
+    except ModelRateLimit as error:
+        return JSONResponse(status_code=429, content={
+            "message": str(error), "retry_after": error.retry_after,
+        }, headers={"Retry-After": str(error.retry_after)})
+    except ModelError as error:
+        raise HTTPException(502, str(error)) from None
+    draft = answer.draft
     if draft.hazards:
         return {
             "draft": draft, "status": "blocked", "provider": provider,
             "conversation_closed": True,
             "message": "Такие работы требуют проверки специалистом. Начните новый диалог с безопасным объёмом ремонта.",
+        }
+    if answer.catalog_query:
+        matches = catalog_matches(answer.catalog_query, verified=True)
+        return {
+            "draft": draft, "status": "catalog", "provider": provider,
+            "message": f"Поиск по каталогу: {answer.catalog_query}." if matches else
+            f"В каталоге с внешними источниками нет совпадений по запросу «{answer.catalog_query}».",
+            "materials": sorted(matches, key=lambda item: item.price is None)[:6],
         }
     project, question = project_from_draft(draft)
     if project is None:
@@ -124,8 +145,8 @@ def chat(turn: ChatTurn):
     except (ValueError, OverflowError):
         raise HTTPException(422, "Проверьте параметры и даты проекта.") from None
     message = report["stop_explanation"]
-    if any(room.doors_area == room.windows_area == 0 for room in project.rooms):
-        message += " Для комнат без указанных проёмов их площадь принята за 0 м²."
+    if any(room.baseboard == "estimate" for room in draft.rooms):
+        message += " Плинтус оценён по полному периметру. Участки у дверей и раскрой уточняются замером."
     return {
         "draft": draft, "status": "ready", "provider": provider, "message": message,
         "report": report,

@@ -16,6 +16,12 @@ class ModelError(ValueError):
     """Ошибка облачного разбора, которую можно показать пользователю."""
 
 
+class ModelRateLimit(ModelError):
+    def __init__(self, retry_after: int):
+        super().__init__("Облачная модель временно ограничила частоту запросов.")
+        self.retry_after = retry_after
+
+
 def load_local_env() -> None:
     load_dotenv(Path(__file__).with_name(".env"), override=False)
 
@@ -57,7 +63,8 @@ class ModelClient:
             raise ModelError("Облачная модель не ответила вовремя.") from None
         except httpx.HTTPStatusError as error:
             if error.response.status_code in {402, 429}:
-                raise ModelError("Достигнут лимит облачного API. Повторите позже.") from None
+                retry = error.response.headers.get("Retry-After", "")
+                raise ModelRateLimit(max(1, int(retry)) if retry.isdecimal() else 45) from None
             raise ModelError("Облачная модель сейчас недоступна.") from None
         except httpx.RequestError:
             raise ModelError("Не удалось подключиться к облачной модели.") from None

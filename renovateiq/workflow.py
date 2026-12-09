@@ -17,22 +17,26 @@ from .contracts import DesignBrief, ProjectRequest, RoomRequest
 from .interiors import INTERIORS, named_interior, room_interior
 
 Mode = Literal["offline", "live"]
-FLOOR_LABEL = {"laminate": "Ламинат", "linoleum": "Линолеум"}
+FLOOR_LABEL = {"laminate": "Ламинат", "linoleum": "Линолеум", "parquet": "Паркетная доска"}
 WALL_WORK = ("primer", "putty", "paint")
 WORK_NAMES = {
     "primer": "грунтование стен", "putty": "шпаклевание стен", "paint": "покраска стен",
-    "laminate": "укладка ламината", "linoleum": "укладка линолеума",
+    "laminate": "укладка ламината", "linoleum": "укладка линолеума", "parquet": "укладка паркетной доски",
     "underlay": "укладка подложки", "baseboard": "монтаж плинтуса",
 }
-DAYS = {"primer": 1, "putty": 1, "paint": 2, "laminate": 2, "linoleum": 1,
+DAYS = {"primer": 1, "putty": 1, "paint": 2, "laminate": 2, "linoleum": 1, "parquet": 2,
         "underlay": 1, "baseboard": 1}
-LAG = {"primer": 0, "putty": 1, "paint": 1, "laminate": 1, "linoleum": 1,
+LAG = {"primer": 0, "putty": 1, "paint": 1, "laminate": 1, "linoleum": 1, "parquet": 1,
        "underlay": 1, "baseboard": 0}
 EXCLUSIONS = (
     "Оплата труда", "Доставка", "Мебель и освещение",
     "Расходники, клей и подготовка основания",
     "Подложка и плинтусы там, где их не включили во входные данные",
     "Работы вне выбранных видов отделки",
+)
+FINISH_REFERENCES = (
+    {"name": "СП 71.13330.2017 · Изоляционные и отделочные покрытия",
+     "url": "https://protect.gost.ru/sp/details/ca915ed9-5bce-4de4-94af-debfd041a939"},
 )
 STOP_EXPLANATIONS = {
     "within_itemized_budget": "Учтённые материалы укладываются в бюджет.",
@@ -369,7 +373,6 @@ def run_project(request: ProjectRequest, *, mode: Mode, catalog: MaterialCatalog
 
     def report_node(state: State):
         rejected = state["audit"]["blocked"] and len(state["attempts"]) > 1
-        # При блокировке альтернативы сохраняется предыдущий допустимый вариант.
         if rejected:
             previous = state["concepts"][-2]
             estimate = estimate_project(state["request"], previous, catalog)
@@ -385,6 +388,10 @@ def run_project(request: ProjectRequest, *, mode: Mode, catalog: MaterialCatalog
             "concept": concept.model_dump(mode="json"), "estimate": estimate, "schedule": schedule,
             "audit": audit, "attempts": state["attempts"], "stop_reason": state["stop_reason"],
             "stop_explanation": STOP_EXPLANATIONS[state["stop_reason"]],
+            "references": [*FINISH_REFERENCES, *([
+                {"name": "ГОСТ 32304-2013 · Ламинированные напольные покрытия",
+                 "url": "https://protect.gost.ru/gost/details/19fd9222-eb05-4538-9a9b-47192814429a"}
+            ] if any(room.floor_material == "laminate" for room in concept.rooms) else [])],
             "decision": {
                 "material_savings": round(state["attempts"][0]["total"] - estimate["total"], 2),
                 "initial_finish_exclusive": state["attempts"][0]["finish_exclusive"],

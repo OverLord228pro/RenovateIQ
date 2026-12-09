@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-FloorFinish = Literal["laminate", "linoleum"]
+FloorFinish = Literal["laminate", "linoleum", "parquet"]
 
 
 class RoomInput(BaseModel):

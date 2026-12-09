@@ -10,6 +10,7 @@ class MaterialCalculationError(ValueError):
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parent.parent / "renovateiq_materials.json"
 LAMINATE_ID = "laminat_32_klassa_8_mm"
 LINOLEUM_ID = "linoleum_bytovoy_klass_22_23_shirina_3_3_5_m"
+PARQUET_ID = "tarkett_salsa_camellia_parquet"
 
 
 def load_material_catalog(path: str | Path = DEFAULT_CATALOG_PATH) -> MaterialCatalog:
@@ -128,12 +129,21 @@ def calculate_laminate_item(
     return item
 
 
+def calculate_parquet_item(request: RenovationRequest, catalog: MaterialCatalog) -> MaterialItem:
+    material = find_material(catalog, PARQUET_ID)
+    if not material.package or material.package.unit != "м²" or material.price.sale_unit != "упаковка":
+        raise MaterialCalculationError("Для паркетной доски нужны площадь и цена упаковки.")
+    count = math.ceil(request.floor_area * Decimal("1.10") / material.package.quantity)
+    return make_material_item(
+        material, Decimal(count), request.floor_area, "м²", reserve_percent=10, package_count=count,
+    )
+
+
 def calculate_linoleum_item(request: RenovationRequest, catalog: MaterialCatalog) -> MaterialItem:
     material = find_material(catalog, LINOLEUM_ID)
     if material.price.sale_unit != "м²":
         raise MaterialCalculationError("Для линолеума нужна цена за м².")
     sides = sorted((Decimal(str(request.length)), Decimal(str(request.width))))
-    # Ширина 3,5 м указана в названии этой позиции. Укладку со швом не оцениваем.
     roll_width = Decimal("3.5")
     if sides[0] > roll_width:
         raise MaterialCalculationError("Комнату нельзя покрыть одним полотном шириной 3,5 м.")
@@ -160,7 +170,6 @@ def calculate_baseboard_item(request: RenovationRequest, catalog: MaterialCatalo
         raise MaterialCalculationError("Суммарная длина участков плинтуса превышает периметр.")
     if material.package is None or material.package.unit != "м" or material.price.sale_unit != "шт":
         raise MaterialCalculationError("Для плинтуса нужна длина планки в метрах и цена за штуку.")
-    # Считаем каждый участок отдельно. Для повторного использования обрезков нужен раскрой.
     count = sum(math.ceil(segment / material.package.quantity) for segment in segments)
     return make_material_item(material, Decimal(count), length, "м", package_count=count)
 
@@ -182,8 +191,6 @@ def calculate_putty_item(
 ) -> MaterialItem:
     material = find_material(catalog, "shpaklevka_knauf_fugen_25_kg")
 
-    # Для текущего JSON вторая норма Fugen относится к сплошному слою 1 мм.
-    # Проверяем описание, потому что обе нормы записаны в кг/м².
     consumption = material.consumption
     if (
         consumption.status != "specified"
@@ -241,6 +248,7 @@ def run_estimator(
     calculators = {
         "укладка ламината": calculate_laminate_item,
         "укладка линолеума": calculate_linoleum_item,
+        "укладка паркетной доски": calculate_parquet_item,
         "укладка подложки": calculate_underlay_item,
         "монтаж плинтуса": calculate_baseboard_item,
         "грунтование стен": calculate_primer_item,

@@ -1,14 +1,16 @@
 const byId = (id) => document.getElementById(id);
 const money = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB" });
 const presets = {
-  standard: "Спальня 4 × 3 × 2,7 м, бюджет 22 000 ₽, ламинат, двери 2 м², окна 1 м², плотность краски 1,4 кг/л",
-  saving: "Спальня 4 × 3 × 2,7 м, бюджет 15 000 ₽, ламинат, можно заменить покрытие, двери 2 м², окна 1 м², плотность краски 1,4 кг/л",
-  expanded: "Спальня 4 × 3 × 2,7 м, бюджет 26 000 ₽, ламинат с подложкой, двери 2 м², окна 1 м², плотность краски 1,4 кг/л, плинтус: 4/4/3/2",
+  standard: "Спальня 4 × 3 × 2,7 м, бюджет 22 000 ₽, стиль скандинавский, ламинат без подложки и плинтусов, двери 2 м², окна 1 м², плотность краски 1,4 кг/л",
+  saving: "Спальня 4 × 3 × 2,7 м, бюджет 15 000 ₽, стиль скандинавский, паркетная доска, можно заменить покрытие, без плинтусов, двери 2 м², окна 1 м², плотность краски 1,4 кг/л",
+  expanded: "Спальня 4 × 3 × 2,7 м, бюджет 26 000 ₽, стиль лофт, ламинат с подложкой, двери 2 м², окна 1 м², плотность краски 1,4 кг/л, плинтус по участкам 4, 4, 3 и 2 метра",
   spoken: "Хочу спальную семь на семь высотой три метра, дверные проёмы 4 штуки по 2 метра в высоту 1 метр в длину.",
 };
 let draft = {};
 let pending;
 let conversationClosed = false;
+let retryUntil = 0;
+let retryTimer;
 
 function node(tag, text, className) {
   const item = document.createElement(tag);
@@ -115,6 +117,7 @@ function showReport(article, report) {
       if (item.price_source) {
         line.append(" · ", sourceLink(item.price_source, "Источник цены") || item.price_source);
       }
+      if (item.price_date) line.append(" · " + item.price_date);
       return line;
     })
   );
@@ -136,6 +139,11 @@ function showReport(article, report) {
       risk.severity + " · " + risk.message + (risk.source ? " · " + risk.source : "")
     )),
   );
+  if (report.references?.length) {
+    card.append(section("Нормативные источники", report.references.map((reference) =>
+      sourceLink(reference.url, reference.name),
+    )));
+  }
   actions.prepend(copyButton("Копировать отчёт", () => [
     "Смета · " + money.format(report.estimate.total),
     ...Array.from(card.querySelectorAll("details"), (item) => [
@@ -151,18 +159,29 @@ function addChatReminder(article) {
 }
 
 function showProvider(provider) {
-  const statuses = {
-    pollinations: "Разбор через Pollinations",
-    fallback: "Локальный разбор · модель недоступна",
-  };
-  byId("provider").textContent = statuses[provider] || "Локальный разбор";
+  byId("provider").textContent = provider === "pollinations" ? "ИИ-разбор" : "ИИ недоступен";
 }
 
 function setBusy(isBusy) {
   byId("message").disabled = conversationClosed;
   for (const button of document.querySelectorAll("#send, [data-preset]")) {
-    button.disabled = isBusy || conversationClosed;
+    button.disabled = isBusy || conversationClosed || retryUntil > Date.now();
   }
+}
+
+function showRetry(seconds) {
+  clearInterval(retryTimer);
+  retryUntil = Date.now() + seconds * 1000;
+  const notice = byId("retry-notice");
+  function tick() {
+    const remaining = Math.ceil((retryUntil - Date.now()) / 1000);
+    notice.hidden = remaining <= 0;
+    if (remaining > 0) notice.textContent = "Повторить отправку можно через " + remaining + " с.";
+    else clearInterval(retryTimer);
+    setBusy(Boolean(pending));
+  }
+  retryTimer = setInterval(tick, 1000);
+  tick();
 }
 
 function closeConversation(article) {
@@ -179,16 +198,16 @@ function closeConversation(article) {
 
 async function submit(text) {
   text = text.trim();
-  if (!text || pending || conversationClosed) return;
+  if (!text || pending || conversationClosed || retryUntil > Date.now()) return;
   const controller = new AbortController();
   pending = controller;
   setBusy(true);
   byId("intro").hidden = true;
   byId("message").value = "";
-  appendMessage("user", text);
+  const userMessage = appendMessage("user", text);
   const loading = appendMessage("assistant", "");
   const dots = node("div", "", "typing");
-  dots.append(node("span", "Рассчитываю"), node("i"), node("i"), node("i"));
+  dots.append(node("span", "ИИ читает сообщение"), node("i"), node("i"), node("i"));
   loading.append(dots);
   try {
     const response = await fetch("/api/chat", {
@@ -199,20 +218,32 @@ async function submit(text) {
     });
     const data = await response.json();
     if (pending !== controller) return;
-    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : data.message || "Проверьте параметры.");
+    if (!response.ok) {
+      if (response.status === 429 && data.retry_after > 0) showRetry(data.retry_after);
+      throw new Error(typeof data.detail === "string" ? data.detail : data.message || "Проверьте параметры.");
+    }
     draft = data.draft;
     showProvider(data.provider);
     loading.remove();
-    const article = appendMessage("assistant", data.message);
+    const article = appendMessage("assistant", data.message, data.status === "clarify" ? "questions" : "");
     if (data.report) showReport(article, data.report);
-    if (data.provider === "pollinations") article.append(node("p", "Параметры извлекла облачная модель Pollinations.", "chat-reminder"));
-    if (data.provider === "fallback") article.append(node("p", "Модель недоступна. Этот ответ разобран локально.", "chat-reminder"));
+    if (data.materials?.length) {
+      article.append(section("Карточки материалов", data.materials.map((item) => {
+        const row = node("span", item.name + " · " + materialPrice(item.price));
+        row.append(" · ", sourceLink(item.technical_url, "Характеристики"));
+        if (item.price?.source_url) row.append(" · ", sourceLink(item.price.source_url, "Источник цены"));
+        return row;
+      })));
+      article.lastElementChild.open = true;
+    }
     if (data.conversation_closed) closeConversation(article);
     else addChatReminder(article);
     bottom();
   } catch (error) {
     if (pending === controller) {
       loading.remove();
+      userMessage.remove();
+      if (!byId("message").value) byId("message").value = text;
       addChatReminder(appendMessage("assistant", error.message || "Сервис сейчас недоступен.", "error"));
     }
   } finally {
@@ -258,11 +289,16 @@ fetch("/api/chat/config").then((response) => {
   if (!data) return;
   if (data.provider === "pollinations") byId("cloud-note").hidden = false;
   if (pending || byId("messages").children.length) return;
-  const configured = { pollinations: "Настроен Pollinations", invalid: "Проверьте настройку модели" };
+  const configured = { pollinations: "ИИ-разбор", invalid: "Проверьте настройку модели" };
   if (configured[data.provider]) byId("provider").textContent = configured[data.provider];
 }).catch(() => {});
 
 let catalogData;
+function materialPrice(price) {
+  if (!price) return "Цена не указана";
+  return money.format(price.value) + " / " + price.sale_unit +
+    (price.region && price.as_of ? ` · ${price.region} · ${price.as_of}` : " · историческая цена");
+}
 async function showCatalog() {
   const status = byId("catalog-status");
   const results = byId("catalog-results");
@@ -290,8 +326,7 @@ async function showCatalog() {
       const card = node("li", "", "material");
       const description = node("p", item.consumption.description);
       const price = item.price;
-      const priceText = !price ? "Цена не указана" : money.format(price.value) + " / " + price.sale_unit +
-        (price.region && price.as_of ? ` · ${price.region} · ${price.as_of}` : " · историческая цена");
+      const priceText = materialPrice(price);
       const source = sourceLink(item.technical_url, "Характеристики");
       const priceSite = sourceLink(price?.source_url, "Источник цены");
       const links = node("div", "", "material-links");

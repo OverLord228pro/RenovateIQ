@@ -3,7 +3,7 @@ services:
     build:
       context: .
     environment:
-      RENOVATEIQ_CHAT_PROVIDER: ${RENOVATEIQ_CHAT_PROVIDER:-off}
+      RENOVATEIQ_CHAT_PROVIDER: ${RENOVATEIQ_CHAT_PROVIDER:-pollinations}
     healthcheck:
       test:
         - CMD

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "RenovateIQ",
   "source_file": "данные(3).txt",
-  "material_count": 176,
+  "material_count": 191,
   "materials": [
     {
       "id": "shpaklevka_knauf_fugen_25_kg",
@@ -3673,6 +3673,381 @@
         "rates": []
       },
       "technical_url": "https://shop.tarkett.ru/linoleum/linoleum-tarkett-force-r-sorbona-2-33-klass-35-m"
+    },
+    {
+      "id": "tarkett_salsa_camellia_parquet",
+      "name": "Паркетная доска Tarkett Salsa Дуб Камелия Браш",
+      "category": "flooring",
+      "price": {
+        "value": 14319,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-salsa-dub-kameliya-brash-2658-m2",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 2.658,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "2,658 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-salsa-dub-kameliya-brash-2658-m2"
+    },
+    {
+      "id": "tarkett_salsa_nordic_parquet",
+      "name": "Паркетная доска Tarkett Salsa Дуб Нордик Белый Натур",
+      "category": "flooring",
+      "price": {
+        "value": 12838,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-salsa-dub-nordik-belyy-288-mm",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 2.658,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "2,658 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-salsa-dub-nordik-belyy-288-mm"
+    },
+    {
+      "id": "tarkett_salsa_moon_parquet",
+      "name": "Паркетная доска Tarkett Salsa Premium Дуб Лунный Камень",
+      "category": "flooring",
+      "price": {
+        "value": 13718,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/dub-lunnyy-kamen-kollekciya-salsa-premium-brash-3-polosy",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 2.658,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "2,658 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/dub-lunnyy-kamen-kollekciya-salsa-premium-brash-3-polosy"
+    },
+    {
+      "id": "tarkett_tango_modern_parquet",
+      "name": "Паркетная доска Tarkett Tango Дуб Модерн Серый Браш",
+      "category": "flooring",
+      "price": {
+        "value": 9974,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-tango-dub-modern-seryj-brash-2-18-m2",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 2.18,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "2,18 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-tango-dub-modern-seryj-brash-2-18-m2"
+    },
+    {
+      "id": "tarkett_tango_savanna_parquet",
+      "name": "Паркетная доска Tarkett Tango Дуб Саванна Премиум Браш",
+      "category": "flooring",
+      "price": {
+        "value": 26243,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/dub-savanna-premium-brash-oak-savanna-premium-kollekciya-tango",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 2.18,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "2,18 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/dub-savanna-premium-brash-oak-savanna-premium-kollekciya-tango"
+    },
+    {
+      "id": "tarkett_tango_baron_parquet",
+      "name": "Паркетная доска Tarkett Tango Дуб Барон Браш",
+      "category": "flooring",
+      "price": {
+        "value": 22142,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/dub-baron-brash-oak-baron-br-kollekciya-tango",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 2.18,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "2,18 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/dub-baron-brash-oak-baron-br-kollekciya-tango"
+    },
+    {
+      "id": "tarkett_step_camellia_1000_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Камелия Браш 1000",
+      "category": "flooring",
+      "price": {
+        "value": 10113,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-kameliya-brash-3-slojnaya-14-mm-0-984-m",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 0.984,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "0,984 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-kameliya-brash-3-slojnaya-14-mm-0-984-m"
+    },
+    {
+      "id": "tarkett_step_camellia_1200_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Камелия Браш 1200",
+      "category": "flooring",
+      "price": {
+        "value": 6399,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-kameliya-brash-3-slojnaya-14-mm-1-182-m",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 1.182,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "1,182 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-kameliya-brash-3-slojnaya-14-mm-1-182-m"
+    },
+    {
+      "id": "tarkett_step_baron_1000_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Барон Браш 1000",
+      "category": "flooring",
+      "price": {
+        "value": 8107,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-brash-1000",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 0.984,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "0,984 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-brash-1000"
+    },
+    {
+      "id": "tarkett_step_sand_1000_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Барон Песочный Браш 1000",
+      "category": "flooring",
+      "price": {
+        "value": 8928,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-pesochnyj-brash-0-984-m2",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 0.984,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "0,984 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-pesochnyj-brash-0-984-m2"
+    },
+    {
+      "id": "tarkett_step_sand_1200_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Барон Песочный Браш 1200",
+      "category": "flooring",
+      "price": {
+        "value": 10724,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-pesochnyj-brash-1-182-m2",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 1.182,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "1,182 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-pesochnyj-brash-1-182-m2"
+    },
+    {
+      "id": "tarkett_step_rustic_1200_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Барон Рустик Браш 1200",
+      "category": "flooring",
+      "price": {
+        "value": 7175,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-rustik-brash-1200",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 1.182,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "1,182 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-baron-rustik-brash-1200"
+    },
+    {
+      "id": "tarkett_step_savanna_1000_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Саванна Премиум Браш 1000",
+      "category": "flooring",
+      "price": {
+        "value": 11956,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-savanna-premium-brash",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 0.984,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "0,984 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-savanna-premium-brash"
+    },
+    {
+      "id": "tarkett_step_savanna_1200_parquet",
+      "name": "Паркетная доска Tarkett Step XL Дуб Саванна Премиум Браш 1200",
+      "category": "flooring",
+      "price": {
+        "value": 14361,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-savanna-premium-brash-1",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 1.182,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "1,182 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-step-xl-dub-savanna-premium-brash-1"
+    },
+    {
+      "id": "tarkett_tango_copper_1200_parquet",
+      "name": "Паркетная доска Tarkett Tango Classic Дуб Медный Браш 1200",
+      "category": "flooring",
+      "price": {
+        "value": 7679,
+        "currency": "RUB",
+        "sale_unit": "упаковка",
+        "sale_unit_original": "уп.",
+        "price_type": "retail_snapshot",
+        "source_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-tango-classic-dub-mednyy-brash-1200",
+        "as_of": "2026-12-09",
+        "region": "Москва"
+      },
+      "package": {
+        "quantity": 1.182,
+        "unit": "м²"
+      },
+      "consumption": {
+        "status": "reference",
+        "description": "1,182 м² в упаковке.",
+        "rates": []
+      },
+      "technical_url": "https://shop.tarkett.ru/parketnaya-doska/parketnaya-doska-tarkett-tango-classic-dub-mednyy-brash-1200"
     }
   ],
   "sources": {
