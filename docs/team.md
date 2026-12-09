@@ -47,11 +47,13 @@
 Чтобы скачать только файлы своего модуля, откройте PowerShell в локальном клоне, выполните `git fetch origin` и выберите нужную команду. Для запуска тестов используйте полный клон с общими зависимостями.
 
 ```powershell
-git archive --format=zip --output=designer.zip origin/modules/designer designer renovateiq/interiors.py tests/test_designer.py
+git archive --format=zip --output=designer.zip origin/modules/designer designer tests/test_designer.py
 git archive --format=zip --output=estimator.zip origin/modules/estimator estimator renovateiq_materials.json tests/test_estimator.py
 git archive --format=zip --output=planner.zip origin/modules/planner planner engine.py agent.py project.json delays.json test_engine.py
 git archive --format=zip --output=inspector.zip origin/modules/inspector inspector docs/safety-rules.md
 ```
+
+Полный набор файлов дизайнера из общей версии, включая палитры, можно выгрузить командой `git archive --format=zip --output=designer-main.zip origin/main designer renovateiq/interiors.py tests/test_designer.py`.
 
 Для собственных правок и их отправки из чистой рабочей копии:
 
